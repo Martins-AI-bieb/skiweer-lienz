@@ -34,6 +34,13 @@
 <main>
   <section>
     <div class="wrap">
+      <h2 id="wbTitle">Weerbericht</h2>
+      <div class="wb" id="wb"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
       <h2 id="advTitle">Beste keuze</h2>
       <p class="sub" id="advSub">Score op basis van verse sneeuw, sneeuwbasis, zon, wind, temperatuur, hellingsligging en rijtijd.</p>
       <div class="hero">
@@ -150,7 +157,9 @@ function stats(a,d){
     dT:(T.snow_depth[i8]??0)*100,dB:(B.snow_depth[i8]??0)*100,
     tT:mean(T.temperature_2m,i10,i15+1),tB:max(B.temperature_2m,i10,i15+1),tTmin:T.temperature_2m[i8],
     gust:max(T.wind_gusts_10m,i9,i16+1),cloud:mean(T.cloud_cover,i9,i16+1),
-    rainB:sum(B.rain,i9,i16+1),fl:max(T.freezing_level_height,i9,i16+1),warm
+    rainB:sum(B.rain,i9,i16+1),fl:max(T.freezing_level_height,i9,i16+1),warm,
+    night:sum(T.snowfall,i16+1,i16+17),nightB:sum(B.snowfall,i16+1,i16+17),nightRain:sum(B.rain,i16+1,i16+17),
+    tMinTop:Math.min(...T.temperature_2m.slice(i8,i16+1).filter(v=>v!=null)),flNight:max(T.freezing_level_height,i16+1,i16+17)
   };
 }
 
@@ -205,6 +214,7 @@ function render(){
   if(!W)return;
   const list=AREAS.filter(a=>showFar||!a.far);
   const res=list.map(a=>{const s=stats(a,sel);return{a,s,...(s?score(a,s):{sc:null,R:[]}),av:avFor(a)}});
+  weerbericht(res.filter(r=>r.s));
   const ok=res.filter(r=>r.s).sort((x,y)=>y.sc-x.sc);
   const rel=sel===tom?'Morgen':sel===today?'Vandaag':'';
   $('advTitle').textContent=`${rel?rel+', ':''}${dLabel(sel)}: waar naartoe?`;
@@ -254,6 +264,60 @@ function render(){
       <p><b>Problemen:</b> ${[...new Set((x.b.avalancheProblems||[]).map(p=>PROB[p.problemType]||p.problemType))].map(esc).join(', ')||'–'}</p>
       <p>${esc((x.b.avalancheActivity?.highlights||'').replace(/<[^>]+>/g,' '))}</p></div>`).join('')||'<p>Geen bulletin gevonden.</p>';
   }
+}
+
+function weerbericht(res){
+  const rel=sel===tom?'Morgen':sel===today?'Vandaag':'';
+  $('wbTitle').textContent=`Weerbericht ${rel?rel.toLowerCase()+', ':''}${dLabel(sel)}`;
+  if(!res.length){$('wb').innerHTML='<p>Geen weerdata voor deze dag.</p>';return}
+  const en=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' en '+a[a.length-1];
+  const nm=r=>r.a.name, by=(k,d=-1)=>[...res].sort((x,y)=>d*(x.s[k]-y.s[k]));
+  const p1=[],p2=[];
+  // 'in A en B' / 'overal' / 'overal behalve in C'
+  const waar=(arr,f=nm)=>{if(res.length>2&&arr.length===res.length)return 'overal';
+    if(res.length>3&&arr.length===res.length-1){const m=res.find(r=>!arr.includes(r));return `overal behalve in ${nm(m)}`}
+    return 'in '+en(arr.map(f))};
+  // sneeuw gevallen
+  const f24=by('f24'),f72=by('f72');
+  if(f72[0].s.f72<2)p1.push('De afgelopen drie dagen is er nergens noemenswaardig sneeuw gevallen.');
+  else{
+    if(f24[0].s.f24>=5){const top=f24.filter(r=>r.s.f24>=Math.max(5,f24[0].s.f24*0.6));
+      p1.push(`Afgelopen nacht viel de meeste sneeuw in ${en(top.map(r=>`${nm(r)} (${r0(r.s.f24)} cm)`))}.`)}
+    else if(f24[0].s.f24>=1)p1.push(`Afgelopen nacht viel er hooguit een paar centimeter (${r0(f24[0].s.f24)} cm in ${nm(f24[0])}).`)
+    else p1.push('Afgelopen nacht viel er nauwelijks sneeuw.');
+    const none=f72.filter(r=>r.s.f72<2);
+    p1.push(`Over drie dagen gerekend staat ${nm(f72[0])} bovenaan met ${r0(f72[0].s.f72)} cm`+(none.length?`, terwijl er in ${en(none.map(nm))} bijna niets bij kwam.`:'.'));
+    const deep=res.filter(r=>r.s.f72>=2&&r.s.f24b<1&&r.s.f24>=3);
+    if(deep.length)p1.push(`In ${en(deep.map(nm))} viel de verse sneeuw alleen boven; in het dal viel geen sneeuw.`);
+  }
+  // overdag en komende nacht
+  const day=by('day').filter(r=>r.s.day>=2),rain=res.filter(r=>r.s.rainB>1);
+  if(day.length)p1.push(day.length===1?`Overdag sneeuwt het alleen in ${nm(day[0])} (tot ${r0(day[0].s.day)} cm boven).`:`Overdag sneeuwt het ${waar(day)}, tot ${r0(day[0].s.day)} cm boven in ${nm(day[0])}.`);
+  else if(!rain.length)p1.push('Overdag blijft het droog.');
+  if(rain.length)p1.push(`Onderin regent het ${waar(rain)}.`);
+  const night=by('night').filter(r=>r.s.night>=2);
+  if(night.length){const fl=Math.round(Math.max(...night.map(r=>r.s.flNight||0))/100)*100;
+    p1.push(`De nacht erna valt er nieuwe sneeuw, het meest in ${en(night.slice(0,3).map(r=>`${nm(r)} (${r0(r.s.night)} cm)`))}`+
+      (night.some(r=>r.s.nightRain>1)?`; onderin regent het, de sneeuwgrens ligt rond ${Math.max(fl-300,0)} m.`:'.'));}
+  else p1.push('De nacht erna blijft het droog.');
+  // temperatuur
+  const cold=by('tMinTop',1)[0];
+  p2.push(`Het koudst is het bovenaan in ${nm(cold)}: ${r0(cold.s.tMinTop)}°${cold.s.tMinTop<=-15?', echt bitterkoud: bedek je gezicht en neem extra lagen mee':cold.s.tMinTop<=-10?', flink koud':''}.`);
+  const warm=by('tB').filter(r=>r.s.tB>1);
+  if(warm.length)p2.push(`${warm.length===res.length&&res.length>2?'In alle dalen wordt het boven nul':'In het dal wordt het boven nul '+waar(warm)}, tot ${r1(warm[0].s.tB)}° bij ${nm(warm[0])}: onderaan wordt de sneeuw 's middags zacht.`);
+  else p2.push('Ook in de dalen blijft het de hele dag onder nul.');
+  const fls=res.map(r=>r.s.fl).filter(v=>v!=null).sort((a,b)=>a-b);
+  if(fls.length)p2.push(`De nulgradengrens ligt rond ${Math.round(fls[Math.floor(fls.length/2)]/100)*100} m.`);
+  // zon en wind
+  const sun=res.filter(r=>r.s.cloud<35),grey=res.filter(r=>r.s.cloud>80);
+  if(sun.length===res.length)p2.push('Overal veel zon.');
+  else if(grey.length===res.length)p2.push('Overal grijs en weinig zicht.');
+  else{if(sun.length)p2.push(`De meeste zon is er ${waar(sun)}.`);if(grey.length)p2.push(`Grijs met weinig zicht ${waar(grey)}.`)}
+  const wind=by('gust').filter(r=>r.s.gust>45);
+  p2.push(wind.length?`Harde wind boven ${waar(wind)}, met stoten tot ${r0(wind[0].s.gust)} km/u in ${nm(wind[0])}: hoge liften kunnen stilstaan.`:'Weinig wind.');
+  // lawine
+  if(AV&&sel<=tom){const lv=Math.max(0,...res.map(r=>r.av?.lv||0));if(lv)p2.push(`Lawinegevaar buiten de piste: tot niveau ${lv} (${LVN[lv]}).`)}
+  $('wb').innerHTML=`<p>${esc(p1.join(' '))}</p><p>${esc(p2.join(' '))}</p>`;
 }
 
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;sel=b.dataset.d;try{localStorage.setItem('skiSel',sel)}catch(x){}render()});

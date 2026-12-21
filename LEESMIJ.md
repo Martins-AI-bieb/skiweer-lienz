@@ -11,6 +11,7 @@ Dubbelklik `index.html`. De pagina opent in je browser en haalt bij elke keer op
 ## Wat erop staat
 
 - **Dagkeuze**: tot 16 dagen vooruit; vakantiedagen zijn omlijnd.
+- **Weerbericht**: twee alinea's in gewone taal voor de gekozen dag. Waar sneeuw viel en waar niet, sneeuw overdag en de nacht erna (met sneeuwgrens), de koudste plek, waar het in het dal boven nul komt, nulgradengrens, zon, wind en lawinegevaar.
 - **Waar naartoe?**: beste gebied met tips en een ranglijst met de redenen per gebied.
 - **Sneeuwval per dag**: verse sneeuw per gebied, gevallen en verwacht.
 - **Per skigebied**: verse sneeuw, sneeuwhoogte, temperatuur, wind, bewolking, ligging, lawinegevaar.

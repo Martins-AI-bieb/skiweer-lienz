@@ -82,3 +82,4 @@ nav.tabs a{font:600 15px Barlow,sans-serif;color:#cfe2f2;text-decoration:none;bo
 nav.tabs a[aria-current]{background:#eef6fc;color:var(--night);border-color:#eef6fc}
 nav.tabs a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
+.wb p{font-size:18px;line-height:1.6;max-width:78ch;margin:0 0 12px}

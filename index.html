@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skiweer Lienz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1622);--ink:light-dark(#0e1b26,#e8f0f6);--mute:light-dark(#566673,#97a9b8);
+--line:light-dark(#dbe3ea,#22364a);--card:light-dark(#f3f6f9,#112233);
+--night:#0b2a4a;--ice:#7cc4f0;--acc:#ff6a13;--good:#1f9d55;--bad:#d64545}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--night);color:#eef6fc;padding:22px 0 18px}
+header .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{margin:4px 0 0;color:#a9c3d8}
+.btn{font:600 15px Barlow,sans-serif;border:1px solid #3c6286;background:#123a60;color:#eef6fc;border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer}
+.btn:focus-visible,.day:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.days{display:flex;gap:6px;overflow-x:auto;padding:16px 0 4px;scroll-snap-type:x proximity}
+.day{flex:none;scroll-snap-align:start;min-width:64px;min-height:56px;border-radius:8px;border:1px solid #2b5277;background:transparent;color:#cfe2f2;font:500 13px Barlow,sans-serif;cursor:pointer;padding:4px 8px;line-height:1.25}
+.day b{display:block;font:700 18px "Barlow Condensed",sans-serif;color:#fff}
+.day.hol{border-color:var(--ice)}
+.day.sel{background:var(--acc);border-color:var(--acc);color:#fff}
+.day.past{opacity:.6}
+.day[disabled]{opacity:.35;cursor:default}
+.opts{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;color:#a9c3d8;font-size:14px;padding-top:8px}
+.opts label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--acc)}
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.win{background:var(--night);color:#eef6fc;border-radius:14px;padding:22px}
+.win .lbl{color:var(--ice);font-weight:600}
+.win h3{font-size:clamp(34px,4.4vw,48px);margin:6px 0 2px}
+.win .meta{color:#a9c3d8}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.big div{background:#123a60;border-radius:10px;padding:10px}
+.big b{display:block;font:700 30px "Barlow Condensed",sans-serif}
+.big span{font-size:13px;color:#a9c3d8}
+.tips{margin:0;padding-left:18px}
+.tips li{margin:4px 0}
+.rank{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 44px;gap:10px;align-items:center;cursor:pointer;border-radius:8px;padding:6px 8px;border:1px solid transparent}
+.row:hover{border-color:var(--line)}
+.row .n{font-weight:600}.row .n small{display:block;color:var(--mute);font-weight:400}
+.bar{height:14px;border-radius:7px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px;background:var(--ice)}
+.row:first-child .bar i{background:var(--acc)}
+.row .s{font:700 22px "Barlow Condensed",sans-serif;text-align:right}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:13px;border-radius:999px;padding:1px 9px;background:var(--card)}
+.chip.p{color:var(--good)}.chip.m{color:var(--bad)}
+.heat{overflow-x:auto}
+.heat table{border-collapse:separate;border-spacing:3px;font-size:13px}
+.heat th{font-weight:500;color:var(--mute);white-space:nowrap;padding:0 4px;text-align:left}
+.heat thead th{text-align:center;cursor:pointer;line-height:1.2}
+.heat thead th.sel{color:var(--acc);font-weight:700}
+.heat thead th.hol{border-bottom:3px solid var(--ice)}
+.heat td{width:42px;height:34px;text-align:center;border-radius:5px;font-weight:600}
+.heat td.sel{outline:2px solid var(--acc)}
+.heat td.fc{background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(127,127,127,.12) 6px 8px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border-radius:12px;padding:16px;scroll-margin-top:16px}
+.card h3{font-size:26px}
+.card .where{color:var(--mute);font-size:14px;margin-bottom:10px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px}
+.kv span{color:var(--mute)}.kv b{text-align:right;font-weight:600}
+.asp{display:inline-block;font:700 13px Barlow,sans-serif;border-radius:4px;padding:1px 7px;color:#fff;background:#3d6a92;margin-right:6px}
+.asp.N{background:#1d5a99}.asp.Z{background:#c8691e}.asp.M{background:#6b6f80}
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:5px;font:700 16px "Barlow Condensed",sans-serif;color:#111}
+.lv1{background:#ccff66}.lv2{background:#ffff00}.lv3{background:#ff9900}.lv4{background:#ff2a2a;color:#fff}.lv5{background:#111;color:#fff;outline:2px solid #ff2a2a}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:14px}
+.aval{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.aval .card p{margin:8px 0 0;font-size:15px}
+.note{font-size:14px;color:var(--mute);max-width:80ch}
+.status{font-size:14px;color:#a9c3d8}
+.err{background:#5a1d1d;color:#fff;padding:12px 16px;border-radius:8px;margin-top:12px}
+footer{padding:24px 0 40px;font-size:14px;color:var(--mute)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 44px}.row .bar{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Skiweer Lienz</h1>
+        <p>Sneeuw, weer en lawinegevaar voor de skigebieden tot ca. 45 minuten rijden · vakantie 29 december – 7 januari</p>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <span class="status" id="status">Gegevens laden…</span>
+        <button class="btn" id="reload">Vernieuwen</button>
+      </div>
+    </div>
+    <div class="days" id="days" role="tablist" aria-label="Kies een dag"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="far"> Ook gebieden verder dan 45 min tonen (St. Jakob, Sexten)</label>
+      <span>Omlijnde dagen = vakantie · oranje = gekozen dag</span>
+    </div>
+    <div id="err"></div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2 id="advTitle">Beste keuze</h2>
+      <p class="sub" id="advSub">Score op basis van verse sneeuw, sneeuwbasis, zon, wind, temperatuur, hellingsligging en rijtijd.</p>
+      <div class="hero">
+        <div class="win" id="win"></div>
+        <div class="rank" id="rank"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Sneeuwval per dag</h2>
+      <p class="sub">Centimeters verse sneeuw per dag op het hoogste punt. Gestreepte vakken zijn verwachting; klik op een dag om die te kiezen.</p>
+      <div class="heat" id="heat"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 id="detTitle">Per skigebied</h2>
+      <p class="sub">Temperatuur en wind gelden voor 9:00–16:00. Sneeuwhoogte is een modelschatting; check het officiële sneeuwbericht voor de echte pisteberichten en open liften.</p>
+      <div class="grid" id="cards"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Lawinegevaar en toerskiën</h2>
+      <p class="sub" id="avSub">Laatste lawinebulletin van de Euregio (Tirol, Zuid-Tirol). Het bulletin voor morgen verschijnt rond 17:00.</p>
+      <div class="aval" id="aval"></div>
+      <p class="note" style="margin-top:16px">Op weg naar toerskiën: bij gevaarniveau 3 (aanzienlijk) of hoger alleen met een berggids buiten de piste. Neem altijd lawinepieper, schep en sonde mee en oefen ermee. Op de pistes zelf ben je beschermd; het lawinegevaar geldt voor alles daarbuiten.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Weerdata: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (weermodellen, omgerekend naar de hoogte van dal- en bergstation). Lawinedata: <a href="https://avalanche.report" target="_blank" rel="noopener">avalanche.report</a> (Euregio). Emberger Alm ligt in Karinthië: daarvoor gebruikt deze pagina het naastgelegen Osttiroolse gebied (Kreuzeckgruppe). Kijk voor Karinthië ook op <a href="https://lawinenwarndienst.ktn.gv.at" target="_blank" rel="noopener">lawinenwarndienst.ktn.gv.at</a>.</p>
+    <p>Hoogtes, rijtijden en hellingsligging zijn richtwaarden. De score is een hulpmiddel, geen garantie: kijk 's ochtends altijd even naar het sneeuwbericht en de webcams.</p>
+  </div>
+</footer>
+
+<script>
+{
+const AREAS=[
+ {id:'zettersfeld',name:'Zettersfeld',plaats:'Lienz',drive:10,lat:46.872,lon:12.766,bot:1800,top:2278,asp:'Z',aspTxt:'zuid / zuidoost, veel zon',av:'AT-07-28',site:'https://www.lienzer-bergbahnen.at',snow:'https://www.bergfex.at/lienz/schneebericht/'},
+ {id:'hochstein',name:'Hochstein',plaats:'Lienz',drive:8,lat:46.818,lon:12.735,bot:1030,top:2057,asp:'N',aspTxt:'noord / noordoost, schaduwrijk',av:'AT-07-27',site:'https://www.lienzer-bergbahnen.at',snow:'https://www.bergfex.at/lienz/schneebericht/'},
+ {id:'glockner',name:'Großglockner Resort',plaats:'Matrei / Kals',drive:30,lat:47.012,lon:12.6,bot:1000,top:2621,asp:'M',aspTxt:'gemengd: oost (Matrei), west (Kals)',av:'AT-07-26',site:'https://www.grossglockner-resort.at',snow:'https://www.bergfex.at/kals-matrei/schneebericht/'},
+ {id:'sillian',name:'Hochpustertal',plaats:'Sillian (Thurntaler)',drive:35,lat:46.765,lon:12.42,bot:1100,top:2407,asp:'M',aspTxt:'vooral zuid (Sillian), noord (Außervillgraten)',av:'AT-07-27',site:'https://www.hochpustertal.com',snow:'https://www.bergfex.at/sillian/schneebericht/'},
+ {id:'obertilliach',name:'Golzentipp',plaats:'Obertilliach',drive:45,lat:46.713,lon:12.63,bot:1430,top:2250,asp:'Z',aspTxt:'zuid, zonnig',av:'AT-07-29',site:'https://www.bergbahnen-obertilliach.at',snow:'https://www.bergfex.com/golzentipp-obertilliach-lesachtal/schneebericht/'},
+ {id:'emberger',name:'Emberger Alm',plaats:'Berg im Drautal',drive:45,lat:46.773,lon:13.07,bot:1750,top:2130,asp:'Z',aspTxt:'zuid, zonnig',av:'AT-07-29-03',avProxy:true,site:'https://www.embergeralm.info',snow:'https://www.bergfex.at/embergeralm/schneebericht/'},
+ {id:'stjakob',name:'Brunnalm',plaats:'St. Jakob i. Defereggen',drive:55,far:true,lat:46.905,lon:12.355,bot:1400,top:2525,asp:'N',aspTxt:'noord, schaduwrijk',av:'AT-07-25',site:'https://www.stjakob-skigebiet.at',snow:'https://www.bergfex.at/st-jakob-defereggen/schneebericht/'},
+ {id:'sexten',name:'3 Zinnen Dolomieten',plaats:'Sexten (Italië)',drive:55,far:true,lat:46.68,lon:12.375,bot:1130,top:2200,asp:'M',aspTxt:'gemengd',av:'IT-32-BZ-20',site:'https://www.dreizinnen.com',snow:'https://www.bergfex.com/sexten/schneebericht/'}
+];
+const HOL=['2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06','2027-01-07'];
+const LV={low:1,moderate:2,considerable:3,high:4,very_high:5};
+const LVN=['','laag','matig','aanzienlijk','groot','zeer groot'];
+const PROB={new_snow:'nieuwe sneeuw',wind_slab:'ventsneeuw (windtransport)',persistent_weak_layers:'oude zwakke lagen',wet_snow:'natte sneeuw',gliding_snow:'glijsneeuw',cornices:'overwechten',no_distinct_avalanche_problem:'geen duidelijk probleem',favourable_situation:'gunstige situatie'};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=ymd(new Date());
+const tom=(()=>{const d=new Date();d.setDate(d.getDate()+1);return ymd(d)})();
+const WD=['zo','ma','di','wo','do','vr','za'];
+const MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+const dObj=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dLabel=s=>{const d=dObj(s);return `${['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`};
+const r0=x=>x==null||isNaN(x)?'–':Math.round(x);
+const r1=x=>x==null||isNaN(x)?'–':(Math.round(x*10)/10).toLocaleString('nl-NL');
+
+let W=null,AV=null,sel=null,showFar=false,days=[];
+try{showFar=localStorage.getItem('skiFar')==='1';const s=localStorage.getItem('skiSel');if(s)sel=s}catch(e){}
+$('far').checked=showFar;
+
+async function load(){
+  $('status').textContent='Gegevens laden…';$('err').innerHTML='';
+  const pts=AREAS.flatMap(a=>[[a.lat,a.lon,a.bot],[a.lat,a.lon,a.top]]);
+  const url='https://api.open-meteo.com/v1/forecast?latitude='+pts.map(p=>p[0]).join(',')+'&longitude='+pts.map(p=>p[1]).join(',')+'&elevation='+pts.map(p=>p[2]).join(',')+
+    '&hourly=temperature_2m,snowfall,rain,cloud_cover,wind_gusts_10m,freezing_level_height,snow_depth&past_days=5&forecast_days=16&timezone=Europe%2FVienna';
+  const [w,av]=await Promise.allSettled([
+    fetch(url).then(r=>{if(!r.ok)throw new Error('weer '+r.status);return r.json()}),
+    fetch('https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json').then(r=>{if(!r.ok)throw new Error('lawine '+r.status);return r.json()})
+  ]);
+  const errs=[];
+  if(w.status==='fulfilled'){
+    const arr=w.value;
+    AREAS.forEach((a,i)=>{a.B=arr[2*i].hourly;a.T=arr[2*i+1].hourly});
+    W=AREAS[0].T.time;
+    days=[...new Set(W.map(t=>t.slice(0,10)))];
+  }else errs.push('Weerdata kon niet geladen worden ('+w.reason.message+'). Ben je online?');
+  if(av.status==='fulfilled')AV=av.value.bulletins||[];else errs.push('Lawinebulletin kon niet geladen worden.');
+  if(errs.length)$('err').innerHTML=errs.map(e=>`<div class="err">${esc(e)}</div>`).join('');
+  const n=new Date();$('status').textContent=W?`Bijgewerkt ${pad(n.getHours())}:${pad(n.getMinutes())}`:'Geen data';
+  if(!sel||!days.includes(sel)||sel<today)sel=days.includes(tom)?tom:days[0];
+  render();
+}
+
+const H=(d,h)=>W.indexOf(`${d}T${pad(h)}:00`);
+function sum(arr,a,b){let s=0;for(let i=Math.max(a,0);i<b&&i<arr.length;i++)s+=arr[i]||0;return s}
+function mean(arr,a,b){let s=0,n=0;for(let i=a;i<b;i++)if(arr[i]!=null){s+=arr[i];n++}return n?s/n:null}
+function max(arr,a,b){let m=null;for(let i=a;i<b;i++)if(arr[i]!=null&&(m==null||arr[i]>m))m=arr[i];return m}
+
+function stats(a,d){
+  const i8=H(d,8),i9=H(d,9),i16=H(d,16),i10=H(d,10),i15=H(d,15);
+  if(i8<0||a.T.temperature_2m[i16]==null)return null;
+  const T=a.T,B=a.B;
+  let warm=0;for(let i=Math.max(i8-48,0);i<i8;i++)if((B.temperature_2m[i]+T.temperature_2m[i])/2>0.5)warm++;
+  const pastAvail=i8-72>=0;
+  return{
+    f24:sum(T.snowfall,i8-24,i8),f72:sum(T.snowfall,i8-72,i8),f72ok:pastAvail,
+    f24b:sum(B.snowfall,i8-24,i8),
+    day:sum(T.snowfall,i9,i16+1),
+    dT:(T.snow_depth[i8]??0)*100,dB:(B.snow_depth[i8]??0)*100,
+    tT:mean(T.temperature_2m,i10,i15+1),tB:max(B.temperature_2m,i10,i15+1),tTmin:T.temperature_2m[i8],
+    gust:max(T.wind_gusts_10m,i9,i16+1),cloud:mean(T.cloud_cover,i9,i16+1),
+    rainB:sum(B.rain,i9,i16+1),fl:max(T.freezing_level_height,i9,i16+1),warm
+  };
+}
+
+function score(a,s){
+  const R=[];let sc=50;
+  const add=(v,t)=>{v=Math.round(v);if(v){sc+=v;R.push({v,t})}};
+  add(Math.min(s.f72,40)*0.8,`${r0(s.f72)} cm vers (72 u)`);
+  if(s.f24>=3)add(Math.min(s.f24,20)*0.5,`${r0(s.f24)} cm afgelopen nacht`);
+  const base=s.dT;
+  if(base<30)add(-20,'dunne sneeuwbasis');else if(base<60)add(-6,'matige sneeuwbasis');else if(base>120)add(5,'dikke sneeuwbasis');
+  if(s.gust>70)add(-22,`storm boven (${r0(s.gust)} km/u), liften kunnen dicht`);else if(s.gust>50)add(-10,`harde wind boven (${r0(s.gust)} km/u)`);
+  if(s.cloud>85)add(-10,'slecht zicht');else if(s.cloud<30)add(8,'zonnig');
+  if(s.day>5)add(-4,`sneeuwt overdag (${r0(s.day)} cm), vlak licht`);
+  if(s.rainB>1)add(-12,'regen in het dal');
+  const af={N:0,M:0.5,Z:1}[a.asp];
+  if(s.warm>6&&af)add(-12*af,'dooi gehad: korst/ijzig op zonzijde');
+  if(s.tT>0&&af)add(-7*af,'boven 0°: papsneeuw op zonzijde');
+  if(a.asp==='N'&&(s.warm>6||s.tT>0))add(6,'noordhelling blijft koel');
+  if(s.tB>1)add(-Math.min(s.tB*2,12),`${r1(s.tB)}° in het dal: zachte sneeuw beneden`);
+  add(-a.drive/6,`${a.drive} min rijden`);
+  return{sc:Math.max(0,Math.min(100,Math.round(sc))),R};
+}
+
+function avFor(a){
+  if(!AV)return null;
+  const b=AV.find(b=>b.regions.some(r=>r.regionID===a.av||r.regionID.startsWith(a.av+'-')||a.av.startsWith(r.regionID+'-')));
+  if(!b)return null;
+  const lv=Math.max(...b.dangerRatings.map(d=>LV[d.mainValue]||0));
+  return{b,lv};
+}
+function avBound(d){const e=d.elevation;if(!e)return'';const f=v=>v==='treeline'?'boomgrens':v+' m';return e.lowerBound?` boven ${f(e.lowerBound)}`:e.upperBound?` onder ${f(e.upperBound)}`:''}
+
+function tipsFor(a,s,av){
+  const t=[];
+  if(s.f24>=10&&s.cloud<60)t.push('Poederdag: ga vroeg, de verse sneeuw is snel verreden.');
+  else if(s.f72>=15)t.push('Nog verse sneeuw van de afgelopen dagen, vooral langs de randen van de pistes.');
+  if(a.asp!=='N'&&(s.tT>0||s.warm>6))t.push('Zonzijde wordt zacht: ’s ochtends kan het hard of ijzig zijn, rond het middaguur papperig. Rijd dan de noordelijke pistes.');
+  if(a.asp==='N'&&s.tTmin<-8)t.push('Koud in de schaduw: noordhellingen blijven de hele dag stroef en grijpig.');
+  if(s.gust>50)t.push('Veel wind boven: hoge liften kunnen stoppen; houd lagere liften achter de hand.');
+  if(s.cloud>85)t.push('Weinig zicht: kies pistes in het bos (lager) voor contrast.');
+  if(av&&av.lv>=3)t.push(`Lawinegevaar ${av.lv} (${LVN[av.lv]}): blijf op de gemarkeerde pistes.`);
+  if(!t.length)t.push('Normale omstandigheden; mooie dag om techniek te oefenen.');
+  return t;
+}
+
+function render(){
+  // days
+  $('days').innerHTML=(days.length?days:[]).map(d=>{const o=dObj(d);const c=['day'];if(d===sel)c.push('sel');if(HOL.includes(d))c.push('hol');if(d<today)c.push('past');
+    return `<button class="${c.join(' ')}" data-d="${d}" role="tab" aria-selected="${d===sel}">${WD[o.getDay()]}<b>${o.getDate()}</b>${MON[o.getMonth()]}</button>`}).join('')+
+    HOL.filter(d=>!days.includes(d)).map(d=>{const o=dObj(d);return `<button class="day hol" disabled title="Nog buiten de verwachting (max. 16 dagen vooruit)">${WD[o.getDay()]}<b>${o.getDate()}</b>${MON[o.getMonth()]}</button>`}).join('');
+  const sd=$('days').querySelector('.sel');if(sd)$('days').scrollLeft=sd.offsetLeft-$('days').offsetLeft-80;
+  if(!W)return;
+  const list=AREAS.filter(a=>showFar||!a.far);
+  const res=list.map(a=>{const s=stats(a,sel);return{a,s,...(s?score(a,s):{sc:null,R:[]}),av:avFor(a)}});
+  const ok=res.filter(r=>r.s).sort((x,y)=>y.sc-x.sc);
+  const rel=sel===tom?'Morgen':sel===today?'Vandaag':'';
+  $('advTitle').textContent=`${rel?rel+', ':''}${dLabel(sel)}: waar naartoe?`;
+  $('advSub').textContent=sel<today?'Let op: dit is een dag in het verleden (terugblik op het model).':'Score op basis van verse sneeuw, sneeuwbasis, zon, wind, temperatuur, hellingsligging en rijtijd.';
+  if(ok.length){
+    const w=ok[0],s=w.s;
+    $('win').innerHTML=`<div class="lbl">Beste keuze</div><h3>${esc(w.a.name)}</h3>
+      <div class="meta">${esc(w.a.plaats)} · ${w.a.drive} min · ${w.a.bot}–${w.a.top} m · <span class="asp ${w.a.asp}">${w.a.asp==='M'?'N/Z':w.a.asp}</span>${esc(w.a.aspTxt)}</div>
+      <div class="big"><div><b>${r0(s.f72)} cm</b><span>vers, 72 uur</span></div><div><b>${r0(s.dT)} cm</b><span>sneeuw boven (model)</span></div><div><b>${r1(s.tT)}°</b><span>boven, overdag</span></div></div>
+      <ul class="tips">${tipsFor(w.a,s,w.av).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+  }else $('win').innerHTML='<div class="lbl">Geen data voor deze dag</div>';
+  $('rank').innerHTML=ok.map(r=>`<div class="row" data-id="${r.a.id}"><div class="n">${esc(r.a.name)}<small>${esc(r.a.plaats)} · ${r.a.drive} min</small></div>
+    <div class="bar"><i style="width:${r.sc}%"></i></div><div class="s">${r.sc}</div>
+    <div class="chips">${r.R.filter(x=>Math.abs(x.v)>=3).sort((p,q)=>Math.abs(q.v)-Math.abs(p.v)).slice(0,5).map(x=>`<span class="chip ${x.v>0?'p':'m'}">${x.v>0?'+':''}${x.v} ${esc(x.t)}</span>`).join('')}</div></div>`).join('');
+  // heat
+  const max0=Math.max(1,...list.flatMap(a=>days.map(d=>sum(a.T.snowfall,H(d,0),H(d,0)+24))));
+  $('heat').innerHTML=`<table><thead><tr><th></th>${days.map(d=>{const o=dObj(d);return `<th data-d="${d}" class="${d===sel?'sel':''} ${HOL.includes(d)?'hol':''}">${WD[o.getDay()]}<br>${o.getDate()}/${o.getMonth()+1}</th>`}).join('')}</tr></thead><tbody>`+
+    list.map(a=>`<tr><th>${esc(a.name)}</th>${days.map(d=>{const v=sum(a.T.snowfall,H(d,0),H(d,0)+24);const al=v<0.5?0:0.15+0.85*Math.min(v/Math.max(max0,20),1);
+      return `<td class="${d===sel?'sel':''} ${d>=today?'fc':''}" style="background-color:rgba(46,134,222,${al.toFixed(2)});color:${al>0.55?'#fff':'inherit'}" title="${esc(a.name)} ${d}: ${r1(v)} cm">${v>=0.5?r0(v):''}</td>`}).join('')}</tr>`).join('')+'</tbody></table>';
+  // cards
+  $('detTitle').textContent=`Per skigebied · ${dLabel(sel)}`;
+  $('cards').innerHTML=res.map(r=>{const a=r.a,s=r.s;if(!s)return `<div class="card" id="c-${a.id}"><h3>${esc(a.name)}</h3><p>Geen data voor deze dag.</p></div>`;
+    const av=r.av;
+    return `<div class="card" id="c-${a.id}"><h3>${esc(a.name)}</h3>
+    <div class="where">${esc(a.plaats)} · ${a.drive} min rijden · ${a.bot}–${a.top} m${a.far?' · buiten 45 min':''}<br><span class="asp ${a.asp}">${a.asp==='M'?'N/Z':a.asp}</span>${esc(a.aspTxt)}</div>
+    <div class="kv">
+      <span>Score</span><b>${r.sc}/100</b>
+      <span>Vers afgelopen nacht (boven / dal)</span><b>${r0(s.f24)} / ${r0(s.f24b)} cm</b>
+      <span>Vers afgelopen 72 uur</span><b>${s.f72ok?r0(s.f72)+' cm':'–'}</b>
+      <span>Sneeuw overdag verwacht</span><b>${r1(s.day)} cm</b>
+      <span>Sneeuwhoogte boven / dal (model)</span><b>${r0(s.dT)} / ${r0(s.dB)} cm</b>
+      <span>Temperatuur boven / dal</span><b>${r1(s.tT)}° / ${r1(s.tB)}°</b>
+      <span>Nulgradengrens (max)</span><b>${r0(s.fl)} m</b>
+      <span>Windstoten boven (max)</span><b>${r0(s.gust)} km/u</b>
+      <span>Bewolking</span><b>${r0(s.cloud)}%</b>
+      <span>Lawinegevaar${a.avProxy?' (buurgebied)':''}</span><b>${av?`<span class="lv lv${av.lv}">${av.lv}</span>`:'–'}</b>
+    </div>
+    <div class="links"><a href="${a.snow}" target="_blank" rel="noopener">Sneeuwbericht ↗</a><a href="${a.site}" target="_blank" rel="noopener">Website ↗</a></div></div>`}).join('');
+  // avalanche
+  if(AV){
+    const seen=new Map();list.forEach(a=>{const x=avFor(a);if(x){const k=x.b.bulletinID||JSON.stringify(x.b.validTime)+x.b.regions[0].regionID;if(!seen.has(k))seen.set(k,{...x,areas:[]});seen.get(k).areas.push(a.name)}});
+    const vt=AV[0]?.validTime;
+    if(vt){const e=new Date(vt.endTime);$('avSub').textContent=`Laatste lawinebulletin van de Euregio, geldig tot ${dLabel(ymd(e))} ${pad(e.getHours())}:${pad(e.getMinutes())}. Het bulletin voor de volgende dag verschijnt rond 17:00. Teksten in het Engels.`}
+    $('aval').innerHTML=[...seen.values()].map(x=>`<div class="card"><h3><span class="lv lv${x.lv}">${x.lv}</span> ${LVN[x.lv]}</h3>
+      <div class="where">${x.areas.map(esc).join(', ')}</div>
+      <div class="kv">${x.b.dangerRatings.map(d=>`<span>Niveau${avBound(d)}</span><b><span class="lv lv${LV[d.mainValue]||0}">${LV[d.mainValue]||'?'}</span></b>`).join('')}</div>
+      <p><b>Problemen:</b> ${[...new Set((x.b.avalancheProblems||[]).map(p=>PROB[p.problemType]||p.problemType))].map(esc).join(', ')||'–'}</p>
+      <p>${esc((x.b.avalancheActivity?.highlights||'').replace(/<[^>]+>/g,' '))}</p></div>`).join('')||'<p>Geen bulletin gevonden.</p>';
+  }
+}
+
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;sel=b.dataset.d;try{localStorage.setItem('skiSel',sel)}catch(x){}render()});
+$('heat').addEventListener('click',e=>{const b=e.target.closest('th[data-d]');if(!b)return;sel=b.dataset.d;render()});
+$('rank').addEventListener('click',e=>{const r=e.target.closest('.row');if(r)$('c-'+r.dataset.id)?.scrollIntoView({behavior:'smooth'})});
+$('far').addEventListener('change',e=>{showFar=e.target.checked;try{localStorage.setItem('skiFar',showFar?'1':'0')}catch(x){}render()});
+$('reload').addEventListener('click',load);
+load();
+}
+</script>
+</body>
+</html>

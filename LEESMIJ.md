@@ -48,6 +48,41 @@ Start op 50, daarna plus- en minpunten:
 - Lawinegevaar: [avalanche.report](https://avalanche.report) (Euregio Tirol – Zuid-Tirol).
   Emberger Alm (Karinthië) gebruikt het Osttiroolse buurgebied.
 
+## Toerski-weer (`toeren.html`)
+
+Tweede pagina, bereikbaar via de knop **Toerski** bovenaan. Voor makkelijke toerroutes:
+omhoog lopen, en over piste of bestaand pad weer naar beneden.
+
+Per route en per dag: oordeel **Gaan / Let op / Niet doen (of met gids)**, score, tips,
+uurtabel (7–16 u) met temperatuur, wind, sneeuw en bewolking op het hoogste punt,
+nachtvorst, verse sneeuw en het lawinegevaar op tophoogte en voor de helling van de route.
+
+| Route | Start | Rijden | Hoogte | Stijging | Type | Afdaling |
+|---|---|---|---|---|---|---|
+| Dolomitenhütte | Kreithof, Tristach | 10 min | 1040–1620 m | ~580 hm | geprepareerd pad | zelfde weg |
+| Compedal-skihut | Assling | 20 min | ~1100–1490 m | 390 hm | geprepareerd pad | rodelbaan |
+| Zettersfeld – Schoberköpfl | Zettersfeld Zentrum | 20 min | 1800–2240 m | 440 hm | deels vrij terrein | piste |
+| Hochstein – Hochsteinhütte | Lienz | 8 min | ~1030–2020 m | ~990 hm | langs de piste | piste |
+| Golzentipp | Obertilliach | 45 min | 1450–2317 m | 860 hm | langs de piste | piste |
+
+Met een vinkje komen er 'volgende stap'-routes bij met afdaling door vrij terrein
+(Stronachkogel, Lesach-Riegel, Dorfberg, Tessenberger Alm). Die zijn pas iets
+met diepsneeuwtechniek, lawinekennis of een gids.
+
+**Hoe het oordeel werkt:** lawinegevaar telt alleen waar het voor de route uitmaakt
+(zwaar bij vrij terrein, licht bij 'deels', niet bij pad/piste behalve niveau 4+).
+Verder: wind, regen, sneeuwval tijdens de tour, zicht, kou bij de start, dooi,
+nachtvorst na dooi (harscheisen mee), verse sneeuw (spoor trekken) en rijtijd.
+
+Bronnen routes: osttirol.com (beginnerstoeren) en lienzer-bergbahnen.at (pistentourregels).
+Hoogtes, tijden en coördinaten zijn richtwaarden.
+
+## Bestanden
+
+- `index.html`: skiweer (pistes)
+- `toeren.html`: toerski-weer
+- `stijl.css`: gedeelde opmaak
+
 ## Waarom geen online pagina?
 
 Een pagina op claude.ai mag geen live data van andere websites ophalen.

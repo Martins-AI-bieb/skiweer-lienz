@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toerski-weer Lienz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stijl.css">
+<style>
+.verdict{display:inline-block;font:700 15px Barlow,sans-serif;border-radius:6px;padding:2px 10px;color:#fff}
+.v-go{background:var(--good)}.v-let{background:#d98a00}.v-no{background:var(--bad)}
+.type{display:inline-block;font-size:13px;border-radius:999px;padding:1px 9px;background:var(--line);margin-right:4px}
+.hours{overflow-x:auto;margin-top:10px}
+.hours table{border-collapse:collapse;font-size:13px;width:100%}
+.hours th,.hours td{padding:2px 4px;text-align:center;white-space:nowrap}
+.hours th{color:var(--mute);font-weight:500;text-align:left}
+.hours td.bad{color:var(--bad);font-weight:600}
+.hours td.snow{color:#2e86de;font-weight:600}
+.card ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.card ul li{margin:3px 0}
+.desc{font-size:15px;margin:8px 0 0}
+.groep{margin-top:28px}
+.groep h3{font-size:24px;margin-bottom:4px}
+.win .verdict{margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Toerski-weer Lienz</h1>
+        <p>Makkelijke toerroutes: omhoog lopen, via piste of bestaand pad naar beneden · vakantie 29 december – 7 januari</p>
+        <nav class="tabs"><a href="index.html">Pistes</a><a href="toeren.html" aria-current="page">Toerski</a></nav>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <span class="status" id="status">Gegevens laden…</span>
+        <button class="btn" id="reload">Vernieuwen</button>
+      </div>
+    </div>
+    <div class="days" id="days" role="tablist" aria-label="Kies een dag"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="next"> Ook ‘volgende stap’-routes tonen (afdaling door vrij terrein)</label>
+      <span>Omlijnde dagen = vakantie · oranje = gekozen dag</span>
+    </div>
+    <div id="err"></div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2 id="advTitle">Beste tour</h2>
+      <p class="sub">Beoordeling voor een tour tussen 8:00 en 13:00: lawinegevaar (alleen waar het voor de route telt), wind, zicht, kou, dooi, nachtvorst en verse sneeuw.</p>
+      <div class="hero">
+        <div class="win" id="win"></div>
+        <div class="rank" id="rank"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 id="detTitle">Per route</h2>
+      <p class="sub">Temperatuur, wind en sneeuw per uur op het hoogste punt van de route. Groen = gaan, oranje = let op, rood = niet doen of alleen met gids.</p>
+      <div id="cards"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Lawinegevaar</h2>
+      <p class="sub" id="avSub">Laatste lawinebulletin van de Euregio.</p>
+      <div class="aval" id="aval"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Spelregels voor pistentouren</h2>
+      <ul class="note" style="font-size:15px;color:var(--ink)">
+        <li>Loop omhoog langs de rand van de piste, achter elkaar, en alleen op de aangegeven routes.</li>
+        <li>Bij de Lienzer Bergbahnen (Zettersfeld, Hochstein) mag je alleen tijdens de openingstijden van de liften de piste op.</li>
+        <li>Na sluitingstijd werken de pistenbullys, vaak aan een lier met een staalkabel over de piste: levensgevaarlijk. Blijf dan van de piste.</li>
+        <li>Afgesloten pistes nooit betreden. Honden aan de lijn.</li>
+        <li>Rodelbanen (zoals naar de Dolomitenhütte): let op sleeërs bij de afdaling, vooral bochten.</li>
+        <li>Voor alles buiten piste en pad: lawinepieper, schep en sonde, en bij twijfel of niveau 3+ een berggids.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Routes: <a href="https://www.osttirol.com/en/active-outdoor/ski-touring/ski-tours-for-beginners" target="_blank" rel="noopener">osttirol.com – beginnerstoeren met geprepareerde afdaling</a>, <a href="https://www.osttirol.com/en/aktiv-outdoor/skitouren/skitouren-fuer-anfaenger/pleasure-ski-tours-for-beginners" target="_blank" rel="noopener">osttirol.com – genietroutes voor beginners</a>, <a href="https://www.lienzer-bergbahnen.at/en/ski-touring-in-osttirol" target="_blank" rel="noopener">Lienzer Bergbahnen – skitouren</a>. Weer: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Lawinegevaar: <a href="https://avalanche.report" target="_blank" rel="noopener">avalanche.report</a>.</p>
+    <p>Hoogtes, tijden en coördinaten zijn richtwaarden (bronnen spreken elkaar soms tegen). Dit is een hulpmiddel om te plannen, geen vervanging van eigen beoordeling ter plekke, het lawinebulletin van de dag zelf of een berggids.</p>
+  </div>
+</footer>
+
+<script>
+{
+// typ: pad = geprepareerd pad/rodelbaan, piste = langs de piste, deels = deels vrij terrein, vrij = vrij terrein
+const ROUTES=[
+ {id:'dolomitenhuette',name:'Dolomitenhütte',van:'Kreithof, Tristach',drive:10,typ:'pad',lat:46.802,lon:12.788,bot:1040,top:1620,hm:580,tijd:'1:30 u',km:3.3,asp:['N','NO','NW'],aspTxt:'noord',av:'AT-07-29-02',
+  af:'zelfde weg terug (geprepareerd, parallel aan rodelbaan)',hut:'Dolomitenhütte',
+  desc:'Het klassieke oefenrondje: een geprepareerd spoor naar de hut, ook populair als avondtour. Het eerste steile stuk kan ijzig zijn; dan kun je via de rodelbaan omlopen. Betaald parkeren bij Gasthof Kreithof.',
+  link:'https://www.osttirol.com/en/active-outdoor/ski-touring/ski-tours-for-beginners'},
+ {id:'compedal',name:'Compedal-skihut',van:'Assling',drive:20,typ:'pad',lat:46.80,lon:12.52,bot:1100,top:1490,hm:390,tijd:'1:30 u',km:2.1,asp:['Z','ZO','ZW'],aspTxt:'zuid, zonnig',av:'AT-07-27',
+  af:'over de geprepareerde rodelbaan',hut:'Compedal-skihut',
+  desc:'Korte, rustige tour over een goed gemarkeerd bospad of de vlakkere variant langs de rodelbaan. Mooi voor een eerste keer. Hoogtes zijn een schatting.',
+  link:'https://www.osttirol.com/en/active-outdoor/ski-touring/ski-tours-for-beginners'},
+ {id:'zettersfeld',name:'Zettersfeld – Schoberköpfl',van:'Parkeerplaats Zettersfeld Zentrum',drive:20,typ:'deels',lat:46.87,lon:12.78,bot:1800,top:2240,hm:440,tijd:'1:50 u',km:2.7,asp:['Z','ZO','ZW'],aspTxt:'zuid',av:'AT-07-28',
+  af:'over de pistes van de Lienzer Bergbahnen',hut:'Panoramarestaurant Steinermandl',lifttijden:true,
+  desc:'Links van het skigebied richting het stuwmeer over besneeuwde alpenweiden, vlak voor de top weer bij de piste. Alleen tijdens de openingstijden van de lift. Bij hoger lawinegevaar: blijf langs de pisterand.',
+  link:'https://www.osttirol.com/en/active-outdoor/ski-touring/ski-tours-for-beginners'},
+ {id:'hochstein',name:'Hochstein – Hochsteinhütte',van:'Lienz, dalstation Hochstein',drive:8,typ:'piste',lat:46.815,lon:12.735,bot:1030,top:2020,hm:990,tijd:'ca. 3 u',km:null,asp:['N','NO'],aspTxt:'noord / noordoost',av:'AT-07-27',
+  af:'over de piste (dalafdaling naar Lienz)',hut:'Moosalm, Sternalm, Hochsteinhütte',lifttijden:true,
+  desc:'Pistentour langs de gemarkeerde stijgsporen via Moosalm en Sternalm naar de Hochsteinhütte. Lang (bijna 1000 hoogtemeters), maar je kunt bij elke hut omkeren. Hoogtes en tijd zijn richtwaarden.',
+  link:'https://www.lienzer-bergbahnen.at/en/ski-touring-in-osttirol'},
+ {id:'golzentipp',name:'Golzentipp',van:'Obertilliach',drive:45,typ:'piste',lat:46.712,lon:12.628,bot:1450,top:2317,hm:860,tijd:'2:45 u',km:3.6,asp:['Z','ZW'],aspTxt:'zuid',av:'AT-07-29-02',
+  af:'over de pistes van de Obertilliacher Bergbahnen',hut:'Connyalm (2070 m)',
+  desc:'Langs de pisterand naar het bergstation van de Glamplift (bordjes volgen), dan een geprepareerd spoor tot net onder de top. Alleen de laatste meters zijn vrij terrein.',
+  link:'https://www.osttirol.com/en/active-outdoor/ski-touring/ski-tours-for-beginners'},
+ {id:'stronachkogel',next:true,name:'Stronachkogel',van:'Iselsberg-Stronach',drive:15,typ:'vrij',lat:46.855,lon:12.86,bot:1120,top:1831,hm:710,tijd:'2:00 u',km:3.1,asp:['Z','ZW','ZO'],aspTxt:'zuid, zonnig',av:'AT-07-28',
+  af:'vrij terrein (diepsneeuw)',hut:null,desc:'Matig steile weiden, rustig. Afdaling door vrij terrein: diepsneeuwtechniek nodig.',link:'https://www.osttirol.com/en/aktiv-outdoor/skitouren/skitouren-fuer-anfaenger/pleasure-ski-tours-for-beginners'},
+ {id:'lesach',next:true,name:'Lesach-Riegel',van:'Kals am Großglockner',drive:35,typ:'vrij',lat:46.985,lon:12.66,bot:1420,top:2131,hm:710,tijd:'2:30 u',km:5.6,asp:['Z','ZW'],aspTxt:'zuid, zonnig',av:'AT-07-28',
+  af:'vrij terrein (diepsneeuw)',hut:'hut onderweg',desc:'Zacht glooiend terrein, open bos, zonnig.',link:'https://www.osttirol.com/en/aktiv-outdoor/skitouren/skitouren-fuer-anfaenger/pleasure-ski-tours-for-beginners'},
+ {id:'dorfberg',next:true,name:'Dorfberg',van:'St. Oswald, Kartitsch',drive:40,typ:'vrij',lat:46.725,lon:12.51,bot:1375,top:2115,hm:740,tijd:'2:30 u',km:6.6,asp:['Z','ZO'],aspTxt:'zuid',av:'AT-07-29',
+  af:'vrij terrein (diepsneeuw)',hut:null,desc:'Mooie top met kruis en uitzicht. Afdaling door vrij terrein.',link:'https://www.osttirol.com/en/aktiv-outdoor/skitouren/skitouren-fuer-anfaenger/pleasure-ski-tours-for-beginners'},
+ {id:'tessenberg',next:true,name:'Tessenberger Alm – Steinrastl',van:'Heinfels',drive:30,typ:'vrij',lat:46.735,lon:12.45,bot:1100,top:2020,hm:920,tijd:'2:00 u',km:7.3,asp:['N','NO','NW'],aspTxt:'gemengd, bos en hoogvlakte',av:'AT-07-29-01',
+  af:'vrij terrein (diepsneeuw)',hut:null,desc:'In haarspeldbochten door het bos, dan over een hoogvlakte. Afdaling door vrij terrein.',link:'https://www.osttirol.com/en/aktiv-outdoor/skitouren/skitouren-fuer-anfaenger/pleasure-ski-tours-for-beginners'}
+];
+const TYP={pad:'geprepareerd pad',piste:'langs de piste',deels:'deels vrij terrein',vrij:'vrij terrein'};
+const HOL=['2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06','2027-01-07'];
+const LV={low:1,moderate:2,considerable:3,high:4,very_high:5};
+const LVN=['','laag','matig','aanzienlijk','groot','zeer groot'];
+const PROB={new_snow:'nieuwe sneeuw',wind_slab:'ventsneeuw (windtransport)',persistent_weak_layers:'oude zwakke lagen',wet_snow:'natte sneeuw',gliding_snow:'glijsneeuw',cornices:'overwechten',no_distinct_avalanche_problem:'geen duidelijk probleem',favourable_situation:'gunstige situatie'};
+const ASP_EN={N:'N',NE:'NO',E:'O',SE:'ZO',S:'Z',SW:'ZW',W:'W',NW:'NW'};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=ymd(new Date());
+const tom=(()=>{const d=new Date();d.setDate(d.getDate()+1);return ymd(d)})();
+const WD=['zo','ma','di','wo','do','vr','za'],MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+const dObj=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dLabel=s=>{const d=dObj(s);return `${['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`};
+const r0=x=>x==null||isNaN(x)?'–':Math.round(x);
+const r1=x=>x==null||isNaN(x)?'–':(Math.round(x*10)/10).toLocaleString('nl-NL');
+
+let W=null,AV=null,DAILY=null,sel=null,showNext=false,days=[];
+try{showNext=localStorage.getItem('tourNext')==='1';const s=localStorage.getItem('skiSel');if(s)sel=s}catch(e){}
+$('next').checked=showNext;
+
+async function load(){
+  $('status').textContent='Gegevens laden…';$('err').innerHTML='';
+  const pts=ROUTES.flatMap(a=>[[a.lat,a.lon,a.bot],[a.lat,a.lon,a.top]]);
+  const url='https://api.open-meteo.com/v1/forecast?latitude='+pts.map(p=>p[0]).join(',')+'&longitude='+pts.map(p=>p[1]).join(',')+'&elevation='+pts.map(p=>p[2]).join(',')+
+    '&hourly=temperature_2m,snowfall,rain,cloud_cover,wind_gusts_10m,wind_speed_10m,freezing_level_height,snow_depth&daily=sunrise,sunset&past_days=5&forecast_days=16&timezone=Europe%2FVienna';
+  const [w,av]=await Promise.allSettled([
+    fetch(url).then(r=>{if(!r.ok)throw new Error('weer '+r.status);return r.json()}),
+    fetch('https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json').then(r=>{if(!r.ok)throw new Error('lawine '+r.status);return r.json()})
+  ]);
+  const errs=[];
+  if(w.status==='fulfilled'){
+    const arr=w.value;
+    ROUTES.forEach((a,i)=>{a.B=arr[2*i].hourly;a.T=arr[2*i+1].hourly});
+    DAILY=arr[0].daily;W=ROUTES[0].T.time;days=[...new Set(W.map(t=>t.slice(0,10)))];
+  }else errs.push('Weerdata kon niet geladen worden ('+w.reason.message+'). Ben je online?');
+  if(av.status==='fulfilled')AV=av.value.bulletins||[];else errs.push('Lawinebulletin kon niet geladen worden.');
+  if(errs.length)$('err').innerHTML=errs.map(e=>`<div class="err">${esc(e)}</div>`).join('');
+  const n=new Date();$('status').textContent=W?`Bijgewerkt ${pad(n.getHours())}:${pad(n.getMinutes())}`:'Geen data';
+  if(!sel||!days.includes(sel)||sel<today)sel=days.includes(tom)?tom:days[0];
+  render();
+}
+
+const H=(d,h)=>W.indexOf(`${d}T${pad(h)}:00`);
+function sum(a,i,j){let s=0;for(let k=Math.max(i,0);k<j&&k<a.length;k++)s+=a[k]||0;return s}
+function mean(a,i,j){let s=0,n=0;for(let k=i;k<j;k++)if(a[k]!=null){s+=a[k];n++}return n?s/n:null}
+function mx(a,i,j){let m=null;for(let k=i;k<j;k++)if(a[k]!=null&&(m==null||a[k]>m))m=a[k];return m}
+function mn(a,i,j){let m=null;for(let k=i;k<j;k++)if(a[k]!=null&&(m==null||a[k]<m))m=a[k];return m}
+
+function stats(r,d){
+  const i0=H(d,0),i6=H(d,6),i8=H(d,8),i13=H(d,13);
+  if(i8<0||r.T.temperature_2m[i13]==null)return null;
+  const T=r.T,B=r.B,mid=k=>(T.temperature_2m[k]+B.temperature_2m[k])/2;
+  let warm=0;for(let k=Math.max(i8-48,0);k<i8;k++)if(mid(k)>0.5)warm++;
+  let nmin=99;for(let k=i0;k<i6;k++)nmin=Math.min(nmin,mid(k));
+  return{
+    f24:sum(T.snowfall,i8-24,i8),f72:sum(T.snowfall,i8-72,i8),
+    tour:sum(T.snowfall,i8,i13+1),rain:sum(B.rain,i8,i13+1),
+    tStart:B.temperature_2m[i8],tTop:mean(T.temperature_2m,i8,i13+1),tTopMax:mx(T.temperature_2m,i8,i13+1),
+    gust:mx(T.wind_gusts_10m,i8,i13+1),cloud:mean(T.cloud_cover,i8,i13+1),
+    nightCloud:mean(T.cloud_cover,i0,i6),nmin,warm,dT:(T.snow_depth[i8]??0)*100,dB:(B.snow_depth[i8]??0)*100,
+    fl:mx(T.freezing_level_height,i8,i13+1)
+  };
+}
+
+function avFor(r){
+  if(!AV)return null;
+  const b=AV.find(b=>b.regions.some(x=>x.regionID===r.av||x.regionID.startsWith(r.av+'-')||r.av.startsWith(x.regionID+'-')));
+  if(!b)return null;
+  const lvAt=el=>{let l=0;for(const d of b.dangerRatings){const e=d.elevation||{},v=LV[d.mainValue]||0;const bound=x=>x==='treeline'?1800:Number(x);
+    if(e.lowerBound&&el<bound(e.lowerBound))continue;if(e.upperBound&&el>=bound(e.upperBound))continue;l=Math.max(l,v)}return l};
+  const lv=lvAt(r.top);
+  const probs=(b.avalancheProblems||[]).filter(p=>{const e=p.elevation||{};const bound=x=>x==='treeline'?1800:Number(x);
+    if(e.lowerBound&&r.top<bound(e.lowerBound))return false;if(e.upperBound&&r.bot>=bound(e.upperBound))return false;return true});
+  const hit=probs.filter(p=>(p.aspects||[]).some(a=>r.asp.includes(ASP_EN[a])));
+  return{b,lv,probs,hit};
+}
+
+function judge(r,s,av){
+  const R=[];let sc=70,lvl=0; // lvl 0 groen,1 oranje,2 rood
+  const add=(v,t,l=0)=>{v=Math.round(v);if(v)R.push({v,t});sc+=v;lvl=Math.max(lvl,l)};
+  const open=r.typ==='vrij'?1:r.typ==='deels'?0.5:0;
+  if(av&&av.lv){
+    if(open===1){if(av.lv>=3)add(-45,`lawinegevaar ${av.lv}: niet zonder gids`,2);else if(av.lv===2)add(-12,'lawinegevaar 2: terreinkeuze belangrijk',1);}
+    else if(open===0.5){if(av.lv>=3)add(-15,`lawinegevaar ${av.lv}: blijf langs de piste`,1);else if(av.lv===2)add(-4,'lawinegevaar 2');}
+    else if(av.lv>=4)add(-10,`lawinegevaar ${av.lv}: let op afsluitingen`,1);
+    if(open&&av.hit.length)add(-8*open,`lawineprobleem op ${r.aspTxt.split(',')[0]}-hellingen`,1);
+  }
+  if(s.gust>70)add(-30,`storm (${r0(s.gust)} km/u)`,2);else if(s.gust>50)add(-14,`harde wind boven (${r0(s.gust)} km/u)`,1);else if(s.gust>35)add(-5,'stevige wind');
+  if(s.rain>1)add(-20,'regen',1);
+  if(s.tour>8)add(-12*(open||0.5),`sneeuwt flink tijdens tour (${r0(s.tour)} cm)`,open?1:0);
+  if(s.cloud>85)add(-12*(0.4+open),'slecht zicht',open?1:0);else if(s.cloud<35)add(6,'zonnig');
+  if(s.tStart<-14)add(-10,`erg koud bij start (${r0(s.tStart)}°)`,1);else if(s.tStart<-9)add(-4,`koud bij start (${r0(s.tStart)}°)`);
+  if(s.tTopMax>3)add(-8,'warm: natte sneeuw na het middaguur',open?1:0);
+  if(s.nmin<-2&&s.nightCloud<40&&s.warm>4)add(-4,'nachtvorst na dooi: ’s ochtends hard en ijzig');
+  if(s.f24>=10&&r.typ!=='piste')add(-6,`${r0(s.f24)} cm vers: zwaar spoor trekken`);
+  if(s.f72>=10&&r.typ==='piste'||r.typ==='pad'&&s.f72>=5&&s.f72<20)add(4,'verse sneeuw voor de afdaling');
+  if(s.dB<15&&r.typ==='pad')add(-6,'weinig natuursneeuw onderaan (model): check of het pad open is');
+  else if(s.dB<15&&r.typ!=='piste')add(-15,'weinig sneeuw onderaan (model)',1);
+  add(-r.drive/10,`${r.drive} min rijden`);
+  if(r.next)add(-5,'volgende-stap-route');
+  sc=Math.max(0,Math.min(100,Math.round(sc)));
+  if(lvl<2&&sc<35)lvl=Math.max(lvl,1);
+  return{sc,R,lvl};
+}
+
+function tips(r,s,av,j){
+  const t=[];
+  if(j.lvl===2&&av&&av.lv>=3&&r.typ==='vrij')t.push('Vandaag alleen met een berggids; kies anders een route over pad of piste.');
+  if(r.lifttijden)t.push('Alleen tijdens de openingstijden van de lift de piste op.');
+  if(s.nmin<-2&&s.warm>4)t.push('Harscheisen (stijgijzers voor ski) mee: het spoor kan ’s ochtends hard bevroren zijn.');
+  if(s.tTopMax>2)t.push('Vroeg starten en rond het middaguur beneden zijn: daarna wordt de sneeuw nat en zwaar.');
+  if(s.tStart<-9)t.push('Koud: start iets later in de zon, extra handschoenen en een thermosfles mee.');
+  if(s.gust>35)t.push('Wind op de top: windjack en muts klaar, overgang (huiden eraf) in de luwte doen.');
+  if(s.f24>=10)t.push('Verse sneeuw: neem de beurt om voorop te lopen; spoor trekken is zwaar werk.');
+  if(r.typ==='pad')t.push('Afdaling over pad of rodelbaan: houd je snelheid in de hand en let op sleeërs.');
+  if(!t.length)t.push('Prima omstandigheden om te oefenen: kickturns, tempo en overgangen.');
+  return t;
+}
+
+function sunTxt(d){if(!DAILY)return'';const i=DAILY.time.indexOf(d);if(i<0)return'';const f=s=>s.slice(11,16);return `zon op ${f(DAILY.sunrise[i])}, onder ${f(DAILY.sunset[i])}`}
+
+function hoursTable(r,d){
+  const hs=[7,8,9,10,11,12,13,14,15,16];
+  const T=r.T;
+  const row=(lab,f)=>`<tr><th>${lab}</th>${hs.map(h=>f(H(d,h))).join('')}</tr>`;
+  return `<div class="hours"><table><thead><tr><th></th>${hs.map(h=>`<th>${h}u</th>`).join('')}</tr></thead><tbody>
+  ${row('Temp. top',k=>`<td class="${T.temperature_2m[k]>1?'bad':''}">${r0(T.temperature_2m[k])}°</td>`)}
+  ${row('Wind (stoten)',k=>`<td class="${T.wind_gusts_10m[k]>50?'bad':''}">${r0(T.wind_gusts_10m[k])}</td>`)}
+  ${row('Sneeuw cm',k=>`<td class="${T.snowfall[k]>=0.5?'snow':''}">${T.snowfall[k]>=0.1?r1(T.snowfall[k]):''}</td>`)}
+  ${row('Bewolking',k=>`<td>${r0(T.cloud_cover[k])}%</td>`)}
+  </tbody></table></div>`;
+}
+
+function render(){
+  $('days').innerHTML=days.map(d=>{const o=dObj(d);const c=['day'];if(d===sel)c.push('sel');if(HOL.includes(d))c.push('hol');if(d<today)c.push('past');
+    return `<button class="${c.join(' ')}" data-d="${d}" role="tab" aria-selected="${d===sel}">${WD[o.getDay()]}<b>${o.getDate()}</b>${MON[o.getMonth()]}</button>`}).join('')+
+    HOL.filter(d=>!days.includes(d)).map(d=>{const o=dObj(d);return `<button class="day hol" disabled title="Nog buiten de verwachting">${WD[o.getDay()]}<b>${o.getDate()}</b>${MON[o.getMonth()]}</button>`}).join('');
+  const sd=$('days').querySelector('.sel');if(sd)$('days').scrollLeft=sd.offsetLeft-$('days').offsetLeft-80;
+  if(!W)return;
+  const list=ROUTES.filter(r=>showNext||!r.next);
+  const res=list.map(r=>{const s=stats(r,sel),av=avFor(r);return{r,s,av,...(s?judge(r,s,av):{sc:null,R:[],lvl:0})}});
+  const ok=res.filter(x=>x.s).sort((a,b)=>a.lvl-b.lvl||b.sc-a.sc);
+  const VD=['v-go','v-let','v-no'],VT=['Gaan','Let op','Niet doen / met gids'];
+  const rel=sel===tom?'Morgen, ':sel===today?'Vandaag, ':'';
+  $('advTitle').textContent=`${rel}${dLabel(sel)}: welke tour?`;
+  if(ok.length){const w=ok[0],s=w.s;
+    $('win').innerHTML=`<div class="lbl">Beste tour · ${esc(sunTxt(sel))}</div><h3>${esc(w.r.name)}</h3>
+      <div class="meta">${esc(w.r.van)} · ${w.r.drive} min rijden · ${w.r.bot}–${w.r.top} m · ${w.r.hm} hm · ${esc(w.r.tijd)}</div>
+      <span class="verdict ${VD[w.lvl]}">${VT[w.lvl]}</span>
+      <div class="big"><div><b>${r0(s.tStart)}°</b><span>bij start, 8:00</span></div><div><b>${r0(s.gust)}</b><span>windstoten top km/u</span></div><div><b>${w.av?w.av.lv||'–':'–'}</b><span>lawinegevaar op tophoogte</span></div></div>
+      <ul class="tips">${tips(w.r,s,w.av,w).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+  }else $('win').innerHTML='<div class="lbl">Geen data voor deze dag</div>';
+  $('rank').innerHTML=ok.map(x=>`<div class="row" data-id="${x.r.id}"><div class="n">${esc(x.r.name)}<small>${TYP[x.r.typ]} · ${x.r.hm} hm · ${x.r.drive} min</small></div>
+    <div class="bar"><i style="width:${x.sc}%;background:${['var(--good)','#d98a00','var(--bad)'][x.lvl]}"></i></div><div class="s">${x.sc}</div>
+    <div class="chips"><span class="verdict ${VD[x.lvl]}" style="font-size:13px;padding:0 8px">${VT[x.lvl]}</span>${x.R.filter(y=>Math.abs(y.v)>=3).sort((p,q)=>Math.abs(q.v)-Math.abs(p.v)).slice(0,4).map(y=>`<span class="chip ${y.v>0?'p':'m'}">${y.v>0?'+':''}${y.v} ${esc(y.t)}</span>`).join('')}</div></div>`).join('');
+  $('detTitle').textContent=`Per route · ${dLabel(sel)}`;
+  const card=x=>{const r=x.r,s=x.s,av=x.av;if(!s)return `<div class="card" id="c-${r.id}"><h3>${esc(r.name)}</h3><p>Geen data.</p></div>`;
+    return `<div class="card" id="c-${r.id}"><h3>${esc(r.name)}</h3>
+    <div class="where">${esc(r.van)} · ${r.drive} min rijden<br><span class="type">${TYP[r.typ]}</span><span class="asp ${r.asp.includes('N')?'N':'Z'}">${esc(r.asp[0])}</span>${esc(r.aspTxt)}</div>
+    <span class="verdict ${VD[x.lvl]}">${VT[x.lvl]} · ${x.sc}/100</span>
+    <p class="desc">${esc(r.desc)}</p>
+    <div class="kv" style="margin-top:10px">
+      <span>Hoogte · stijging · tijd</span><b>${r.bot}–${r.top} m · ${r.hm} hm · ${esc(r.tijd)}${r.km?` · ${r1(r.km)} km`:''}</b>
+      <span>Afdaling</span><b>${esc(r.af)}</b>
+      ${r.hut?`<span>Hut</span><b>${esc(r.hut)}</b>`:''}
+      <span>Temp. start 8:00 / top</span><b>${r1(s.tStart)}° / ${r1(s.tTop)}°</b>
+      <span>Laagste temp. nacht</span><b>${r1(s.nmin)}°</b>
+      <span>Vers 24 u / 72 u</span><b>${r0(s.f24)} / ${r0(s.f72)} cm</b>
+      <span>Sneeuw onder / boven (model)</span><b>${r0(s.dB)} / ${r0(s.dT)} cm</b>
+      <span>Windstoten top</span><b>${r0(s.gust)} km/u</b>
+      <span>Lawinegevaar op tophoogte</span><b>${av&&av.lv?`<span class="lv lv${av.lv}">${av.lv}</span>`:'–'}</b>
+    </div>
+    ${av&&av.hit.length&&r.typ!=='pad'?`<p class="desc"><b>Lawineprobleem op deze helling:</b> ${esc([...new Set(av.hit.map(p=>PROB[p.problemType]||p.problemType))].join(', '))}</p>`:''}
+    <ul>${tips(r,s,av,x).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    ${hoursTable(r,sel)}
+    <div class="links"><a href="${r.link}" target="_blank" rel="noopener">Routebeschrijving ↗</a></div></div>`};
+  const easy=res.filter(x=>!x.r.next),nxt=res.filter(x=>x.r.next);
+  $('cards').innerHTML=`<div class="grid">${easy.map(card).join('')}</div>`+
+    (nxt.length?`<div class="groep"><h3>Volgende stap: afdaling door vrij terrein</h3><p class="sub">Voor later in de vakantie of met een gids: de afdaling gaat niet over piste of pad, dus je hebt diepsneeuwtechniek en lawinekennis nodig.</p><div class="grid">${nxt.map(card).join('')}</div></div>`:'');
+  if(AV){
+    const vt=AV[0]?.validTime;if(vt){const e=new Date(vt.endTime);$('avSub').textContent=`Laatste lawinebulletin van de Euregio, geldig tot ${dLabel(ymd(e))} ${pad(e.getHours())}:${pad(e.getMinutes())}. Het bulletin voor de volgende dag verschijnt rond 17:00. Voor dagen verder weg is er nog geen bulletin. Teksten in het Engels.`}
+    const seen=new Map();list.forEach(r=>{const x=avFor(r);if(!x)return;const k=x.b.bulletinID||x.b.regions[0].regionID;if(!seen.has(k))seen.set(k,{...x,names:[]});seen.get(k).names.push(r.name)});
+    $('aval').innerHTML=[...seen.values()].map(x=>{const lv=Math.max(...x.b.dangerRatings.map(d=>LV[d.mainValue]||0));
+      return `<div class="card"><h3><span class="lv lv${lv}">${lv}</span> ${LVN[lv]}</h3><div class="where">${x.names.map(esc).join(', ')}</div>
+      ${(x.b.avalancheProblems||[]).map(p=>`<p><b>${esc(PROB[p.problemType]||p.problemType)}</b>: ${esc((p.aspects||[]).map(a=>ASP_EN[a]||a).join(' '))}${p.elevation?.lowerBound?` · boven ${esc(p.elevation.lowerBound==='treeline'?'boomgrens':p.elevation.lowerBound+' m')}`:''}${p.elevation?.upperBound?` · onder ${esc(p.elevation.upperBound==='treeline'?'boomgrens':p.elevation.upperBound+' m')}`:''}</p>`).join('')}
+      <p>${esc((x.b.avalancheActivity?.highlights||'').replace(/<[^>]+>/g,' '))}</p></div>`}).join('');
+  }
+}
+
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;sel=b.dataset.d;try{localStorage.setItem('skiSel',sel)}catch(x){}render()});
+$('rank').addEventListener('click',e=>{const r=e.target.closest('.row');if(r)$('c-'+r.dataset.id)?.scrollIntoView({behavior:'smooth'})});
+$('next').addEventListener('change',e=>{showNext=e.target.checked;try{localStorage.setItem('tourNext',showNext?'1':'0')}catch(x){}render()});
+$('reload').addEventListener('click',load);
+load();
+}
+</script>
+</body>
+</html>

@@ -51,6 +51,13 @@
 <main>
   <section>
     <div class="wrap">
+      <h2 id="wbTitle">Toer-weerbericht</h2>
+      <div class="wb" id="wb"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
       <h2 id="advTitle">Beste tour</h2>
       <p class="sub">Beoordeling voor een tour tussen 8:00 en 13:00: lawinegevaar (alleen waar het voor de route telt), wind, zicht, kou, dooi, nachtvorst en verse sneeuw.</p>
       <div class="hero">
@@ -275,6 +282,7 @@ function render(){
   const list=ROUTES.filter(r=>showNext||!r.next);
   const res=list.map(r=>{const s=stats(r,sel),av=avFor(r);return{r,s,av,...(s?judge(r,s,av):{sc:null,R:[],lvl:0})}});
   const ok=res.filter(x=>x.s).sort((a,b)=>a.lvl-b.lvl||b.sc-a.sc);
+  weerbericht(res.filter(x=>x.s));
   const VD=['v-go','v-let','v-no'],VT=['Gaan','Let op','Niet doen / met gids'];
   const rel=sel===tom?'Morgen, ':sel===today?'Vandaag, ':'';
   $('advTitle').textContent=`${rel}${dLabel(sel)}: welke tour?`;
@@ -320,6 +328,53 @@ function render(){
       ${(x.b.avalancheProblems||[]).map(p=>`<p><b>${esc(PROB[p.problemType]||p.problemType)}</b>: ${esc((p.aspects||[]).map(a=>ASP_EN[a]||a).join(' '))}${p.elevation?.lowerBound?` · boven ${esc(p.elevation.lowerBound==='treeline'?'boomgrens':p.elevation.lowerBound+' m')}`:''}${p.elevation?.upperBound?` · onder ${esc(p.elevation.upperBound==='treeline'?'boomgrens':p.elevation.upperBound+' m')}`:''}</p>`).join('')}
       <p>${esc((x.b.avalancheActivity?.highlights||'').replace(/<[^>]+>/g,' '))}</p></div>`}).join('');
   }
+}
+
+function weerbericht(res){
+  const rel=sel===tom?'morgen, ':sel===today?'vandaag, ':'';
+  $('wbTitle').textContent=`Toer-weerbericht ${rel}${dLabel(sel)}`;
+  if(!res.length){$('wb').innerHTML='<p>Geen weerdata voor deze dag.</p>';return}
+  const en=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' en '+a[a.length-1];
+  const nm=x=>x.r.name,by=(k,d=-1)=>[...res].sort((a,b)=>d*(a.s[k]-b.s[k]));
+  const waar=arr=>{if(res.length>2&&arr.length===res.length)return 'op alle routes';
+    if(res.length>3&&arr.length===res.length-1)return `overal behalve bij ${nm(res.find(x=>!arr.includes(x)))}`;
+    return 'bij '+en(arr.map(nm))};
+  const p1=[],p2=[];
+  // ondergrond en verse sneeuw
+  const f72=by('f72'),f24=by('f24');
+  if(f72[0].s.f72<2)p1.push('De afgelopen drie dagen is er geen verse sneeuw gevallen: de sporen liggen er vast en uitgelopen bij.');
+  else{
+    p1.push(`Over drie dagen viel de meeste sneeuw bij ${nm(f72[0])} (${r0(f72[0].s.f72)} cm boven).`);
+    const deep=f24.filter(x=>x.s.f24>=10);
+    if(deep.length)p1.push(`Afgelopen nacht kwam er flink wat bij ${waar(deep)}: wie voorop loopt, trekt een zwaar spoor.`);
+    else if(f24[0].s.f24>=2)p1.push(`Afgelopen nacht viel er een dun laagje (tot ${r0(f24[0].s.f24)} cm).`);
+  }
+  const frost=res.filter(x=>x.s.nmin<-2&&x.s.nightCloud<40&&x.s.warm>4);
+  if(frost.length)p1.push(`Na de dooi van de afgelopen dagen vriest het 's nachts weer stevig ${waar(frost)}: 's ochtends is het spoor hard en kan het ijzig zijn, neem harscheisen mee.`);
+  const wet=res.filter(x=>x.s.tTopMax>2);
+  if(wet.length)p1.push(`Het wordt rond het middaguur boven nul ${waar(wet)}: start vroeg, want daarna wordt de sneeuw nat en zwaar.`);
+  else p1.push('Het blijft de hele ochtend onder nul, dus de sneeuw blijft droog en stroef.');
+  const thin=res.filter(x=>x.s.dB<15);
+  if(thin.length)p1.push(`Onderaan ligt weinig natuursneeuw ${waar(thin)} (volgens het model): check of het pad of de rodelbaan open is.`);
+  // weer tijdens de tour
+  const cold=by('tStart',1)[0];
+  p2.push(`Bij de start om 8:00 is het het koudst bij ${nm(cold)}: ${r0(cold.s.tStart)}°${cold.s.tStart<=-12?'. Neem extra handschoenen en een thermosfles mee, en wacht eventueel op de zon':''}.`);
+  const snow=by('tour').filter(x=>x.s.tour>=2),rain=res.filter(x=>x.s.rain>1);
+  if(snow.length)p2.push(`Tussen 8 en 13 uur sneeuwt het ${waar(snow)}, tot ${r0(snow[0].s.tour)} cm: weinig zicht, blijf strikt op het spoor.`);
+  if(rain.length)p2.push(`Onderaan regent het ${waar(rain)}.`);
+  const sun=res.filter(x=>x.s.cloud<35),grey=res.filter(x=>x.s.cloud>80);
+  if(!snow.length){if(sun.length===res.length)p2.push('Op alle routes een zonnige ochtend.');else if(grey.length===res.length)p2.push('Overal grijs, met vlak licht bij de afdaling.');
+    else{if(sun.length)p2.push(`De meeste zon heb je ${waar(sun)}.`);if(grey.length)p2.push(`Grijs ${waar(grey)}.`)}}
+  const wind=by('gust').filter(x=>x.s.gust>40);
+  p2.push(wind.length?`Op de top staat stevige wind ${waar(wind)} (stoten tot ${r0(wind[0].s.gust)} km/u): doe de overgang, met de huiden eraf, in de luwte.`:'Weinig wind op de toppen.');
+  if(AV&&sel<=tom){const lv=Math.max(0,...res.map(x=>x.av?.lv||0));
+    if(lv){const hit=res.filter(x=>x.av?.hit.length&&x.r.typ!=='pad');
+      p2.push(`Lawinegevaar: tot niveau ${lv} (${LVN[lv]}). Op de paden en langs de piste ben je veilig${hit.length?`; het lawineprobleem ligt wel op de hellingen ${waar(hit)}, blijf daar op het spoor`:''}.`)}}
+  else if(sel>tom)p2.push('Voor deze dag is er nog geen lawinebulletin; kijk de avond ervoor na 17:00.'+(f72[0].s.f72>=30?` Na ${r0(f72[0].s.f72)} cm verse sneeuw stijgt het lawinegevaar meestal: houd routes over pad of piste aan.`:''));
+  const go=res.filter(x=>x.lvl===0),no=res.filter(x=>x.lvl===2);
+  p2.push(go.length?`Groen licht ${waar(go)}.`:'Geen enkele route krijgt deze dag groen licht.');
+  if(no.length)p2.push(`Niet doen of alleen met gids: ${en(no.map(nm))}.`);
+  $('wb').innerHTML=`<p>${esc(p1.join(' '))}</p><p>${esc(p2.join(' '))}</p>`;
 }
 
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;sel=b.dataset.d;try{localStorage.setItem('skiSel',sel)}catch(x){}render()});

@@ -54,6 +54,8 @@ Start op 50, daarna plus- en minpunten:
 Tweede pagina, bereikbaar via de knop **Toerski** bovenaan. Voor makkelijke toerroutes:
 omhoog lopen, en over piste of bestaand pad weer naar beneden.
 
+Bovenaan staat een **toer-weerbericht** in gewone taal: verse sneeuw en spoor, nachtvorst (harscheisen), dooi rond het middaguur, kou bij de start, zon, wind op de toppen, lawinegevaar en welke routes groen licht hebben.
+
 Per route en per dag: oordeel **Gaan / Let op / Niet doen (of met gids)**, score, tips,
 uurtabel (7–16 u) met temperatuur, wind, sneeuw en bewolking op het hoogste punt,
 nachtvorst, verse sneeuw en het lawinegevaar op tophoogte en voor de helling van de route.

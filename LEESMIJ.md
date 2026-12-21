@@ -3,6 +3,14 @@
 Dashboard voor de skivakantie in Lienz (Oostenrijk), 29 december 2026 – 7 januari 2027.
 Laat per dag zien in welk skigebied (binnen ca. 45 minuten rijden) de sneeuw het best is.
 
+## Online (om te delen)
+
+**https://martins-ai-bieb.github.io/skiweer-lienz/**
+
+Deze link werkt op laptop en telefoon, ook voor vrienden. De site staat op GitHub Pages
+(repository `Martins-AI-bieb/skiweer-lienz`, openbaar). Wijzigingen gaan online met
+`git push`; GitHub heeft ongeveer een minuut nodig om de site bij te werken.
+
 ## Openen
 
 Dubbelklik `index.html`. De pagina opent in je browser en haalt bij elke keer openen

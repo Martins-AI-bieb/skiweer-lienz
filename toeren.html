@@ -94,7 +94,7 @@
 <footer>
   <div class="wrap">
     <p>Routes: <a href="https://www.osttirol.com/en/active-outdoor/ski-touring/ski-tours-for-beginners" target="_blank" rel="noopener">osttirol.com – beginnerstoeren met geprepareerde afdaling</a>, <a href="https://www.osttirol.com/en/aktiv-outdoor/skitouren/skitouren-fuer-anfaenger/pleasure-ski-tours-for-beginners" target="_blank" rel="noopener">osttirol.com – genietroutes voor beginners</a>, <a href="https://www.lienzer-bergbahnen.at/en/ski-touring-in-osttirol" target="_blank" rel="noopener">Lienzer Bergbahnen – skitouren</a>. Weer: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Lawinegevaar: <a href="https://avalanche.report" target="_blank" rel="noopener">avalanche.report</a>.</p>
-    <p>Hoogtes, tijden en coördinaten zijn richtwaarden (bronnen spreken elkaar soms tegen). Dit is een hulpmiddel om te plannen, geen vervanging van eigen beoordeling ter plekke, het lawinebulletin van de dag zelf of een berggids.</p>
+    <p>Hoogtes, tijden en coördinaten zijn richtwaarden (bronnen spreken elkaar soms tegen). GPX-tracks: Osttirol Tourismus, gratis; ze bevatten geen hoogtegegevens. Dit is een hulpmiddel om te plannen, geen vervanging van eigen beoordeling ter plekke, het lawinebulletin van de dag zelf of een berggids.</p>
   </div>
 </footer>
 
@@ -102,34 +102,34 @@
 {
 // typ: pad = geprepareerd pad/rodelbaan, piste = langs de piste, deels = deels vrij terrein, vrij = vrij terrein
 const ROUTES=[
- {id:'dolomitenhuette',name:'Dolomitenhütte',van:'Kreithof, Tristach',drive:10,typ:'pad',lat:46.802,lon:12.788,bot:1040,top:1620,hm:580,tijd:'1:30 u',km:3.3,asp:['N','NO','NW'],aspTxt:'noord',av:'AT-07-29-02',
+ {id:'dolomitenhuette',name:'Dolomitenhütte',van:'Kreithof, Tristach',drive:10,typ:'pad',lat:46.798,lon:12.818,bot:1046,top:1620,hm:580,tijd:'1:30 u',km:3.3,asp:['N','NO','NW'],aspTxt:'noord',av:'AT-07-29-02',
   af:'zelfde weg terug (geprepareerd, parallel aan rodelbaan)',hut:'Dolomitenhütte',
   desc:'Het klassieke oefenrondje: een geprepareerd spoor naar de hut, ook populair als avondtour. Het eerste steile stuk kan ijzig zijn; dan kun je via de rodelbaan omlopen. Betaald parkeren bij Gasthof Kreithof.',
-  link:'https://www.osttirol.com/en/active-outdoor/ski-touring/ski-tours-for-beginners'},
- {id:'compedal',name:'Compedal-skihut',van:'Assling',drive:20,typ:'pad',lat:46.80,lon:12.52,bot:1100,top:1490,hm:390,tijd:'1:30 u',km:2.1,asp:['Z','ZO','ZW'],aspTxt:'zuid, zonnig',av:'AT-07-27',
+  link:'https://www.osttirol.com/en/active-outdoor/ski-touring/detail/skitour-kreithof-dolomitenhuette',gpx:[['GPX-track','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/121169756']]},
+ {id:'compedal',name:'Compedal-skihut',van:'Assling',drive:20,typ:'pad',lat:46.79,lon:12.623,bot:1100,top:1490,hm:390,tijd:'1:30 u',km:2.1,asp:['Z','ZO','ZW'],aspTxt:'zuid, zonnig',av:'AT-07-27',
   af:'over de geprepareerde rodelbaan',hut:'Compedal-skihut',
   desc:'Korte, rustige tour over een goed gemarkeerd bospad of de vlakkere variant langs de rodelbaan. Mooi voor een eerste keer. Hoogtes zijn een schatting.',
-  link:'https://www.osttirol.com/en/active-outdoor/ski-touring/ski-tours-for-beginners'},
- {id:'zettersfeld',name:'Zettersfeld – Schoberköpfl',van:'Parkeerplaats Zettersfeld Zentrum',drive:20,typ:'deels',lat:46.87,lon:12.78,bot:1800,top:2240,hm:440,tijd:'1:50 u',km:2.7,asp:['Z','ZO','ZW'],aspTxt:'zuid',av:'AT-07-28',
+  link:'https://www.osttirol.com/en/active-outdoor/ski-touring/detail/skitour-zur-compedal-schihuette',gpx:[['GPX-track','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/99727639']]},
+ {id:'zettersfeld',name:'Zettersfeld – Schoberköpfl',van:'Parkeerplaats Zettersfeld Zentrum',drive:20,typ:'deels',lat:46.864,lon:12.79,bot:1800,top:2240,hm:440,tijd:'1:50 u',km:2.7,asp:['Z','ZO','ZW'],aspTxt:'zuid',av:'AT-07-28',
   af:'over de pistes van de Lienzer Bergbahnen',hut:'Panoramarestaurant Steinermandl',lifttijden:true,
   desc:'Links van het skigebied richting het stuwmeer over besneeuwde alpenweiden, vlak voor de top weer bij de piste. Alleen tijdens de openingstijden van de lift. Bij hoger lawinegevaar: blijf langs de pisterand.',
-  link:'https://www.osttirol.com/en/active-outdoor/ski-touring/ski-tours-for-beginners'},
+  link:'https://www.osttirol.com/en/active-outdoor/ski-touring/detail/skitour-zettersfeld-zentrum-schoberkoepfl',gpx:[['GPX-track (skiroute 13)','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/121157523'],['GPX vanaf Faschingalm','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/121159695']]},
  {id:'hochstein',name:'Hochstein – Hochsteinhütte',van:'Lienz, dalstation Hochstein',drive:8,typ:'piste',lat:46.815,lon:12.735,bot:1030,top:2020,hm:990,tijd:'ca. 3 u',km:null,asp:['N','NO'],aspTxt:'noord / noordoost',av:'AT-07-27',
   af:'over de piste (dalafdaling naar Lienz)',hut:'Moosalm, Sternalm, Hochsteinhütte',lifttijden:true,
   desc:'Pistentour langs de gemarkeerde stijgsporen via Moosalm en Sternalm naar de Hochsteinhütte. Lang (bijna 1000 hoogtemeters), maar je kunt bij elke hut omkeren. Hoogtes en tijd zijn richtwaarden.',
-  link:'https://www.lienzer-bergbahnen.at/en/ski-touring-in-osttirol'},
- {id:'golzentipp',name:'Golzentipp',van:'Obertilliach',drive:45,typ:'piste',lat:46.712,lon:12.628,bot:1450,top:2317,hm:860,tijd:'2:45 u',km:3.6,asp:['Z','ZW'],aspTxt:'zuid',av:'AT-07-29-02',
+  link:'https://www.lienzer-bergbahnen.at/en/ski-touring-in-osttirol',gpx:[],gpxNote:'Geen GPX gevonden: volg de bordjes en gemarkeerde stijgsporen langs de piste. Let op: de GPX ‘Skitour Hochstein 2827 m’ is een andere berg in Villgraten.'},
+ {id:'golzentipp',name:'Golzentipp',van:'Obertilliach',drive:45,typ:'piste',lat:46.7095,lon:12.609,bot:1450,top:2317,hm:860,tijd:'2:45 u',km:3.6,asp:['Z','ZW'],aspTxt:'zuid',av:'AT-07-29-02',
   af:'over de pistes van de Obertilliacher Bergbahnen',hut:'Connyalm (2070 m)',
-  desc:'Langs de pisterand naar het bergstation van de Glamplift (bordjes volgen), dan een geprepareerd spoor tot net onder de top. Alleen de laatste meters zijn vrij terrein.',
-  link:'https://www.osttirol.com/en/active-outdoor/ski-touring/ski-tours-for-beginners'},
- {id:'stronachkogel',next:true,name:'Stronachkogel',van:'Iselsberg-Stronach',drive:15,typ:'vrij',lat:46.855,lon:12.86,bot:1120,top:1831,hm:710,tijd:'2:00 u',km:3.1,asp:['Z','ZW','ZO'],aspTxt:'zuid, zonnig',av:'AT-07-28',
-  af:'vrij terrein (diepsneeuw)',hut:null,desc:'Matig steile weiden, rustig. Afdaling door vrij terrein: diepsneeuwtechniek nodig.',link:'https://www.osttirol.com/en/aktiv-outdoor/skitouren/skitouren-fuer-anfaenger/pleasure-ski-tours-for-beginners'},
- {id:'lesach',next:true,name:'Lesach-Riegel',van:'Kals am Großglockner',drive:35,typ:'vrij',lat:46.985,lon:12.66,bot:1420,top:2131,hm:710,tijd:'2:30 u',km:5.6,asp:['Z','ZW'],aspTxt:'zuid, zonnig',av:'AT-07-28',
-  af:'vrij terrein (diepsneeuw)',hut:'hut onderweg',desc:'Zacht glooiend terrein, open bos, zonnig.',link:'https://www.osttirol.com/en/aktiv-outdoor/skitouren/skitouren-fuer-anfaenger/pleasure-ski-tours-for-beginners'},
- {id:'dorfberg',next:true,name:'Dorfberg',van:'St. Oswald, Kartitsch',drive:40,typ:'vrij',lat:46.725,lon:12.51,bot:1375,top:2115,hm:740,tijd:'2:30 u',km:6.6,asp:['Z','ZO'],aspTxt:'zuid',av:'AT-07-29',
-  af:'vrij terrein (diepsneeuw)',hut:null,desc:'Mooie top met kruis en uitzicht. Afdaling door vrij terrein.',link:'https://www.osttirol.com/en/aktiv-outdoor/skitouren/skitouren-fuer-anfaenger/pleasure-ski-tours-for-beginners'},
- {id:'tessenberg',next:true,name:'Tessenberger Alm – Steinrastl',van:'Heinfels',drive:30,typ:'vrij',lat:46.735,lon:12.45,bot:1100,top:2020,hm:920,tijd:'2:00 u',km:7.3,asp:['N','NO','NW'],aspTxt:'gemengd, bos en hoogvlakte',av:'AT-07-29-01',
-  af:'vrij terrein (diepsneeuw)',hut:null,desc:'In haarspeldbochten door het bos, dan over een hoogvlakte. Afdaling door vrij terrein.',link:'https://www.osttirol.com/en/aktiv-outdoor/skitouren/skitouren-fuer-anfaenger/pleasure-ski-tours-for-beginners'}
+  desc:'Start bij de parkeerplaats van het Almfamilyhotel Scherer. De variant via de Bannwaldweg loopt het langst over de piste; via Gripp is korter maar heeft een steil bosstuk (soms harscheisen nodig). Alleen de laatste meters naar de top zijn vrij terrein.',
+  link:'https://www.osttirol.com/aktiv-outdoor/skitouren/detail/skitour-golzentipp-ueber-gripp-2317m',gpx:[['GPX via Bannwaldweg (meest over de piste)','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/121277168'],['GPX via Gripp (korter, steil bosstuk)','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/2509983']]},
+ {id:'stronachkogel',next:true,name:'Stronachkogel',van:'Iselsberg-Stronach',drive:15,typ:'vrij',lat:46.829,lon:12.859,bot:1120,top:1831,hm:710,tijd:'2:00 u',km:3.1,asp:['Z','ZW','ZO'],aspTxt:'zuid, zonnig',av:'AT-07-28',
+  af:'vrij terrein (diepsneeuw)',hut:null,desc:'Matig steile weiden, rustig. Afdaling door vrij terrein: diepsneeuwtechniek nodig.',link:'https://www.osttirol.com/aktiv-outdoor/skitouren/detail/skitour-stronachkogel-1831m',gpx:[['GPX-track','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/2509913']]},
+ {id:'lesach',next:true,name:'Lesach-Riegel',van:'Kals am Großglockner',drive:35,typ:'vrij',lat:46.985,lon:12.644,bot:1420,top:2131,hm:710,tijd:'2:30 u',km:5.6,asp:['Z','ZW'],aspTxt:'zuid, zonnig',av:'AT-07-28',
+  af:'vrij terrein (diepsneeuw)',hut:'hut onderweg',desc:'Zacht glooiend terrein, open bos, zonnig.',link:'https://www.osttirol.com/aktiv-outdoor/skitouren/detail/skitour-lesach-riegel-2131-m',gpx:[['GPX-track','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/94605124']]},
+ {id:'dorfberg',next:true,name:'Dorfberg',van:'St. Oswald, Kartitsch',drive:40,typ:'vrij',lat:46.737,lon:12.482,bot:1375,top:2115,hm:740,tijd:'2:30 u',km:6.6,asp:['Z','ZO'],aspTxt:'zuid',av:'AT-07-29',
+  af:'vrij terrein (diepsneeuw)',hut:null,desc:'Mooie top met kruis en uitzicht. Afdaling door vrij terrein.',link:'https://www.osttirol.com/aktiv-outdoor/skitouren/detail/skitour-von-st-oswald-auf-den-dorfberg-2115m',gpx:[['GPX-track','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/121178526']]},
+ {id:'tessenberg',next:true,name:'Tessenberger Alm',van:'Heinfels',drive:30,typ:'vrij',lat:46.7545,lon:12.463,bot:1100,top:2020,hm:920,tijd:'2:00 u',km:7.3,asp:['N','NO','NW'],aspTxt:'gemengd, bos en hoogvlakte',av:'AT-07-29-01',
+  af:'vrij terrein (diepsneeuw)',hut:null,desc:'In haarspeldbochten door het bos, dan over een hoogvlakte. Afdaling door vrij terrein.',link:'https://www.osttirol.com/aktiv-outdoor/skitouren/detail/skitour-tessenberger-alm-1950m',gpx:[['GPX-track (Tessenberger Alm)','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/2509910']]}
 ];
 const TYP={pad:'geprepareerd pad',piste:'langs de piste',deels:'deels vrij terrein',vrij:'vrij terrein'};
 const HOL=['2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06','2027-01-07'];
@@ -308,7 +308,7 @@ function render(){
     ${av&&av.hit.length&&r.typ!=='pad'?`<p class="desc"><b>Lawineprobleem op deze helling:</b> ${esc([...new Set(av.hit.map(p=>PROB[p.problemType]||p.problemType))].join(', '))}</p>`:''}
     <ul>${tips(r,s,av,x).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
     ${hoursTable(r,sel)}
-    <div class="links"><a href="${r.link}" target="_blank" rel="noopener">Routebeschrijving ↗</a></div></div>`};
+    <div class="links"><a href="${r.link}" target="_blank" rel="noopener">Routebeschrijving ↗</a>${(r.gpx||[]).map(g=>`<a href="${g[1]}" target="_blank" rel="noopener">${esc(g[0])} ⤓</a>`).join('')}</div>${r.gpxNote?`<p class="desc" style="font-size:14px;color:var(--mute)">${esc(r.gpxNote)}</p>`:''}</div>`};
   const easy=res.filter(x=>!x.r.next),nxt=res.filter(x=>x.r.next);
   $('cards').innerHTML=`<div class="grid">${easy.map(card).join('')}</div>`+
     (nxt.length?`<div class="groep"><h3>Volgende stap: afdaling door vrij terrein</h3><p class="sub">Voor later in de vakantie of met een gids: de afdaling gaat niet over piste of pad, dus je hebt diepsneeuwtechniek en lawinekennis nodig.</p><div class="grid">${nxt.map(card).join('')}</div></div>`:'');

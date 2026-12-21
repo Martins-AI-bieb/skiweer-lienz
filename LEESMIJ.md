@@ -74,6 +74,12 @@ met diepsneeuwtechniek, lawinekennis of een gids.
 Verder: wind, regen, sneeuwval tijdens de tour, zicht, kou bij de start, dooi,
 nachtvorst na dooi (harscheisen mee), verse sneeuw (spoor trekken) en rijtijd.
 
+**GPX-tracks:** elke routekaart heeft een link naar de gratis GPX van Osttirol Tourismus
+(osttirol.com). Openen in een app als Outdooractive, Komoot of Gaia GPS en offline opslaan.
+De tracks bevatten geen hoogtegegevens. Voor Hochstein bestaat geen GPX: volg daar de bordjes
+langs de piste. Golzentipp heeft twee varianten: via Bannwaldweg (meest over de piste) en
+via Gripp (korter, steil bosstuk).
+
 Bronnen routes: osttirol.com (beginnerstoeren) en lienzer-bergbahnen.at (pistentourregels).
 Hoogtes, tijden en coördinaten zijn richtwaarden.
 

@@ -63,10 +63,16 @@ nachtvorst, verse sneeuw en het lawinegevaar op tophoogte en voor de helling van
 | Route | Start | Rijden | Hoogte | Stijging | Type | Afdaling |
 |---|---|---|---|---|---|---|
 | Dolomitenhütte | Kreithof, Tristach | 10 min | 1040–1620 m | ~580 hm | geprepareerd pad | zelfde weg |
-| Compedal-skihut | Assling | 20 min | ~1100–1490 m | 390 hm | geprepareerd pad | rodelbaan |
+| Compedal-skihut | Bichl (Assling) | 20 min | ~1530–1920 m | 390 hm | bosweg/bospad | bosweg of rodelbaan |
 | Zettersfeld – Schoberköpfl | Zettersfeld Zentrum | 20 min | 1800–2240 m | 440 hm | deels vrij terrein | piste |
 | Hochstein – Hochsteinhütte | Lienz | 8 min | ~1030–2020 m | ~990 hm | langs de piste | piste |
 | Golzentipp | Obertilliach | 45 min | 1450–2317 m | 860 hm | langs de piste | piste |
+
+**Voor beginners:** elke routekaart heeft een inklapbaar dossier *Alles over deze route*:
+tijd in rustig tempo (250 hm/u + pauzes), start en parkeren, omhoog stap voor stap,
+aandachtspunten, omkeerpunten, hut, afdaling, regels en kaartjes, en wat nog onbekend is.
+Onderaan de pagina staan het leerpad (Compedal → Dolomitenhütte → Zettersfeld → Golzentipp →
+Hochstein), een checklist voor vertrek, een paklijst, techniektips en noodnummers (140 / 112).
 
 Met een vinkje komen er 'volgende stap'-routes bij met afdaling door vrij terrein
 (Stronachkogel, Lesach-Riegel, Dorfberg, Tessenberger Alm). Die zijn pas iets

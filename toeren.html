@@ -23,6 +23,17 @@
 .groep{margin-top:28px}
 .groep h3{font-size:24px;margin-bottom:4px}
 .win .verdict{margin-top:8px}
+details.dos{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 14px}
+details.dos summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+details.dos summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+details.dos[open]{padding-bottom:12px}
+details.dos h4{font:700 17px "Barlow Condensed",sans-serif;margin:12px 0 2px}
+details.dos p,details.dos li{font-size:15px}
+details.dos p{margin:4px 0}
+details.dos ol,details.dos ul{margin:4px 0;padding-left:20px}
+.leerpad{margin:0 0 8px;padding-left:22px;max-width:80ch}
+.leerpad li{margin:6px 0}
+.beginlink{color:var(--ice)}
 </style>
 </head>
 <body>
@@ -31,7 +42,7 @@
     <div class="top">
       <div>
         <h1>Toerski-weer Lienz</h1>
-        <p>Makkelijke toerroutes: omhoog lopen, via piste of bestaand pad naar beneden · vakantie 29 december – 7 januari</p>
+        <p>Makkelijke toerroutes: omhoog lopen, via piste of bestaand pad naar beneden · vakantie 29 december – 7 januari · <a class="beginlink" href="#beginners">Nieuw met toeren? Begin hier</a></p>
         <nav class="tabs"><a href="index.html">Pistes</a><a href="toeren.html" aria-current="page">Toerski</a></nav>
       </div>
       <div style="display:flex;gap:12px;align-items:center">
@@ -83,9 +94,56 @@
     </div>
   </section>
 
-  <section>
+  <section id="beginners">
     <div class="wrap">
-      <h2>Spelregels voor pistentouren</h2>
+      <h2>Voor beginners</h2>
+      <p class="sub">Jullie leerpad: begin kort en makkelijk en bouw op. Ga pas naar de volgende stap als de vorige goed voelde, ook op de afdaling.</p>
+      <ol class="leerpad">
+        <li><b>Compedal-skihut</b> · 390 hm · bosweg en rodelbaan, geen liftkaart. Oefen huiden plakken, kickturns en je tempo.</li>
+        <li><b>Dolomitenhütte</b> · 600 hm · geprepareerd spoor, zelfde weg terug, hut het hele jaar open.</li>
+        <li><b>Zettersfeld – Schoberköpfl</b> · 440 hm · met de gondel naar de start, skiroute 13, afdaling over de piste. Eerste keer over open terrein.</li>
+        <li><b>Golzentipp</b> · 860 hm · langer, steil bosstuk, boven de boomgrens open. Pas na 2–3 tours.</li>
+        <li><b>Hochstein</b> · bijna 1000 hm · weinig officiële informatie: eerst navragen bij de liftmaatschappij.</li>
+      </ol>
+      <details class="dos" open><summary>Checklist: gaan we vandaag?</summary>
+        <ul>
+          <li>Staat de route op <b>Gaan</b> (groen) op deze pagina, en heb je het weerbericht van de ochtend nog even gecheckt?</li>
+          <li>Voelen jullie je allebei fit en uitgerust? Bij twijfel: kortere route.</li>
+          <li>Weet iemand thuis of in het hotel welke route jullie lopen en wanneer jullie terug zijn?</li>
+          <li>Telefoon opgeladen, GPX-track en kaart offline op de telefoon?</li>
+          <li>Start op tijd, zodat je ruim vóór het donker (en bij liftroutes vóór sluitingstijd) beneden bent.</li>
+          <li>Spreek vooraf een omkeertijd af en houd je eraan, ook vlak onder de hut.</li>
+        </ul>
+      </details>
+      <details class="dos"><summary>Wat neem je mee?</summary>
+        <ul>
+          <li>Toerski’s met huiden (thuis of in de winkel even passen), stokken, harscheisen.</li>
+          <li>Laagjes: dun shirt voor de klim, warme jas en muts voor de top en de afdaling, reservehandschoenen.</li>
+          <li>Drinken (thermosfles), iets te eten, zonnebrandcrème, zonnebril én skibril.</li>
+          <li>Kleine EHBO-set, telefoon, contant geld voor hut en parkeren.</li>
+          <li>Buiten piste en pad: lawinepieper, schep en sonde, en weten hoe je ze gebruikt. Op pad en piste heb je ze niet nodig, maar oefenen kan geen kwaad.</li>
+        </ul>
+      </details>
+      <details class="dos"><summary>Techniek: zo gaat het omhoog en omlaag</summary>
+        <ul>
+          <li><b>Tempo:</b> zo rustig dat je nog kunt praten. Liever gelijkmatig door dan snel en vaak stoppen.</li>
+          <li><b>Pas:</b> ski’s niet optillen maar naar voren schuiven; gewicht op de hele ski voor grip.</li>
+          <li><b>Steun (klimhulp):</b> zet hem hoger op steile stukken en lager op vlakke stukken.</li>
+          <li><b>Kickturn:</b> oefen de draai in een zigzag eerst op een vlak stuk. Op een te steil stuk: ski’s uit en een paar meter lopen mag altijd.</li>
+          <li><b>Overgang boven:</b> in de luwte, eerst de jas aan, dan de huiden eraf (op elkaar plakken of in de jas warm houden), schoenen en binding in afdaalstand.</li>
+          <li><b>Afdalen met moeie benen:</b> korte stukjes, sneeuwploeg mag, vaker stoppen. Jullie benen zijn na de klim al moe, dus de afdaling is vaak het zwaarste deel.</li>
+        </ul>
+      </details>
+      <details class="dos"><summary>Noodgeval</summary>
+        <ul>
+          <li><b>Alpine noodhulp Oostenrijk: 140</b> · Europees alarmnummer: <b>112</b> (werkt ook zonder simkaart of beltegoed).</li>
+          <li>De app <b>SOS EU ALP</b> stuurt je positie mee bij een noodoproep in Tirol (vooraf installeren).</li>
+          <li>Iemand gewond of uitgeput? Warm houden, niet alleen laten, positie doorgeven.</li>
+          <li>Toeristenbureau Osttirol: +43 50 212 212 · Lienzer Bergbahnen: +43 4852 639 75.</li>
+          <li>Meer zekerheid: boek voor de eerste tour een berggids of een toerski-beginnerscursus in Lienz. Daar leer je in één dag de techniek én de omgeving kennen.</li>
+        </ul>
+      </details>
+      <h3 style="font-size:24px;margin:24px 0 6px">Spelregels voor pistentouren</h3>
       <ul class="note" style="font-size:15px;color:var(--ink)">
         <li>Loop omhoog langs de rand van de piste, achter elkaar, en alleen op de aangegeven routes.</li>
         <li>Bij de Lienzer Bergbahnen (Zettersfeld, Hochstein) mag je alleen tijdens de openingstijden van de liften de piste op.</li>
@@ -113,9 +171,9 @@ const ROUTES=[
   af:'zelfde weg terug (geprepareerd, parallel aan rodelbaan)',hut:'Dolomitenhütte',
   desc:'Het klassieke oefenrondje: een geprepareerd spoor naar de hut, ook populair als avondtour. Het eerste steile stuk kan ijzig zijn; dan kun je via de rodelbaan omlopen. Betaald parkeren bij Gasthof Kreithof.',
   link:'https://www.osttirol.com/en/active-outdoor/ski-touring/detail/skitour-kreithof-dolomitenhuette',gpx:[['GPX-track','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/121169756']]},
- {id:'compedal',name:'Compedal-skihut',van:'Assling',drive:20,typ:'pad',lat:46.79,lon:12.623,bot:1100,top:1490,hm:390,tijd:'1:30 u',km:2.1,asp:['Z','ZO','ZW'],aspTxt:'zuid, zonnig',av:'AT-07-27',
+ {id:'compedal',name:'Compedal-skihut',van:'Assling',drive:20,typ:'pad',lat:46.79,lon:12.623,bot:1530,top:1920,hm:390,tijd:'1:30 u',km:2.1,asp:['Z','ZO','ZW'],aspTxt:'zuid, zonnig',av:'AT-07-27',
   af:'over de geprepareerde rodelbaan',hut:'Compedal-skihut',
-  desc:'Korte, rustige tour over een goed gemarkeerd bospad of de vlakkere variant langs de rodelbaan. Mooi voor een eerste keer. Hoogtes zijn een schatting.',
+  desc:'Korte, rustige tour over een goed gemarkeerd bospad of de vlakkere variant langs de rodelbaan. Mooi voor een eerste keer. De hut ligt op 1920 m; de start op ca. 1530 m.',
   link:'https://www.osttirol.com/en/active-outdoor/ski-touring/detail/skitour-zur-compedal-schihuette',gpx:[['GPX-track','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/99727639']]},
  {id:'zettersfeld',name:'Zettersfeld – Schoberköpfl',van:'Parkeerplaats Zettersfeld Zentrum',drive:20,typ:'deels',lat:46.864,lon:12.79,bot:1800,top:2240,hm:440,tijd:'1:50 u',km:2.7,asp:['Z','ZO','ZW'],aspTxt:'zuid',av:'AT-07-28',
   af:'over de pistes van de Lienzer Bergbahnen',hut:'Panoramarestaurant Steinermandl',lifttijden:true,
@@ -138,6 +196,70 @@ const ROUTES=[
  {id:'tessenberg',next:true,name:'Tessenberger Alm',van:'Heinfels',drive:30,typ:'vrij',lat:46.7545,lon:12.463,bot:1100,top:2020,hm:920,tijd:'2:00 u',km:7.3,asp:['N','NO','NW'],aspTxt:'gemengd, bos en hoogvlakte',av:'AT-07-29-01',
   af:'vrij terrein (diepsneeuw)',hut:null,desc:'In haarspeldbochten door het bos, dan over een hoogvlakte. Afdaling door vrij terrein.',link:'https://www.osttirol.com/aktiv-outdoor/skitouren/detail/skitour-tessenberger-alm-1950m',gpx:[['GPX-track (Tessenberger Alm)','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/2509910']]}
 ];
+// Beginnersdossier per route. Feiten uit osttirol.com, lienzer-bergbahnen.at en dolomitenresort.at; wat niet bekend is staat bij 'onbekend'.
+const DOS={
+ compedal:{stap:1,off:'1:30 u omhoog',neer:null,
+  start:'Parkeerplaats Bichl (gehucht Bichl, Pustertaler Höhenstraße). Rijroute: Lienz → Thal, linksaf, langs het Wildpark Assling, door Bichl tot de parkeerplaats. Met de bus: halte “Assling Bichl”.',
+  omhoog:['Volg vanaf de parkeerplaats de bosweg.','Na de eerste haarspeldbocht: rechts de bosweg af en door het bos omhoog naar de hut.','Het bospad kruist de bosweg een paar keer. Wordt het te steil of te druk, volg dan gewoon de bosweg: die is vlakker.','Alternatief: de Compedal-skiroute of de rand van de rodelbaan.'],
+  let:['Op de rodelbaan rijden sleeërs: loop aan de rand, achter elkaar.','Kort en weinig hoogtemeters: ideaal om huiden, kickturns en tempo te oefenen.'],
+  keer:['Elk kruispunt met de bosweg is een makkelijk omkeerpunt: volg dan de bosweg terug.'],
+  hut:'Compedal-skihut, 1920 m, met eigen rodelbaan. Openingsdagen in de winter staan niet in de bron: bel of vraag het in Assling na.',
+  neer:'Over de bosweg of de geprepareerde rodelbaan terug (de bron beschrijft de afdaling niet precies). Rustig rijden: sneeuwploeg mag, let op sleeërs in de bochten.',
+  regels:['Geen liftkaart nodig.'],
+  onbekend:['Parkeerkosten en exacte hoogte van de parkeerplaats (ca. 1530 m).','Openingstijden van de hut.','Exacte afdalingsroute.']},
+ dolomitenhuette:{stap:2,off:'1:30 u omhoog, 0:30 u omlaag',
+  start:'Parkeerplaats Landgasthof Kreithof (ca. 1046 m), betaald. Rijroute: Lienz → Tristach, na Tristach rechts, omhoog naar de Tristacher See, dan links naar Kreithof. Hoger rijden is verboden (natuurrodelbaan); de weg is half december – half maart dicht.',
+  omhoog:['Vanaf Kreithof over de geprepareerde verbinding (piste-achtig spoor) omhoog naar de hut.','Het eerste steile stuk kan hard of ijzig zijn: daar kun je via de parallelle rodelbaan omlopen.','Daarna gelijkmatig door het bos tot de Dolomitenhütte (1620 m).'],
+  let:['Populair als avondtour: ’s avonds koplamp mee en reflecterende kleding.','Je deelt de weg met sleeërs: achter elkaar aan de rand lopen.','Bij ijzig spoor helpen harscheisen.'],
+  keer:['Na het eerste steile stuk: als het daar al zwaar of ijzig is, is omkeren een prima keuze.','Elk punt op de weg: je daalt gewoon hetzelfde spoor af.'],
+  hut:'Dolomitenhütte, 1620 m: het hele jaar open, dagelijks 7:30–22:00, warme keuken 11:30–20:30, pinnen kan. Taxi/shuttle alleen tot Kreithof: +43 664 225 3782 (vooraf boeken).',
+  neer:'Dezelfde geprepareerde weg terug naar Kreithof (ca. 30 min). Huiden eraf, schoenen en binding in afdaalstand. Het steile stuk onderaan bij ijzigheid via de rodelbaan nemen.',
+  regels:['Geen liftkaart nodig.','Parkeergeld bij Kreithof.'],
+  onbekend:['Exacte parkeerkosten.']},
+ zettersfeld:{stap:3,off:'1:50 u omhoog, 0:10 u omlaag',
+  start:'Met de gondel van het dalstation Zettersfeld (Gaimberg; gratis skibus of auto) naar het bergstation. Daar begint de tour. Je hebt een liftkaart nodig (Outdoor- of gondelkaart, zie regels).',
+  omhoog:['Vanaf het bergstation links, langs de 4-persoons stoeltjeslift Steinermandl richting “Die Alm” (1825 m).','Volg de bordjes van skiroute nr. 13, eerst door het bos naar de Märchenwiese.','Dan over open alpenweiden, zon in de rug, langs het stuwmeer Lackenboden.','Tot het bergstation van de sleeplift Schoberköpfl; een paar meter lager ligt het Panoramarestaurant Steinermandl (2216 m).'],
+  let:['Niet te vroeg het spoor van de sleeplift oversteken: dat is verboden.','Het stuk over de alpenweiden is open terrein: bij lawinegevaar 3 of hoger en slecht zicht niet doen.','Alleen tijdens de openingstijden van de lift (stijgen én dalen).'],
+  keer:['Die Alm (1825 m), vlak na de start.','Märchenwiese (einde van het bos).','Stuwmeer Lackenboden.'],
+  hut:'Die Alm (1825 m) bij de start, Panoramarestaurant Steinermandl (2216 m) bij de finish, met toiletten.',
+  neer:'Over de pistes van de Lienzer Bergbahnen terug (ca. 10 min tot het bergstation). Kies de makkelijkste piste; met de gondel naar het dal.',
+  regels:['Winter-Outdoorkaart € 315 (seizoen; 4 of 6 ritten per dag, bronnen spreken elkaar tegen: vraag het aan de kassa).','Gondelkaart Zettersfeld € 199 (seizoen). Dagkaarten: zie de kassa.','Regels Lienzer Bergbahnen: alleen tijdens openingstijden, alleen op gemarkeerde routes, langs de pisterand, achter elkaar.','Info: +43 4852 639 75, service@lienzer-bergbahnen.at.'],
+  onbekend:['Dagelijkse lifttijden in de winter (vaak ca. 9:00–16:00: check ter plekke).','Exacte prijs van een losse rit.']},
+ golzentipp:{stap:4,off:'2:45 u omhoog (via Gripp)',
+  start:'Grote parkeerplaats links van het Almfamilyhotel Scherer in Obertilliach (1450 m), bij de gondelbaan. Bus: halte “Obertilliach Ort”.',
+  omhoog:['Via Bannwaldweg: over de piste omhoog tot het bergstation, net erboven het liftspoor oversteken.','Bordje links volgen, over een bruggetje het bos in.','Verder over de rug, richting boomgrens; altijd op de top aanhouden.','Dan een brede hoogvlakte en met een paar zigzags naar de top (2317 m).','Via Gripp: na het bruggetje kort over de bosweg, bij een tweede bordje steil het bos in, deels over het zomerpad; na 1–1½ uur een klein hutje op de boomgrens.'],
+  let:['Het bosstuk (vooral via Gripp) is steil: bij weinig sneeuw of een ijzig spoor zijn harscheisen nodig.','Je steekt een liftspoor over: goed kijken, alleen op de aangegeven plek.','Lang voor ongetrainde benen (860 hm): bewaar energie voor de afdaling.','Boven de boomgrens is het open terrein: bij wind, slecht zicht of lawinegevaar 3+ bij de boomgrens omkeren.'],
+  keer:['Bergstation van de lift (na het pistestuk).','Het hutje op de boomgrens (na ca. 1–1½ uur).'],
+  hut:'Klein hutje op de boomgrens (naam en openingstijden onbekend). In het skigebied: Connyalm (2070 m, bergstation gondel).',
+  neer:'Over de pistes van de Obertilliacher Bergbahnen terug naar het dorp, met een paar snellere stukken. Moe? Neem het rustig en stop bij de Connyalm.',
+  regels:['Op de piste alleen tijdens de openingstijden van de liften.'],
+  onbekend:['Precieze afdalingsroute (de bron breekt af).','Lifttijden en kosten van een losse rit.','Tijden en afstand van de Bannwaldweg-variant.']},
+ hochstein:{stap:5,off:'ca. 3 u (schatting, geen officiële gegevens)',
+  start:'Dalstation Hochstein, Lienz.',
+  omhoog:['Langs de gemarkeerde stijgsporen aan de pisterand, via Moosalm en Sternalm naar de Hochsteinhütte (bordjes volgen).'],
+  let:['Hiervoor hebben we géén officiële routebeschrijving gevonden en ook geen GPX. Doe deze tour pas als je al een paar andere hebt gedaan, en vraag eerst bij de Lienzer Bergbahnen of de Hochstein in de winter open is en waar het stijgspoor loopt.','Lang: bijna 1000 hoogtemeters.'],
+  keer:['Moosalm','Sternalm'],
+  hut:'Moosalm, Sternalm, Hochsteinhütte: openingstijden in de winter onbekend.',
+  neer:'Over de piste terug naar het dal (alleen als de piste open en geprepareerd is).',
+  regels:['Regels Lienzer Bergbahnen: alleen tijdens openingstijden, langs de pisterand, achter elkaar.','Info: +43 4852 639 75.'],
+  onbekend:['Of de Hochstein deze winter geopend is.','Exacte route, hoogtes en tijden.']}
+};
+const TEMPO=250; // hm per uur voor ongetrainde toerskiërs
+function eigenTijd(hm){const m=Math.round(hm/TEMPO*60*1.15/15)*15;return `${Math.floor(m/60)}:${pad(m%60)} u`}
+function dossier(r){const d=DOS[r.id];if(!d)return '';
+  const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  return `<details class="dos"><summary>Alles over deze route · leerstap ${d.stap}</summary>
+  <p><b>Tijd voor jullie:</b> reken op ca. ${eigenTijd(r.hm)} omhoog in rustig tempo (${TEMPO} hm per uur plus pauzes). Officieel: ${esc(d.off)}.</p>
+  <h4>Start en parkeren</h4><p>${esc(d.start)}</p>
+  <h4>Omhoog, stap voor stap</h4><ol>${d.omhoog.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  <h4>Let op</h4>${li(d.let)}
+  <h4>Omkeerpunten</h4>${li(d.keer)}
+  <h4>Hut</h4><p>${esc(d.hut)}</p>
+  <h4>Naar beneden</h4><p>${esc(d.neer)}</p>
+  <h4>Regels en kaartjes</h4>${li(d.regels)}
+  ${d.onbekend?.length?`<h4>Nog onbekend</h4>${li(d.onbekend)}`:''}
+  </details>`}
+
 const TYP={pad:'geprepareerd pad',piste:'langs de piste',deels:'deels vrij terrein',vrij:'vrij terrein'};
 const HOL=['2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06','2027-01-07'];
 const LV={low:1,moderate:2,considerable:3,high:4,very_high:5};
@@ -302,6 +424,7 @@ function render(){
     <div class="where">${esc(r.van)} · ${r.drive} min rijden<br><span class="type">${TYP[r.typ]}</span><span class="asp ${r.asp.includes('N')?'N':'Z'}">${esc(r.asp[0])}</span>${esc(r.aspTxt)}</div>
     <span class="verdict ${VD[x.lvl]}">${VT[x.lvl]} · ${x.sc}/100</span>
     <p class="desc">${esc(r.desc)}</p>
+    ${dossier(r)}
     <div class="kv" style="margin-top:10px">
       <span>Hoogte · stijging · tijd</span><b>${r.bot}–${r.top} m · ${r.hm} hm · ${esc(r.tijd)}${r.km?` · ${r1(r.km)} km`:''}</b>
       <span>Afdaling</span><b>${esc(r.af)}</b>

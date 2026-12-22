@@ -1,0 +1,172 @@
+{
+ "voor": "2026-12-23",
+ "gemaakt": "2026-12-22T13:06:57+01:00",
+ "kort": "Woensdag wordt een rustige, droge skidag met weinig wind. Ga woensdag en niet donderdag, want donderdag komt er mogelijk veel wind en sneeuw.",
+ "zekerheid": {
+  "niveau": "hoog",
+  "uitleg": "Alle zes weermodellen geven een droge dag met weinig wind. Alleen over de hoeveelheid zon verschillen ze. Voor donderdag zijn ze het juist helemaal niet eens: van een beetje wind tot storm."
+ },
+ "eerste": {
+  "id": "zettersfeld",
+  "naam": "Zettersfeld",
+  "waarom": "Op tien minuten rijden, met 5 van de 6 liften open. Het meetstation op 1900 meter geeft ruim 50 cm sneeuw en op de foto van vanmiddag zien de pistes er goed uit. Bovenin blijft het rond min 5 graden, dus een fijne dag om rustig techniek te oefenen."
+ },
+ "planB": {
+  "id": "sillian",
+  "naam": "Hochpustertal",
+  "waarom": "Kies dit als er op de webcam van Zettersfeld wolken hangen: hier is de kans op zon wat groter. Er zijn 6 van de 7 liften open, maar pas 8 van de 13 pistes. Het is 35 minuten rijden."
+ },
+ "toer": {
+  "id": "compedal",
+  "naam": "Compedal-skihut",
+  "advies": "Een korte, rustige toer naar de Compedal-hut kan, als jullie op het bospad of de bosweg blijven. Bij de hut is vandaag 38 cm sneeuw gemeten. Let op sleeërs op de rodelbaan en vraag vooraf of de hut open is. Sla de toeren naar Zettersfeld en Golzentipp nu over: die gaan door open terrein."
+ },
+ "lawine": {
+  "niveau": 3,
+  "geldig": false,
+  "tekst": "Vandaag geldt niveau 3, aanzienlijk, boven de boomgrens. Verse sneeuw ligt op een zwakke oude laag, vooral op steile hellingen op het westen, noorden en oosten. Lawines kunnen makkelijk losgaan, ook van een afstand. Het bulletin voor woensdag komt vandaag rond 17:00; de verwachting is dat het gevaar hetzelfde blijft. Voor jullie betekent dit: op de open pistes en op het pad blijven."
+ },
+ "ochtend": [
+  "Lees het nieuwe lawinebulletin.",
+  "Kijk op de webcam van Zettersfeld of het zicht goed is.",
+  "Check of de liften draaien; de sleeplift Schoberköpfl was dinsdag dicht."
+ ],
+ "gisteren": "",
+ "tabel": [
+  {
+   "id": "zettersfeld",
+   "naam": "Zettersfeld",
+   "liften": "5/6",
+   "gemeten_cm": 52,
+   "meethoogte": 1903,
+   "nacht": {
+    "mediaan": 0.0,
+    "laagst": 0.0,
+    "hoogst": 0.0
+   },
+   "dag": {
+    "mediaan": 0.0,
+    "laagst": 0.0,
+    "hoogst": 0.1
+   },
+   "erna": {
+    "mediaan": 0.5,
+    "laagst": 0.0,
+    "hoogst": 3.7
+   },
+   "wind": {
+    "mediaan": 20.8,
+    "laagst": 9.7,
+    "hoogst": 36.7
+   }
+  },
+  {
+   "id": "glockner",
+   "naam": "Großglockner Resort",
+   "liften": "8/12",
+   "gemeten_cm": 72,
+   "meethoogte": 2081,
+   "nacht": {
+    "mediaan": 0.0,
+    "laagst": 0.0,
+    "hoogst": 0.0
+   },
+   "dag": {
+    "mediaan": 0.0,
+    "laagst": 0.0,
+    "hoogst": 0.1
+   },
+   "erna": {
+    "mediaan": 1.9,
+    "laagst": 0.0,
+    "hoogst": 6.9
+   },
+   "wind": {
+    "mediaan": 37.3,
+    "laagst": 17.3,
+    "hoogst": 46.1
+   }
+  },
+  {
+   "id": "sillian",
+   "naam": "Hochpustertal",
+   "liften": "6/7",
+   "gemeten_cm": 63,
+   "meethoogte": 2193,
+   "nacht": {
+    "mediaan": 0.0,
+    "laagst": 0.0,
+    "hoogst": 0.0
+   },
+   "dag": {
+    "mediaan": 0.0,
+    "laagst": 0.0,
+    "hoogst": 0.0
+   },
+   "erna": {
+    "mediaan": 0.1,
+    "laagst": 0.0,
+    "hoogst": 2.5
+   },
+   "wind": {
+    "mediaan": 17.2,
+    "laagst": 8.6,
+    "hoogst": 29.9
+   }
+  },
+  {
+   "id": "obertilliach",
+   "naam": "Golzentipp",
+   "liften": "5/5",
+   "gemeten_cm": 18,
+   "meethoogte": 1400,
+   "nacht": {
+    "mediaan": 0.0,
+    "laagst": 0.0,
+    "hoogst": 0.0
+   },
+   "dag": {
+    "mediaan": 0.0,
+    "laagst": 0.0,
+    "hoogst": 0.0
+   },
+   "erna": {
+    "mediaan": 0.0,
+    "laagst": 0.0,
+    "hoogst": 1.6
+   },
+   "wind": {
+    "mediaan": 18.9,
+    "laagst": 7.9,
+    "hoogst": 31.3
+   }
+  },
+  {
+   "id": "emberger",
+   "naam": "Emberger Alm",
+   "liften": null,
+   "gemeten_cm": null,
+   "meethoogte": null,
+   "nacht": {
+    "mediaan": 0.0,
+    "laagst": 0.0,
+    "hoogst": 0.0
+   },
+   "dag": {
+    "mediaan": 0.0,
+    "laagst": 0.0,
+    "hoogst": 0.0
+   },
+   "erna": {
+    "mediaan": 0.1,
+    "laagst": 0.0,
+    "hoogst": 1.3
+   },
+   "wind": {
+    "mediaan": 21.6,
+    "laagst": 5.8,
+    "hoogst": 27.4
+   }
+  }
+ ]
+}

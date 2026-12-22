@@ -86,6 +86,7 @@
   </div>
 </footer>
 
+<script src="wind.js"></script>
 <script>
 {
 const AREAS=[
@@ -133,7 +134,7 @@ async function load(){
   $('status').textContent='Gegevens laden…';$('err').innerHTML='';
   const pts=AREAS.flatMap(a=>[[a.lat,a.lon,a.bot],[a.lat,a.lon,a.top]]);
   const url='https://api.open-meteo.com/v1/forecast?latitude='+pts.map(p=>p[0]).join(',')+'&longitude='+pts.map(p=>p[1]).join(',')+'&elevation='+pts.map(p=>p[2]).join(',')+
-    '&hourly=temperature_2m,snowfall,rain,cloud_cover,wind_gusts_10m,freezing_level_height,snow_depth&past_days=5&forecast_days=16&timezone=Europe%2FVienna';
+    '&hourly=temperature_2m,snowfall,rain,cloud_cover,wind_gusts_10m,wind_speed_10m,wind_direction_10m,freezing_level_height,snow_depth&past_days=5&forecast_days=16&timezone=Europe%2FVienna';
   const [w,av]=await Promise.allSettled([
     fetch(url).then(r=>{if(!r.ok)throw new Error('weer '+r.status);return r.json()}),
     fetch('https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json').then(r=>{if(!r.ok)throw new Error('lawine '+r.status);return r.json()})
@@ -265,6 +266,7 @@ function render(){
       <span>Bewolking</span><b>${r0(s.cloud)}%</b>
       <span>Lawinegevaar${a.avProxy?' (buurgebied)':''}</span><b>${av?`<span class="lv lv${av.lv}">${av.lv}</span>`:'–'}</b>
     </div>
+    ${windroos(a.T,H(sel,9),H(sel,16)+1)}
     <div class="links"><a href="${a.snow}" target="_blank" rel="noopener">Sneeuwbericht ↗</a><a href="${a.site}" target="_blank" rel="noopener">Website ↗</a></div>${camLinks(a.id)}</div>`}).join('');
   // avalanche
   if(AV){

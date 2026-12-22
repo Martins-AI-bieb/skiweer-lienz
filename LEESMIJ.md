@@ -24,6 +24,7 @@ Dubbelklik `index.html`. De pagina opent in je browser en haalt bij elke keer op
 - **Sneeuwval per dag**: verse sneeuw per gebied, gevallen en verwacht.
 - **Per skigebied**: verse sneeuw, sneeuwhoogte, temperatuur, wind, bewolking, ligging, lawinegevaar.
 - **Lawinegevaar en toerskiën**: laatste Euregio-lawinebulletin, met knop naar het officiële bulletin.
+- **Windroos**: per skigebied (9–16 u) en per toerroute (8–13 u). Een blad wijst naar de kant waar de wind vandaan komt; langer blad = meer uren. Blauw is rustig, oranje stoten boven 40 km/u, rood boven 60 km/u.
 - **Webcams**: links per skigebied en per toerroute (Compedal heeft geen eigen webcam).
 
 ## Skigebieden
@@ -127,3 +128,4 @@ Goed om te weten:
 - `stijl.css`: gedeelde opmaak
 - `avond.js` en `advies.json`: weergave en inhoud van het avondadvies
 - `avond/`: scripts en opdracht voor de avondrun (`avond/werk/` blijft op de laptop)
+- `wind.js`: tekent de windroos

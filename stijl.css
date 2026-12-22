@@ -105,3 +105,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .cijfers summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .cijfers td{width:auto;padding:4px 10px;white-space:nowrap}
 .cijfers thead th{cursor:default}
+
+.roos{display:flex;align-items:center;gap:14px;margin-top:12px}
+.roos svg{flex:none;width:96px;height:96px}
+.roos circle,.roos path{fill:none;stroke:var(--mute);stroke-opacity:.45}
+.roos text{fill:var(--mute);font:600 11px Barlow,sans-serif;text-anchor:middle}
+.roos b,.roos span{display:block}
+.roos span{color:var(--mute);font-size:14px}

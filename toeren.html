@@ -165,6 +165,7 @@ details.dos ol,details.dos ul{margin:4px 0;padding-left:20px}
   </div>
 </footer>
 
+<script src="wind.js"></script>
 <script>
 {
 // typ: pad = geprepareerd pad/rodelbaan, piste = langs de piste, deels = deels vrij terrein, vrij = vrij terrein
@@ -282,7 +283,7 @@ async function load(){
   $('status').textContent='Gegevens laden…';$('err').innerHTML='';
   const pts=ROUTES.flatMap(a=>[[a.lat,a.lon,a.bot],[a.lat,a.lon,a.top]]);
   const url='https://api.open-meteo.com/v1/forecast?latitude='+pts.map(p=>p[0]).join(',')+'&longitude='+pts.map(p=>p[1]).join(',')+'&elevation='+pts.map(p=>p[2]).join(',')+
-    '&hourly=temperature_2m,snowfall,rain,cloud_cover,wind_gusts_10m,wind_speed_10m,freezing_level_height,snow_depth&daily=sunrise,sunset&past_days=5&forecast_days=16&timezone=Europe%2FVienna';
+    '&hourly=temperature_2m,snowfall,rain,cloud_cover,wind_gusts_10m,wind_speed_10m,wind_direction_10m,freezing_level_height,snow_depth&daily=sunrise,sunset&past_days=5&forecast_days=16&timezone=Europe%2FVienna';
   const [w,av]=await Promise.allSettled([
     fetch(url).then(r=>{if(!r.ok)throw new Error('weer '+r.status);return r.json()}),
     fetch('https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json').then(r=>{if(!r.ok)throw new Error('lawine '+r.status);return r.json()})
@@ -436,6 +437,7 @@ function render(){
     ${av&&av.hit.length&&r.typ!=='pad'?`<p class="desc"><b>Lawineprobleem op deze helling:</b> ${esc([...new Set(av.hit.map(p=>PROB[p.problemType]||p.problemType))].join(', '))}</p>`:''}
     <ul>${tips(r,s,av,x).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
     ${hoursTable(r,sel)}
+    ${windroos(r.T,H(sel,8),H(sel,13)+1)}
     <div class="links"><a href="${r.link}" target="_blank" rel="noopener">Routebeschrijving ↗</a>${(r.gpx||[]).map(g=>`<a href="${g[1]}" target="_blank" rel="noopener">${esc(g[0])} ⤓</a>`).join('')}</div>${camLinks(r.id)}${r.gpxNote?`<p class="desc" style="font-size:14px;color:var(--mute)">${esc(r.gpxNote)}</p>`:''}</div>`};
   const easy=res.filter(x=>!x.r.next),nxt=res.filter(x=>x.r.next);
   $('cards').innerHTML=`<div class="grid">${easy.map(card).join('')}</div>`+

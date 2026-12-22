@@ -18,7 +18,7 @@
   const toer=el.dataset.pagina==='toer';
   const cm=v=>v?(v.hoogst<1?'0':Math.round(v.laagst)===Math.round(v.hoogst)?Math.round(v.hoogst):`${Math.round(v.laagst)}–${Math.round(v.hoogst)}`)+' cm':'–';
   const blok=(k,n,t)=>`<div class="ablok"><h3>${esc(k)}${n?': '+esc(n):''}</h3><p>${esc(t)}</p></div>`;
-  const lw=`<div class="ablok"><h3>Lawinegevaar ${a.lawine.niveau?`<span class="lv lv${Number(a.lawine.niveau)||0}">${Number(a.lawine.niveau)||'?'}</span>`:''}</h3><p>${esc(a.lawine.tekst)}</p>${a.lawine.geldig?'':'<p class="let">Bij het schrijven was het lawinebulletin voor deze dag er nog niet. Kijk na 17:00 zelf in het officiële bulletin.</p>'}</div>`;
+  const lw=`<div class="ablok"><h3>Lawinegevaar ${a.lawine.niveau?`<span class="lv lv${Number(a.lawine.niveau)||0}">${Number(a.lawine.niveau)||'?'}</span>`:''}</h3><p>${esc(a.lawine.tekst)}</p><p><a href="#lawine">Bekijk welke hellingen en hoogtes ↓</a></p>${a.lawine.geldig?'':'<p class="let">Bij het schrijven was het lawinebulletin voor deze dag er nog niet. Kijk na 17:00 zelf in het officiële bulletin.</p>'}</div>`;
   const tb=blok(a.toer.id?'Toer':'Toer: liever niet',a.toer.naam,a.toer.advies);
   const wd=a.wind?blok('Wind','',a.wind):'';
   el.innerHTML=`<div class="wrap"><h2>Avondadvies voor ${rel}, ${esc(dag)}</h2>

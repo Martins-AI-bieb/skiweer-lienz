@@ -6,7 +6,7 @@
 <title>Skiweer Lienz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stijl.css?v=20261222b">
+<link rel="stylesheet" href="stijl.css?v=20261222c">
 </head>
 <body>
 <header>
@@ -70,7 +70,7 @@
 
   <section>
     <div class="wrap">
-      <h2>Lawinegevaar en toerskiën</h2>
+      <h2 id="lawine">Lawinegevaar en toerskiën</h2>
       <p class="sub" id="avSub">Laatste lawinebulletin van de Euregio (Tirol, Zuid-Tirol). Het bulletin voor morgen verschijnt rond 17:00.</p>
       <p class="knoppen"><a class="btn" href="https://avalanche.report/bulletin/latest" target="_blank" rel="noopener">Officieel lawinebulletin ↗</a> <a class="btn" href="https://lawinenwarndienst.ktn.gv.at" target="_blank" rel="noopener">Karinthië (Emberger Alm) ↗</a></p>
       <div class="aval" id="aval"></div>
@@ -86,7 +86,8 @@
   </div>
 </footer>
 
-<script src="wind.js?v=20261222b"></script>
+<script src="wind.js?v=20261222c"></script>
+<script src="lawine.js?v=20261222c"></script>
 <script>
 {
 const AREAS=[
@@ -204,7 +205,6 @@ function avFor(a){
   const lv=Math.max(...b.dangerRatings.map(d=>LV[d.mainValue]||0));
   return{b,lv};
 }
-function avBound(d){const e=d.elevation;if(!e)return'';const f=v=>v==='treeline'?'boomgrens':v+' m';return e.lowerBound?` boven ${f(e.lowerBound)}`:e.upperBound?` onder ${f(e.upperBound)}`:''}
 
 function tipsFor(a,s,av){
   const t=[];
@@ -272,12 +272,8 @@ function render(){
   if(AV){
     const seen=new Map();list.forEach(a=>{const x=avFor(a);if(x){const k=x.b.bulletinID||JSON.stringify(x.b.validTime)+x.b.regions[0].regionID;if(!seen.has(k))seen.set(k,{...x,areas:[]});seen.get(k).areas.push(a.name)}});
     const vt=AV[0]?.validTime;
-    if(vt){const e=new Date(vt.endTime);$('avSub').textContent=`Laatste lawinebulletin van de Euregio, geldig tot ${dLabel(ymd(e))} ${pad(e.getHours())}:${pad(e.getMinutes())}. Het bulletin voor de volgende dag verschijnt rond 17:00. Teksten in het Engels.`}
-    $('aval').innerHTML=[...seen.values()].map(x=>`<div class="card"><h3><span class="lv lv${x.lv}">${x.lv}</span> ${LVN[x.lv]}</h3>
-      <div class="where">${x.areas.map(esc).join(', ')}</div>
-      <div class="kv">${x.b.dangerRatings.map(d=>`<span>Niveau${avBound(d)}</span><b><span class="lv lv${LV[d.mainValue]||0}">${LV[d.mainValue]||'?'}</span></b>`).join('')}</div>
-      <p><b>Problemen:</b> ${[...new Set((x.b.avalancheProblems||[]).map(p=>PROB[p.problemType]||p.problemType))].map(esc).join(', ')||'–'}</p>
-      <p>${esc((x.b.avalancheActivity?.highlights||'').replace(/<[^>]+>/g,' '))}</p></div>`).join('')||'<p>Geen bulletin gevonden.</p>';
+    if(vt){const e=new Date(vt.endTime);$('avSub').textContent=`Laatste lawinebulletin van de Euregio, geldig tot ${dLabel(ymd(e))} ${pad(e.getHours())}:${pad(e.getMinutes())}. Het bulletin voor de volgende dag verschijnt rond 17:00.`}
+    $('aval').innerHTML=[...seen.values()].map(x=>lawineKaart(x.b,x.areas)).join('')||'<p>Geen bulletin gevonden.</p>';
   }
 }
 
@@ -342,6 +338,6 @@ $('reload').addEventListener('click',load);
 load();
 }
 </script>
-<script src="avond.js?v=20261222b"></script>
+<script src="avond.js?v=20261222c"></script>
 </body>
 </html>

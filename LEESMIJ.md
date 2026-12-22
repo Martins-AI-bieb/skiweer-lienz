@@ -26,6 +26,7 @@ Dubbelklik `index.html`. De pagina opent in je browser en haalt bij elke keer op
 - **Lawinegevaar en toerskiën**: laatste Euregio-lawinebulletin, met knop naar het officiële bulletin.
 - **Windbericht**: eigen alinea in het weerbericht op beide pagina's: kracht, richting, piekuur, verloop, gevoelstemperatuur en gevolgen voor liften. Op Toerski ook de overgang in de luwte en waar de wind verse sneeuw kan ophopen. Op een open graat kan het harder waaien dan het model aangeeft.
 - **Windroos**: per skigebied (9–16 u) en per toerroute (8–13 u). Een blad wijst naar de kant waar de wind vandaan komt; langer blad = meer uren. Blauw is rustig, oranje stoten boven 40 km/u, rood boven 60 km/u.
+- **Lawineplaatjes**: per gebied het gevaar per hoogte, en per probleem een roos met de gevaarlijke hellingen, de hoogte, hoeveel plekken, hoe makkelijk het losgaat, hoe groot, en wat je ermee doet. Op Toerski staat erbij welke routes het raakt.
 - **Webcams**: links per skigebied en per toerroute (Compedal heeft geen eigen webcam).
 
 ## Skigebieden
@@ -129,7 +130,8 @@ Goed om te weten:
 - `stijl.css`: gedeelde opmaak
 - `avond.js` en `advies.json`: weergave en inhoud van het avondadvies
 - `avond/`: scripts en opdracht voor de avondrun (`avond/werk/` blijft op de laptop)
-- `wind.js`: tekent de windroos
+- `wind.js`: tekent de windroos en schrijft het windbericht
+- `lawine.js`: tekent de lawinekaarten
 
-**Bij wijzigingen in `stijl.css`, `wind.js` of `avond.js`:** verhoog het nummer achter `?v=` in `index.html` en `toeren.html`.
+**Bij wijzigingen in `stijl.css`, `wind.js`, `lawine.js` of `avond.js`:** verhoog het nummer achter `?v=` in `index.html` en `toeren.html`.
 Anders gebruiken browsers nog tien minuten de oude versie en kan de pagina leeg blijven.

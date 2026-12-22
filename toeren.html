@@ -6,7 +6,7 @@
 <title>Toerski-weer Lienz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stijl.css?v=20261222b">
+<link rel="stylesheet" href="stijl.css?v=20261222c">
 <style>
 .verdict{display:inline-block;font:700 15px Barlow,sans-serif;border-radius:6px;padding:2px 10px;color:#fff}
 .v-go{background:var(--good)}.v-let{background:#d98a00}.v-no{background:var(--bad)}
@@ -90,7 +90,7 @@ details.dos ol,details.dos ul{margin:4px 0;padding-left:20px}
 
   <section>
     <div class="wrap">
-      <h2>Lawinegevaar</h2>
+      <h2 id="lawine">Lawinegevaar</h2>
       <p class="sub" id="avSub">Laatste lawinebulletin van de Euregio.</p>
       <p class="knoppen"><a class="btn" href="https://avalanche.report/bulletin/latest" target="_blank" rel="noopener">Officieel lawinebulletin ↗</a></p>
       <div class="aval" id="aval"></div>
@@ -165,7 +165,8 @@ details.dos ol,details.dos ul{margin:4px 0;padding-left:20px}
   </div>
 </footer>
 
-<script src="wind.js?v=20261222b"></script>
+<script src="wind.js?v=20261222c"></script>
+<script src="lawine.js?v=20261222c"></script>
 <script>
 {
 // typ: pad = geprepareerd pad/rodelbaan, piste = langs de piste, deels = deels vrij terrein, vrij = vrij terrein
@@ -444,12 +445,9 @@ function render(){
   $('cards').innerHTML=`<div class="grid">${easy.map(card).join('')}</div>`+
     (nxt.length?`<div class="groep"><h3>Volgende stap: afdaling door vrij terrein</h3><p class="sub">Voor later in de vakantie of met een gids: de afdaling gaat niet over piste of pad, dus je hebt diepsneeuwtechniek en lawinekennis nodig.</p><div class="grid">${nxt.map(card).join('')}</div></div>`:'');
   if(AV){
-    const vt=AV[0]?.validTime;if(vt){const e=new Date(vt.endTime);$('avSub').textContent=`Laatste lawinebulletin van de Euregio, geldig tot ${dLabel(ymd(e))} ${pad(e.getHours())}:${pad(e.getMinutes())}. Het bulletin voor de volgende dag verschijnt rond 17:00. Voor dagen verder weg is er nog geen bulletin. Teksten in het Engels.`}
+    const vt=AV[0]?.validTime;if(vt){const e=new Date(vt.endTime);$('avSub').textContent=`Laatste lawinebulletin van de Euregio, geldig tot ${dLabel(ymd(e))} ${pad(e.getHours())}:${pad(e.getMinutes())}. Het bulletin voor de volgende dag verschijnt rond 17:00. Voor dagen verder weg is er nog geen bulletin.`}
     const seen=new Map();list.forEach(r=>{const x=avFor(r);if(!x)return;const k=x.b.bulletinID||x.b.regions[0].regionID;if(!seen.has(k))seen.set(k,{...x,names:[]});seen.get(k).names.push(r.name)});
-    $('aval').innerHTML=[...seen.values()].map(x=>{const lv=Math.max(...x.b.dangerRatings.map(d=>LV[d.mainValue]||0));
-      return `<div class="card"><h3><span class="lv lv${lv}">${lv}</span> ${LVN[lv]}</h3><div class="where">${x.names.map(esc).join(', ')}</div>
-      ${(x.b.avalancheProblems||[]).map(p=>`<p><b>${esc(PROB[p.problemType]||p.problemType)}</b>: ${esc((p.aspects||[]).map(a=>ASP_EN[a]||a).join(' '))}${p.elevation?.lowerBound?` · boven ${esc(p.elevation.lowerBound==='treeline'?'boomgrens':p.elevation.lowerBound+' m')}`:''}${p.elevation?.upperBound?` · onder ${esc(p.elevation.upperBound==='treeline'?'boomgrens':p.elevation.upperBound+' m')}`:''}</p>`).join('')}
-      <p>${esc((x.b.avalancheActivity?.highlights||'').replace(/<[^>]+>/g,' '))}</p></div>`}).join('');
+    $('aval').innerHTML=[...seen.values()].map(x=>lawineKaart(x.b,x.names,p=>{const h=list.filter(r=>{const y=avFor(r);return y&&y.b===x.b&&y.hit.includes(p)});return{open:h.filter(r=>r.typ!=='pad').map(r=>r.name),pad:h.filter(r=>r.typ==='pad').map(r=>r.name)}})).join('')||'<p>Geen bulletin gevonden.</p>';
   }
 }
 
@@ -506,6 +504,6 @@ $('reload').addEventListener('click',load);
 load();
 }
 </script>
-<script src="avond.js?v=20261222b"></script>
+<script src="avond.js?v=20261222c"></script>
 </body>
 </html>

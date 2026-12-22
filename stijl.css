@@ -112,3 +112,21 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .roos text{fill:var(--mute);font:600 11px Barlow,sans-serif;text-anchor:middle}
 .roos b,.roos span{display:block}
 .roos span{color:var(--mute);font-size:14px}
+
+:root{--raak:light-dark(#d6453d,#e5645c)}
+.aval{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.lawrij{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:10px 0 0}
+.lawrij>div{flex:1 1 180px}
+.lawrij ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.lawniv{list-style:none;padding:0!important}.lawniv li{margin:4px 0}
+.lawsvg{flex:none;width:92px;height:92px}
+.lawsvg polygon{stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.lawsvg .raak{fill:var(--raak)}.lawsvg .vrij,.lawsvg .leeg{fill:var(--bg)}
+.lawsvg .rand{fill:none;stroke:var(--ink);stroke-width:1.5}
+.lawsvg text{fill:var(--ink);stroke:none;font:700 12px Barlow,sans-serif;text-anchor:middle}
+.lawsvg text.raak{fill:#fff}.lawsvg .cijfer{fill:#111;font-size:19px}
+.lawprob{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.lawprob h4{font:700 20px "Barlow Condensed",sans-serif;margin:0}
+.aval .lawmute{color:var(--mute);font-size:14px}
+.aval .lawraak{border-left:4px solid var(--raak);padding-left:10px;font-weight:600}
+.lawkaart summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--mute)}

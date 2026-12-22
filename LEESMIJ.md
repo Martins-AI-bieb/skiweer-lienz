@@ -100,8 +100,30 @@ via Gripp (korter, steil bosstuk).
 Bronnen routes: osttirol.com (beginnerstoeren) en lienzer-bergbahnen.at (pistentourregels).
 Hoogtes, tijden en coördinaten zijn richtwaarden.
 
+## Avondadvies met AI
+
+Elke avond rond 17:35, na het nieuwe lawinebulletin, draait op de laptop een geplande taak in de Claude-app.
+Die schrijft het blok **Avondadvies** bovenaan beide pagina's: eerste keus, plan B, toeradvies, lawinegevaar,
+hoe zeker de voorspelling is, en wat je 's ochtends nog moet checken.
+
+1. `avond/verzamel.py` haalt zes weermodellen, officiële meetstations, open liften, webcamfoto's en het
+   lawinebulletin op, en vergelijkt de voorspelling van gisteren met de metingen.
+2. Claude leest dat en schrijft een concept volgens `avond/OPDRACHT.md`.
+3. `avond/publiceer.py` controleert het concept en zet `advies.json` online. Het houdt adviezen tegen die niet kloppen:
+   bijvoorbeeld een toer door open terrein bij lawineniveau 3, een veiligheidsgarantie, of 'hoge zekerheid' terwijl de
+   weermodellen het oneens zijn. Het lawineniveau komt altijd rechtstreeks uit het bulletin.
+
+Goed om te weten:
+
+- De laptop moet aan staan, met de Claude-app open. Anders draait de taak zodra de app weer opengaat.
+- Een advies verdwijnt vanzelf van de site als de dag voorbij is. De rest van de site werkt altijd, ook zonder AI.
+- Na 7 januari 2027 doet de avondrun niets meer; zet de geplande taak dan uit.
+- Zelf starten: vraag Claude "draai de avondrun".
+
 ## Bestanden
 
 - `index.html`: skiweer (pistes)
 - `toeren.html`: toerski-weer
 - `stijl.css`: gedeelde opmaak
+- `avond.js` en `advies.json`: weergave en inhoud van het avondadvies
+- `avond/`: scripts en opdracht voor de avondrun (`avond/werk/` blijft op de laptop)

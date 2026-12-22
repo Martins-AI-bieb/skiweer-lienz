@@ -90,3 +90,18 @@ nav.tabs a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .win .cams span{color:#a9c3d8}
 .knoppen{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
+
+#avond{background:var(--card)}
+.akort{font-size:20px;font-weight:600;line-height:1.45;max-width:70ch;margin:0 0 12px}
+.zeker{border-radius:8px;padding:10px 14px;margin:0 0 18px;max-width:90ch;background:var(--bg);border:2px solid var(--line)}
+.zeker b{margin-right:6px}
+.z-hoog{border-color:var(--good)}.z-redelijk{border-color:var(--acc)}.z-laag{border-color:var(--bad)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-bottom:16px}
+.ablok{background:var(--bg);border-radius:12px;padding:16px}
+.ablok h3{font-size:24px}
+.ablok p{margin:8px 0 0}.ablok ul{margin:8px 0 0;padding-left:20px}
+.ablok .let{color:var(--bad);font-weight:600}
+.cijfers{margin-top:16px}
+.cijfers summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.cijfers td{width:auto;padding:4px 10px;white-space:nowrap}
+.cijfers thead th{cursor:default}

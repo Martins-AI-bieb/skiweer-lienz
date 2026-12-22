@@ -70,6 +70,7 @@
     <div class="wrap">
       <h2>Lawinegevaar en toerskiën</h2>
       <p class="sub" id="avSub">Laatste lawinebulletin van de Euregio (Tirol, Zuid-Tirol). Het bulletin voor morgen verschijnt rond 17:00.</p>
+      <p class="knoppen"><a class="btn" href="https://avalanche.report/bulletin/latest" target="_blank" rel="noopener">Officieel lawinebulletin ↗</a> <a class="btn" href="https://lawinenwarndienst.ktn.gv.at" target="_blank" rel="noopener">Karinthië (Emberger Alm) ↗</a></p>
       <div class="aval" id="aval"></div>
       <p class="note" style="margin-top:16px">Op weg naar toerskiën: bij gevaarniveau 3 (aanzienlijk) of hoger alleen met een berggids buiten de piste. Neem altijd lawinepieper, schep en sonde mee en oefen ermee. Op de pistes zelf ben je beschermd; het lawinegevaar geldt voor alles daarbuiten.</p>
     </div>
@@ -87,14 +88,24 @@
 {
 const AREAS=[
  {id:'zettersfeld',name:'Zettersfeld',plaats:'Lienz',drive:10,lat:46.872,lon:12.766,bot:1800,top:2278,asp:'Z',aspTxt:'zuid / zuidoost, veel zon',av:'AT-07-28',site:'https://www.lienzer-bergbahnen.at',snow:'https://www.bergfex.at/lienz/schneebericht/'},
- {id:'hochstein',name:'Hochstein',plaats:'Lienz',drive:8,lat:46.818,lon:12.735,bot:1030,top:2057,asp:'N',aspTxt:'noord / noordoost, schaduwrijk',av:'AT-07-27',site:'https://www.lienzer-bergbahnen.at',snow:'https://www.bergfex.at/lienz/schneebericht/'},
- {id:'glockner',name:'Großglockner Resort',plaats:'Matrei / Kals',drive:30,lat:47.012,lon:12.6,bot:1000,top:2621,asp:'M',aspTxt:'gemengd: oost (Matrei), west (Kals)',av:'AT-07-26',site:'https://www.grossglockner-resort.at',snow:'https://www.bergfex.at/kals-matrei/schneebericht/'},
+ {id:'glockner',name:'Großglockner Resort',plaats:'Matrei / Kals',drive:30,lat:47.012,lon:12.6,bot:1000,top:2621,asp:'M',aspTxt:'gemengd: oost (Matrei), west (Kals)',av:'AT-07-26',site:'https://www.gg-resort.at',snow:'https://www.bergfex.com/matrei/schneebericht/'},
  {id:'sillian',name:'Hochpustertal',plaats:'Sillian (Thurntaler)',drive:35,lat:46.765,lon:12.42,bot:1100,top:2407,asp:'M',aspTxt:'vooral zuid (Sillian), noord (Außervillgraten)',av:'AT-07-27',site:'https://www.hochpustertal.com',snow:'https://www.bergfex.at/sillian/schneebericht/'},
- {id:'obertilliach',name:'Golzentipp',plaats:'Obertilliach',drive:45,lat:46.713,lon:12.63,bot:1430,top:2250,asp:'Z',aspTxt:'zuid, zonnig',av:'AT-07-29',site:'https://www.bergbahnen-obertilliach.at',snow:'https://www.bergfex.com/golzentipp-obertilliach-lesachtal/schneebericht/'},
+ {id:'obertilliach',name:'Golzentipp',plaats:'Obertilliach',drive:45,lat:46.713,lon:12.63,bot:1430,top:2250,asp:'Z',aspTxt:'zuid, zonnig',av:'AT-07-29',site:'https://bergbahnen-obertilliach.com',snow:'https://www.bergfex.com/golzentipp-obertilliach-lesachtal/schneebericht/'},
  {id:'emberger',name:'Emberger Alm',plaats:'Berg im Drautal',drive:45,lat:46.773,lon:13.07,bot:1750,top:2130,asp:'Z',aspTxt:'zuid, zonnig',av:'AT-07-29-03',avProxy:true,site:'https://www.embergeralm.info',snow:'https://www.bergfex.at/embergeralm/schneebericht/'},
- {id:'stjakob',name:'Brunnalm',plaats:'St. Jakob i. Defereggen',drive:55,far:true,lat:46.905,lon:12.355,bot:1400,top:2525,asp:'N',aspTxt:'noord, schaduwrijk',av:'AT-07-25',site:'https://www.stjakob-skigebiet.at',snow:'https://www.bergfex.at/st-jakob-defereggen/schneebericht/'},
- {id:'sexten',name:'3 Zinnen Dolomieten',plaats:'Sexten (Italië)',drive:55,far:true,lat:46.68,lon:12.375,bot:1130,top:2200,asp:'M',aspTxt:'gemengd',av:'IT-32-BZ-20',site:'https://www.dreizinnen.com',snow:'https://www.bergfex.com/sexten/schneebericht/'}
+ {id:'stjakob',name:'Brunnalm',plaats:'St. Jakob i. Defereggen',drive:55,far:true,lat:46.905,lon:12.355,bot:1400,top:2525,asp:'N',aspTxt:'noord, schaduwrijk',av:'AT-07-25',site:'https://www.stjakob-ski.at',snow:'https://www.bergfex.at/stjakob-defereggen/schneebericht/'},
+ {id:'sexten',name:'3 Zinnen Dolomieten',plaats:'Sexten (Italië)',drive:55,far:true,lat:46.68,lon:12.375,bot:1130,top:2200,asp:'M',aspTxt:'gemengd',av:'IT-32-BZ-20',site:'https://www.dreizinnen.com',snow:'https://www.dreizinnen.com/de/wetter'}
 ];
+// Webcams per gebied: [naam, link]
+const CAMS={
+ zettersfeld:[['Panorama top (2214 m)','https://lienzer-bergbahnen2.panocloud.webcam/'],['Bergstation gondel','https://www.megacam.at/webcam/bergstation-Zettersfeldbahn/'],['Faschingalm','https://www.foto-webcam.eu/webcam/faschingalm/']],
+ glockner:[['Matrei bergstation','https://webcamsggresort.schultz.at/webcam/matrei-Bergstation/'],['Matrei Adler Lounge','https://www.megacam.at/webcam/matrei-AdlerLounge/'],['Kals dal','https://webcamsggresort.schultz.at/webcam/kals-Gradonna/']],
+ sillian:[['Bergstation Gadein','https://hochpustertal.megacam.at/webcam/bergstation-Gadein/'],['Bovenaan 6-persoonslift','https://hochpustertal.megacam.at/webcam/6er-Sesselbahn/'],['Außervillgraten','https://hochpustertal.megacam.at/webcam/bergstation-Ausservillgraten/']],
+ obertilliach:[['Golzentipp','https://www.megacam.at/webcam/obertilliach-Golzentipp/'],['Alle camera’s','https://bergbahnen-obertilliach.com/webcam']],
+ emberger:[['Emberger Alm','https://embergeralm.it-wms.com/']],
+ stjakob:[['Mooseralm','https://webcamsstjakob.schultz.at/webcam/brunnalm-6EUB/'],['Weißspitz','https://webcamsstjakob.schultz.at/webcam/weissspitz/']],
+ sexten:[['Alle camera’s','https://www.dreizinnen.com/de/webcams']]
+};
+const camLinks=id=>CAMS[id]?`<div class="links cams"><span>Webcams:</span>${CAMS[id].map(c=>`<a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])} ↗</a>`).join('')}</div>`:'';
 const HOL=['2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06','2027-01-07'];
 const LV={low:1,moderate:2,considerable:3,high:4,very_high:5};
 const LVN=['','laag','matig','aanzienlijk','groot','zeer groot'];
@@ -224,7 +235,7 @@ function render(){
     $('win').innerHTML=`<div class="lbl">Beste keuze</div><h3>${esc(w.a.name)}</h3>
       <div class="meta">${esc(w.a.plaats)} · ${w.a.drive} min · ${w.a.bot}–${w.a.top} m · <span class="asp ${w.a.asp}">${w.a.asp==='M'?'N/Z':w.a.asp}</span>${esc(w.a.aspTxt)}</div>
       <div class="big"><div><b>${r0(s.f72)} cm</b><span>vers, 72 uur</span></div><div><b>${r0(s.dT)} cm</b><span>sneeuw boven (model)</span></div><div><b>${r1(s.tT)}°</b><span>boven, overdag</span></div></div>
-      <ul class="tips">${tipsFor(w.a,s,w.av).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+      <ul class="tips">${tipsFor(w.a,s,w.av).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${camLinks(w.a.id)}`;
   }else $('win').innerHTML='<div class="lbl">Geen data voor deze dag</div>';
   $('rank').innerHTML=ok.map(r=>`<div class="row" data-id="${r.a.id}"><div class="n">${esc(r.a.name)}<small>${esc(r.a.plaats)} · ${r.a.drive} min</small></div>
     <div class="bar"><i style="width:${r.sc}%"></i></div><div class="s">${r.sc}</div>
@@ -252,7 +263,7 @@ function render(){
       <span>Bewolking</span><b>${r0(s.cloud)}%</b>
       <span>Lawinegevaar${a.avProxy?' (buurgebied)':''}</span><b>${av?`<span class="lv lv${av.lv}">${av.lv}</span>`:'–'}</b>
     </div>
-    <div class="links"><a href="${a.snow}" target="_blank" rel="noopener">Sneeuwbericht ↗</a><a href="${a.site}" target="_blank" rel="noopener">Website ↗</a></div></div>`}).join('');
+    <div class="links"><a href="${a.snow}" target="_blank" rel="noopener">Sneeuwbericht ↗</a><a href="${a.site}" target="_blank" rel="noopener">Website ↗</a></div>${camLinks(a.id)}</div>`}).join('');
   // avalanche
   if(AV){
     const seen=new Map();list.forEach(a=>{const x=avFor(a);if(x){const k=x.b.bulletinID||JSON.stringify(x.b.validTime)+x.b.regions[0].regionID;if(!seen.has(k))seen.set(k,{...x,areas:[]});seen.get(k).areas.push(a.name)}});

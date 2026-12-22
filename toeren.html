@@ -90,6 +90,7 @@ details.dos ol,details.dos ul{margin:4px 0;padding-left:20px}
     <div class="wrap">
       <h2>Lawinegevaar</h2>
       <p class="sub" id="avSub">Laatste lawinebulletin van de Euregio.</p>
+      <p class="knoppen"><a class="btn" href="https://avalanche.report/bulletin/latest" target="_blank" rel="noopener">Officieel lawinebulletin ↗</a></p>
       <div class="aval" id="aval"></div>
     </div>
   </section>
@@ -103,7 +104,6 @@ details.dos ol,details.dos ul{margin:4px 0;padding-left:20px}
         <li><b>Dolomitenhütte</b> · 600 hm · geprepareerd spoor, zelfde weg terug, hut het hele jaar open.</li>
         <li><b>Zettersfeld – Schoberköpfl</b> · 440 hm · met de gondel naar de start, skiroute 13, afdaling over de piste. Eerste keer over open terrein.</li>
         <li><b>Golzentipp</b> · 860 hm · langer, steil bosstuk, boven de boomgrens open. Pas na 2–3 tours.</li>
-        <li><b>Hochstein</b> · bijna 1000 hm · weinig officiële informatie: eerst navragen bij de liftmaatschappij.</li>
       </ol>
       <details class="dos" open><summary>Checklist: gaan we vandaag?</summary>
         <ul>
@@ -146,7 +146,7 @@ details.dos ol,details.dos ul{margin:4px 0;padding-left:20px}
       <h3 style="font-size:24px;margin:24px 0 6px">Spelregels voor pistentouren</h3>
       <ul class="note" style="font-size:15px;color:var(--ink)">
         <li>Loop omhoog langs de rand van de piste, achter elkaar, en alleen op de aangegeven routes.</li>
-        <li>Bij de Lienzer Bergbahnen (Zettersfeld, Hochstein) mag je alleen tijdens de openingstijden van de liften de piste op.</li>
+        <li>Bij de Lienzer Bergbahnen (Zettersfeld) mag je alleen tijdens de openingstijden van de liften de piste op.</li>
         <li>Na sluitingstijd werken de pistenbullys, vaak aan een lier met een staalkabel over de piste: levensgevaarlijk. Blijf dan van de piste.</li>
         <li>Afgesloten pistes nooit betreden. Honden aan de lijn.</li>
         <li>Rodelbanen (zoals naar de Dolomitenhütte): let op sleeërs bij de afdaling, vooral bochten.</li>
@@ -179,11 +179,7 @@ const ROUTES=[
   af:'over de pistes van de Lienzer Bergbahnen',hut:'Panoramarestaurant Steinermandl',lifttijden:true,
   desc:'Links van het skigebied richting het stuwmeer over besneeuwde alpenweiden, vlak voor de top weer bij de piste. Alleen tijdens de openingstijden van de lift. Bij hoger lawinegevaar: blijf langs de pisterand.',
   link:'https://www.osttirol.com/en/active-outdoor/ski-touring/detail/skitour-zettersfeld-zentrum-schoberkoepfl',gpx:[['GPX-track (skiroute 13)','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/121157523'],['GPX vanaf Faschingalm','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/121159695']]},
- {id:'hochstein',name:'Hochstein – Hochsteinhütte',van:'Lienz, dalstation Hochstein',drive:8,typ:'piste',lat:46.815,lon:12.735,bot:1030,top:2020,hm:990,tijd:'ca. 3 u',km:null,asp:['N','NO'],aspTxt:'noord / noordoost',av:'AT-07-27',
-  af:'over de piste (dalafdaling naar Lienz)',hut:'Moosalm, Sternalm, Hochsteinhütte',lifttijden:true,
-  desc:'Pistentour langs de gemarkeerde stijgsporen via Moosalm en Sternalm naar de Hochsteinhütte. Lang (bijna 1000 hoogtemeters), maar je kunt bij elke hut omkeren. Hoogtes en tijd zijn richtwaarden.',
-  link:'https://www.lienzer-bergbahnen.at/en/ski-touring-in-osttirol',gpx:[],gpxNote:'Geen GPX gevonden: volg de bordjes en gemarkeerde stijgsporen langs de piste. Let op: de GPX ‘Skitour Hochstein 2827 m’ is een andere berg in Villgraten.'},
- {id:'golzentipp',name:'Golzentipp',van:'Obertilliach',drive:45,typ:'piste',lat:46.7095,lon:12.609,bot:1450,top:2317,hm:860,tijd:'2:45 u',km:3.6,asp:['Z','ZW'],aspTxt:'zuid',av:'AT-07-29-02',
+ {id:'golzentipp',name:'Golzentipp',van:'Obertilliach',drive:45,typ:'deels',lat:46.7095,lon:12.609,bot:1450,top:2317,hm:860,tijd:'2:45 u',km:3.6,asp:['Z','ZW'],aspTxt:'zuid',av:'AT-07-29-02',
   af:'over de pistes van de Obertilliacher Bergbahnen',hut:'Connyalm (2070 m)',
   desc:'Start bij de parkeerplaats van het Almfamilyhotel Scherer. De variant via de Bannwaldweg loopt het langst over de piste; via Gripp is korter maar heeft een steil bosstuk (soms harscheisen nodig). Alleen de laatste meters naar de top zijn vrij terrein.',
   link:'https://www.osttirol.com/aktiv-outdoor/skitouren/detail/skitour-golzentipp-ueber-gripp-2317m',gpx:[['GPX via Bannwaldweg (meest over de piste)','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/121277168'],['GPX via Gripp (korter, steil bosstuk)','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/2509983']]},
@@ -196,6 +192,13 @@ const ROUTES=[
  {id:'tessenberg',next:true,name:'Tessenberger Alm',van:'Heinfels',drive:30,typ:'vrij',lat:46.7545,lon:12.463,bot:1100,top:2020,hm:920,tijd:'2:00 u',km:7.3,asp:['N','NO','NW'],aspTxt:'gemengd, bos en hoogvlakte',av:'AT-07-29-01',
   af:'vrij terrein (diepsneeuw)',hut:null,desc:'In haarspeldbochten door het bos, dan over een hoogvlakte. Afdaling door vrij terrein.',link:'https://www.osttirol.com/aktiv-outdoor/skitouren/detail/skitour-tessenberger-alm-1950m',gpx:[['GPX-track (Tessenberger Alm)','https://tirol.mapservices.eu/nefos_app/api/gpx/osttirol/de/generate/2509910']]}
 ];
+// Webcams bij of vlak naast de route
+const CAMS={
+ dolomitenhuette:[['Dolomitenhütte','https://www.foto-webcam.eu/webcam/dolomitenhuette/']],
+ zettersfeld:[['Panorama top (2214 m)','https://lienzer-bergbahnen2.panocloud.webcam/'],['Bergstation gondel (start)','https://www.megacam.at/webcam/bergstation-Zettersfeldbahn/']],
+ golzentipp:[['Golzentipp','https://www.megacam.at/webcam/obertilliach-Golzentipp/'],['Alle camera’s','https://bergbahnen-obertilliach.com/webcam']]
+};
+const camLinks=id=>CAMS[id]?`<div class="links cams"><span>Webcams:</span>${CAMS[id].map(c=>`<a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])} ↗</a>`).join('')}</div>`:'';
 // Beginnersdossier per route. Feiten uit osttirol.com, lienzer-bergbahnen.at en dolomitenresort.at; wat niet bekend is staat bij 'onbekend'.
 const DOS={
  compedal:{stap:1,off:'1:30 u omhoog',neer:null,
@@ -233,16 +236,7 @@ const DOS={
   hut:'Klein hutje op de boomgrens (naam en openingstijden onbekend). In het skigebied: Connyalm (2070 m, bergstation gondel).',
   neer:'Over de pistes van de Obertilliacher Bergbahnen terug naar het dorp, met een paar snellere stukken. Moe? Neem het rustig en stop bij de Connyalm.',
   regels:['Op de piste alleen tijdens de openingstijden van de liften.'],
-  onbekend:['Precieze afdalingsroute (de bron breekt af).','Lifttijden en kosten van een losse rit.','Tijden en afstand van de Bannwaldweg-variant.']},
- hochstein:{stap:5,off:'ca. 3 u (schatting, geen officiële gegevens)',
-  start:'Dalstation Hochstein, Lienz.',
-  omhoog:['Langs de gemarkeerde stijgsporen aan de pisterand, via Moosalm en Sternalm naar de Hochsteinhütte (bordjes volgen).'],
-  let:['Hiervoor hebben we géén officiële routebeschrijving gevonden en ook geen GPX. Doe deze tour pas als je al een paar andere hebt gedaan, en vraag eerst bij de Lienzer Bergbahnen of de Hochstein in de winter open is en waar het stijgspoor loopt.','Lang: bijna 1000 hoogtemeters.'],
-  keer:['Moosalm','Sternalm'],
-  hut:'Moosalm, Sternalm, Hochsteinhütte: openingstijden in de winter onbekend.',
-  neer:'Over de piste terug naar het dal (alleen als de piste open en geprepareerd is).',
-  regels:['Regels Lienzer Bergbahnen: alleen tijdens openingstijden, langs de pisterand, achter elkaar.','Info: +43 4852 639 75.'],
-  onbekend:['Of de Hochstein deze winter geopend is.','Exacte route, hoogtes en tijden.']}
+  onbekend:['Precieze afdalingsroute (de bron breekt af).','Lifttijden en kosten van een losse rit.','Tijden en afstand van de Bannwaldweg-variant.']}
 };
 const TEMPO=250; // hm per uur voor ongetrainde toerskiërs
 function eigenTijd(hm){const m=Math.round(hm/TEMPO*60*1.15/15)*15;return `${Math.floor(m/60)}:${pad(m%60)} u`}
@@ -369,6 +363,7 @@ function judge(r,s,av){
 
 function tips(r,s,av,j){
   const t=[];
+  if(av&&av.lv>=3&&r.typ==='deels')t.push('Lawinegevaar 3 of hoger: ga niet het open terrein boven de boomgrens in. Blijf op of vlak langs de geopende piste, of kies een route over pad.');
   if(j.lvl===2&&av&&av.lv>=3&&r.typ==='vrij')t.push('Vandaag alleen met een berggids; kies anders een route over pad of piste.');
   if(r.lifttijden)t.push('Alleen tijdens de openingstijden van de lift de piste op.');
   if(s.nmin<-2&&s.warm>4)t.push('Harscheisen (stijgijzers voor ski) mee: het spoor kan ’s ochtends hard bevroren zijn.');
@@ -439,7 +434,7 @@ function render(){
     ${av&&av.hit.length&&r.typ!=='pad'?`<p class="desc"><b>Lawineprobleem op deze helling:</b> ${esc([...new Set(av.hit.map(p=>PROB[p.problemType]||p.problemType))].join(', '))}</p>`:''}
     <ul>${tips(r,s,av,x).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
     ${hoursTable(r,sel)}
-    <div class="links"><a href="${r.link}" target="_blank" rel="noopener">Routebeschrijving ↗</a>${(r.gpx||[]).map(g=>`<a href="${g[1]}" target="_blank" rel="noopener">${esc(g[0])} ⤓</a>`).join('')}</div>${r.gpxNote?`<p class="desc" style="font-size:14px;color:var(--mute)">${esc(r.gpxNote)}</p>`:''}</div>`};
+    <div class="links"><a href="${r.link}" target="_blank" rel="noopener">Routebeschrijving ↗</a>${(r.gpx||[]).map(g=>`<a href="${g[1]}" target="_blank" rel="noopener">${esc(g[0])} ⤓</a>`).join('')}</div>${camLinks(r.id)}${r.gpxNote?`<p class="desc" style="font-size:14px;color:var(--mute)">${esc(r.gpxNote)}</p>`:''}</div>`};
   const easy=res.filter(x=>!x.r.next),nxt=res.filter(x=>x.r.next);
   $('cards').innerHTML=`<div class="grid">${easy.map(card).join('')}</div>`+
     (nxt.length?`<div class="groep"><h3>Volgende stap: afdaling door vrij terrein</h3><p class="sub">Voor later in de vakantie of met een gids: de afdaling gaat niet over piste of pad, dus je hebt diepsneeuwtechniek en lawinekennis nodig.</p><div class="grid">${nxt.map(card).join('')}</div></div>`:'');
@@ -492,7 +487,7 @@ function weerbericht(res){
   p2.push(wind.length?`Op de top staat stevige wind ${waar(wind)} (stoten tot ${r0(wind[0].s.gust)} km/u): doe de overgang, met de huiden eraf, in de luwte.`:'Weinig wind op de toppen.');
   if(AV&&sel<=tom){const lv=Math.max(0,...res.map(x=>x.av?.lv||0));
     if(lv){const hit=res.filter(x=>x.av?.hit.length&&x.r.typ!=='pad');
-      p2.push(`Lawinegevaar: tot niveau ${lv} (${LVN[lv]}). Op de paden en langs de piste ben je veilig${hit.length?`; het lawineprobleem ligt wel op de hellingen ${waar(hit)}, blijf daar op het spoor`:''}.`)}}
+      p2.push(`Lawinegevaar: tot niveau ${lv} (${LVN[lv]}). Dat geldt vooral buiten pad en piste; let ook daar op afsluitingen${hit.length?`. Het lawineprobleem ligt nu op de hellingen ${waar(hit)}, mijd daar het open terrein`:''}.`)}}
   else if(sel>tom)p2.push('Voor deze dag is er nog geen lawinebulletin; kijk de avond ervoor na 17:00.'+(f72[0].s.f72>=30?` Na ${r0(f72[0].s.f72)} cm verse sneeuw stijgt het lawinegevaar meestal: houd routes over pad of piste aan.`:''));
   const go=res.filter(x=>x.lvl===0),no=res.filter(x=>x.lvl===2);
   p2.push(go.length?`Groen licht ${waar(go)}.`:'Geen enkele route krijgt deze dag groen licht.');

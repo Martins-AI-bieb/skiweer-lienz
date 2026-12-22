@@ -23,14 +23,14 @@ Dubbelklik `index.html`. De pagina opent in je browser en haalt bij elke keer op
 - **Waar naartoe?**: beste gebied met tips en een ranglijst met de redenen per gebied.
 - **Sneeuwval per dag**: verse sneeuw per gebied, gevallen en verwacht.
 - **Per skigebied**: verse sneeuw, sneeuwhoogte, temperatuur, wind, bewolking, ligging, lawinegevaar.
-- **Lawinegevaar en toerskiën**: laatste Euregio-lawinebulletin.
+- **Lawinegevaar en toerskiën**: laatste Euregio-lawinebulletin, met knop naar het officiële bulletin.
+- **Webcams**: links per skigebied en per toerroute (Compedal heeft geen eigen webcam).
 
 ## Skigebieden
 
 | Gebied | Plaats | Rijden | Hoogte | Ligging |
 |---|---|---|---|---|
 | Zettersfeld | Lienz | 10 min | 1800–2278 m | zuid |
-| Hochstein | Lienz | 8 min | 1030–2057 m | noord |
 | Großglockner Resort | Matrei / Kals | 30 min | 1000–2621 m | gemengd |
 | Hochpustertal | Sillian | 35 min | 1100–2407 m | gemengd |
 | Golzentipp | Obertilliach | 45 min | 1430–2250 m | zuid |
@@ -39,6 +39,9 @@ Dubbelklik `index.html`. De pagina opent in je browser en haalt bij elke keer op
 | 3 Zinnen Dolomieten *(optioneel)* | Sexten (IT) | 55 min | 1130–2200 m | gemengd |
 
 Hoogtes, rijtijden en ligging zijn richtwaarden.
+
+**Hochstein (Lienz) staat er bewust niet bij:** in januari 2025 is besloten om er in de
+winter definitief te stoppen ([ORF Tirol](https://tirol.orf.at/stories/3288888/)). Alleen de zomerliften draaien nog.
 
 ## Hoe de score werkt (0–100)
 
@@ -73,14 +76,12 @@ nachtvorst, verse sneeuw en het lawinegevaar op tophoogte en voor de helling van
 | Dolomitenhütte | Kreithof, Tristach | 10 min | 1040–1620 m | ~580 hm | geprepareerd pad | zelfde weg |
 | Compedal-skihut | Bichl (Assling) | 20 min | ~1530–1920 m | 390 hm | bosweg/bospad | bosweg of rodelbaan |
 | Zettersfeld – Schoberköpfl | Zettersfeld Zentrum | 20 min | 1800–2240 m | 440 hm | deels vrij terrein | piste |
-| Hochstein – Hochsteinhütte | Lienz | 8 min | ~1030–2020 m | ~990 hm | langs de piste | piste |
-| Golzentipp | Obertilliach | 45 min | 1450–2317 m | 860 hm | langs de piste | piste |
+| Golzentipp | Obertilliach | 45 min | 1450–2317 m | 860 hm | deels vrij terrein (boven de boomgrens) | piste |
 
 **Voor beginners:** elke routekaart heeft een inklapbaar dossier *Alles over deze route*:
 tijd in rustig tempo (250 hm/u + pauzes), start en parkeren, omhoog stap voor stap,
 aandachtspunten, omkeerpunten, hut, afdaling, regels en kaartjes, en wat nog onbekend is.
-Onderaan de pagina staan het leerpad (Compedal → Dolomitenhütte → Zettersfeld → Golzentipp →
-Hochstein), een checklist voor vertrek, een paklijst, techniektips en noodnummers (140 / 112).
+Onderaan de pagina staan het leerpad (Compedal → Dolomitenhütte → Zettersfeld → Golzentipp), een checklist voor vertrek, een paklijst, techniektips en noodnummers (140 / 112).
 
 Met een vinkje komen er 'volgende stap'-routes bij met afdaling door vrij terrein
 (Stronachkogel, Lesach-Riegel, Dorfberg, Tessenberger Alm). Die zijn pas iets
@@ -93,8 +94,7 @@ nachtvorst na dooi (harscheisen mee), verse sneeuw (spoor trekken) en rijtijd.
 
 **GPX-tracks:** elke routekaart heeft een link naar de gratis GPX van Osttirol Tourismus
 (osttirol.com). Openen in een app als Outdooractive, Komoot of Gaia GPS en offline opslaan.
-De tracks bevatten geen hoogtegegevens. Voor Hochstein bestaat geen GPX: volg daar de bordjes
-langs de piste. Golzentipp heeft twee varianten: via Bannwaldweg (meest over de piste) en
+De tracks bevatten geen hoogtegegevens. Golzentipp heeft twee varianten: via Bannwaldweg (meest over de piste) en
 via Gripp (korter, steil bosstuk).
 
 Bronnen routes: osttirol.com (beginnerstoeren) en lienzer-bergbahnen.at (pistentourregels).
@@ -105,8 +105,3 @@ Hoogtes, tijden en coördinaten zijn richtwaarden.
 - `index.html`: skiweer (pistes)
 - `toeren.html`: toerski-weer
 - `stijl.css`: gedeelde opmaak
-
-## Waarom geen online pagina?
-
-Een pagina op claude.ai mag geen live data van andere websites ophalen.
-Daarom staat het dashboard als lokaal bestand op de laptop.

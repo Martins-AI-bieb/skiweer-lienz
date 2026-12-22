@@ -83,3 +83,10 @@ nav.tabs a[aria-current]{background:#eef6fc;color:var(--night);border-color:#eef
 nav.tabs a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 .wb p{font-size:18px;line-height:1.6;max-width:78ch;margin:0 0 12px}
+
+.cams{margin-top:4px}
+.cams span{color:var(--mute)}
+.win .cams{margin-top:14px}
+.win .cams span{color:#a9c3d8}
+.knoppen{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}

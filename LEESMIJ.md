@@ -130,3 +130,6 @@ Goed om te weten:
 - `avond.js` en `advies.json`: weergave en inhoud van het avondadvies
 - `avond/`: scripts en opdracht voor de avondrun (`avond/werk/` blijft op de laptop)
 - `wind.js`: tekent de windroos
+
+**Bij wijzigingen in `stijl.css`, `wind.js` of `avond.js`:** verhoog het nummer achter `?v=` in `index.html` en `toeren.html`.
+Anders gebruiken browsers nog tien minuten de oude versie en kan de pagina leeg blijven.

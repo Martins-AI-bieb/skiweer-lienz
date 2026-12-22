@@ -7,6 +7,7 @@ import datetime as dt
 import gzip
 import html
 import json
+import math
 import re
 import statistics as st
 import sys
@@ -27,7 +28,7 @@ MODELLEN = {
     'geosphere_seamless': 'GeoSphere (Oostenrijk)',
     'meteoswiss_icon_seamless': 'MeteoSwiss',
 }
-UUR = ['temperature_2m', 'snowfall', 'rain', 'cloud_cover', 'wind_gusts_10m']
+UUR = ['temperature_2m', 'snowfall', 'rain', 'cloud_cover', 'wind_gusts_10m', 'wind_speed_10m', 'wind_direction_10m']
 # Officiële meetstations per gebied of route (namen uit stations.geojson)
 STATIONS = {
     'zettersfeld': ['Zettersfeld'],
@@ -127,6 +128,40 @@ def agg(h, var, van, tot, f):
     return spreiding(per)
 
 
+RICHTING = ['noord', 'noordoost', 'oost', 'zuidoost', 'zuid', 'zuidwest', 'west', 'noordwest']
+
+
+def windrichting(h, van, tot):
+    """Hoofdrichting per model, en samen; 'wisselend' als de uren of modellen het niet eens zijn."""
+    def hoofd(paren):
+        x = sum(v * math.sin(math.radians(r)) for r, v in paren)
+        y = sum(v * math.cos(math.radians(r)) for r, v in paren)
+        som = sum(v for _, v in paren)
+        return math.degrees(math.atan2(x, y)) % 360, math.hypot(x, y) / som
+
+    def naam(graden, vast):
+        return RICHTING[round(graden / 45) % 8] if vast >= 0.6 else 'wisselend'
+
+    per = {}
+    for m in MODELLEN:
+        paren = list(zip(reeks(h, 'wind_direction_10m', m, van, tot), reeks(h, 'wind_speed_10m', m, van, tot)))
+        if sum(v for _, v in paren):
+            per[m] = hoofd(paren)
+    if not per:
+        return None
+    return {'waar_vandaan': naam(*hoofd([(g, 1) for g, _ in per.values()])), 'per_model': {m: naam(*x) for m, x in per.items()}}
+
+
+def gevoel(h, van, tot):
+    """Laagste gevoelstemperatuur (windchill) per model."""
+    per = {}
+    for m in MODELLEN:
+        w = [t if t > 10 or v < 4.8 else 13.12 + 0.6215 * t - 11.37 * v ** 0.16 + 0.3965 * t * v ** 0.16
+             for t, v in zip(reeks(h, 'temperature_2m', m, van, tot), reeks(h, 'wind_speed_10m', m, van, tot))]
+        per[m] = min(w) if w else None
+    return spreiding(per)
+
+
 def dagcijfers(boven, onder, d):
     g, m = d - dt.timedelta(1), d + dt.timedelta(1)
     return {
@@ -139,6 +174,12 @@ def dagcijfers(boven, onder, d):
         'temp_boven_8u': agg(boven, 'temperature_2m', u(d, 8), u(d, 9), st.mean),
         'temp_dal_max': agg(onder, 'temperature_2m', u(d, 10), u(d, 16), max),
         'windstoot_boven_kmu': agg(boven, 'wind_gusts_10m', u(d, 8), u(d, 17), max),
+        'windstoot_ochtend_kmu': agg(boven, 'wind_gusts_10m', u(d, 8), u(d, 12), max),
+        'windstoot_middag_kmu': agg(boven, 'wind_gusts_10m', u(d, 12), u(d, 17), max),
+        'wind_gemiddeld_boven_kmu': agg(boven, 'wind_speed_10m', u(d, 8), u(d, 17), st.mean),
+        'windrichting_boven': windrichting(boven, u(d, 8), u(d, 17)),
+        'gevoel_boven_laagst': gevoel(boven, u(d, 8), u(d, 17)),
+        'uren_met_sneeuwtransport': agg(boven, 'wind_gusts_10m', u(g, 8), u(d, 13), lambda r: sum(v >= 45 for v in r)),
         'bewolking_boven_pct': agg(boven, 'cloud_cover', u(d, 9), u(d, 16), st.mean),
     }
 
@@ -154,7 +195,7 @@ def meetstations():
         lo, la, h = f['geometry']['coordinates'][:3]
         uit[p['name']] = {'lat': la, 'lon': lo, 'hoogte_m': round(h), 'gemeten_om': p['date'],
                           'sneeuwhoogte_cm': p.get('HS'), 'verschil_24u_cm': p.get('HSD24'), 'temp': p.get('LT'),
-                          'temp_max_24u': p.get('LT_MAX'), 'temp_min_24u': p.get('LT_MIN'), 'windstoot_kmu': p.get('WG_BOE')}
+                          'temp_max_24u': p.get('LT_MAX'), 'temp_min_24u': p.get('LT_MIN'), 'windstoot_kmu': p.get('WG_BOE'), 'wind_kmu': p.get('WG'), 'windrichting_graden': p.get('WR')}
     return uit
 
 
@@ -297,7 +338,7 @@ def main():
         onder, boven = M[2 * i]['hourly'], M[2 * i + 1]['hourly']
         plek = {k: p[k] for k in ('id', 'naam', 'soort', 'typ', 'ligging', 'rijden', 'dal', 'top', 'ver')}
         plek['dag'] = dagcijfers(boven, onder, dag)
-        plek['dag_erna'] = {k: v and {x: v[x] for x in ('mediaan', 'laagst', 'hoogst')} for k, v in dagcijfers(boven, onder, dag + dt.timedelta(1)).items()}
+        plek['dag_erna'] = {k: v and {x: v[x] for x in ('mediaan', 'laagst', 'hoogst', 'waar_vandaan') if x in v} for k, v in dagcijfers(boven, onder, dag + dt.timedelta(1)).items()}
         plek['lawine'] = lawine(bul, p, dag)
         plek['skigebied_meldt'] = rapport.get(p['id'])
         plek['webcam'] = cams.get(p['id'])

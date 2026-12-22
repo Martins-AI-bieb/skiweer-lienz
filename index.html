@@ -323,16 +323,15 @@ function weerbericht(res){
   else p2.push('Ook in de dalen blijft het de hele dag onder nul.');
   const fls=res.map(r=>r.s.fl).filter(v=>v!=null).sort((a,b)=>a-b);
   if(fls.length)p2.push(`De nulgradengrens ligt rond ${Math.round(fls[Math.floor(fls.length/2)]/100)*100} m.`);
-  // zon en wind
+  // zon
   const sun=res.filter(r=>r.s.cloud<35),grey=res.filter(r=>r.s.cloud>80);
   if(sun.length===res.length)p2.push('Overal veel zon.');
   else if(grey.length===res.length)p2.push('Overal grijs en weinig zicht.');
   else{if(sun.length)p2.push(`De meeste zon is er ${waar(sun)}.`);if(grey.length)p2.push(`Grijs met weinig zicht ${waar(grey)}.`)}
-  const wind=by('gust').filter(r=>r.s.gust>45);
-  p2.push(wind.length?`Harde wind boven ${waar(wind)}, met stoten tot ${r0(wind[0].s.gust)} km/u in ${nm(wind[0])}: hoge liften kunnen stilstaan.`:'Weinig wind.');
   // lawine
   if(AV&&sel<=tom){const lv=Math.max(0,...res.map(r=>r.av?.lv||0));if(lv)p2.push(`Lawinegevaar buiten de piste: tot niveau ${lv} (${LVN[lv]}).`)}
-  $('wb').innerHTML=`<p>${esc(p1.join(' '))}</p><p>${esc(p2.join(' '))}</p>`;
+  const wi=windbericht(res.map(r=>({naam:nm(r),h:r.a.T,vers:r.s.f72})),{van:H(sel,9),tot:H(sel,16)+1,plek:'in',ver:Math.round((dObj(sel)-dObj(today))/864e5)});
+  $('wb').innerHTML=`<p>${esc(p1.join(' '))}</p><p>${esc(p2.join(' '))}</p>${wi?`<p><b>Wind.</b> ${esc(wi)}</p>`:''}`;
 }
 
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;sel=b.dataset.d;try{localStorage.setItem('skiSel',sel)}catch(x){}render()});

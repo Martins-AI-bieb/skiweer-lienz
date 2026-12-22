@@ -24,6 +24,7 @@ Dubbelklik `index.html`. De pagina opent in je browser en haalt bij elke keer op
 - **Sneeuwval per dag**: verse sneeuw per gebied, gevallen en verwacht.
 - **Per skigebied**: verse sneeuw, sneeuwhoogte, temperatuur, wind, bewolking, ligging, lawinegevaar.
 - **Lawinegevaar en toerskiën**: laatste Euregio-lawinebulletin, met knop naar het officiële bulletin.
+- **Windbericht**: eigen alinea in het weerbericht op beide pagina's: kracht, richting, piekuur, verloop, gevoelstemperatuur en gevolgen voor liften. Op Toerski ook de overgang in de luwte en waar de wind verse sneeuw kan ophopen. Op een open graat kan het harder waaien dan het model aangeeft.
 - **Windroos**: per skigebied (9–16 u) en per toerroute (8–13 u). Een blad wijst naar de kant waar de wind vandaan komt; langer blad = meer uren. Blauw is rustig, oranje stoten boven 40 km/u, rood boven 60 km/u.
 - **Webcams**: links per skigebied en per toerroute (Compedal heeft geen eigen webcam).
 

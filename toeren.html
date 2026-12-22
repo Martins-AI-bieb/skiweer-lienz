@@ -340,6 +340,7 @@ function judge(r,s,av){
   const R=[];let sc=70,lvl=0; // lvl 0 groen,1 oranje,2 rood
   const add=(v,t,l=0)=>{v=Math.round(v);if(v)R.push({v,t});sc+=v;lvl=Math.max(lvl,l)};
   const open=r.typ==='vrij'?1:r.typ==='deels'?0.5:0;
+  if(!av&&open)add(-15,'geen lawinebulletin geladen: kijk eerst zelf in het officiële bulletin',open===1?2:1);
   if(av&&av.lv){
     if(open===1){if(av.lv>=3)add(-45,`lawinegevaar ${av.lv}: niet zonder gids`,2);else if(av.lv===2)add(-12,'lawinegevaar 2: terreinkeuze belangrijk',1);}
     else if(open===0.5){if(av.lv>=3)add(-15,`lawinegevaar ${av.lv}: blijf langs de piste`,1);else if(av.lv===2)add(-4,'lawinegevaar 2');}
@@ -487,8 +488,6 @@ function weerbericht(res){
   const sun=res.filter(x=>x.s.cloud<35),grey=res.filter(x=>x.s.cloud>80);
   if(!snow.length){if(sun.length===res.length)p2.push('Op alle routes een zonnige ochtend.');else if(grey.length===res.length)p2.push('Overal grijs, met vlak licht bij de afdaling.');
     else{if(sun.length)p2.push(`De meeste zon heb je ${waar(sun)}.`);if(grey.length)p2.push(`Grijs ${waar(grey)}.`)}}
-  const wind=by('gust').filter(x=>x.s.gust>40);
-  p2.push(wind.length?`Op de top staat stevige wind ${waar(wind)} (stoten tot ${r0(wind[0].s.gust)} km/u): doe de overgang, met de huiden eraf, in de luwte.`:'Weinig wind op de toppen.');
   if(AV&&sel<=tom){const lv=Math.max(0,...res.map(x=>x.av?.lv||0));
     if(lv){const hit=res.filter(x=>x.av?.hit.length&&x.r.typ!=='pad');
       p2.push(`Lawinegevaar: tot niveau ${lv} (${LVN[lv]}). Dat geldt vooral buiten pad en piste; let ook daar op afsluitingen${hit.length?`. Het lawineprobleem ligt nu op de hellingen ${waar(hit)}, mijd daar het open terrein`:''}.`)}}
@@ -496,7 +495,8 @@ function weerbericht(res){
   const go=res.filter(x=>x.lvl===0),no=res.filter(x=>x.lvl===2);
   p2.push(go.length?`Groen licht ${waar(go)}.`:'Geen enkele route krijgt deze dag groen licht.');
   if(no.length)p2.push(`Niet doen of alleen met gids: ${en(no.map(nm))}.`);
-  $('wb').innerHTML=`<p>${esc(p1.join(' '))}</p><p>${esc(p2.join(' '))}</p>`;
+  const wi=windbericht(res.map(x=>({naam:nm(x),h:x.r.T,vers:x.s.f72})),{van:H(sel,8),tot:H(sel,13)+1,plek:'bij',toer:true,ver:Math.round((dObj(sel)-dObj(today))/864e5)});
+  $('wb').innerHTML=`<p>${esc(p1.join(' '))}</p><p>${esc(p2.join(' '))}</p>${wi?`<p><b>Wind.</b> ${esc(wi)}</p>`:''}`;
 }
 
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;sel=b.dataset.d;try{localStorage.setItem('skiSel',sel)}catch(x){}render()});

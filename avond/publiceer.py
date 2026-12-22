@@ -16,7 +16,7 @@ WERK = Path(__file__).resolve().parent / 'werk'
 ZEKER = ['laag', 'redelijk', 'hoog']
 # veld: (min, max) tekens
 LENGTE = {'kort': (30, 280), 'zekerheid.uitleg': (30, 400), 'eerste.waarom': (40, 500), 'planB.waarom': (30, 400),
-          'toer.advies': (40, 600), 'lawine': (40, 700), 'gisteren': (0, 400)}
+          'toer.advies': (40, 600), 'lawine': (40, 700), 'wind': (40, 500), 'gisteren': (0, 400)}
 MAG_NIET = [(r'https?://|www\.', 'een link'), (r'[<>{}]', 'code-tekens'), (r'\S+@\S+\.\w+', 'een e-mailadres'),
             (r'(?i)\b(volkomen|helemaal|absoluut|100 ?%) veilig|geen (enkel )?(lawine)?risico|geen lawinegevaar', 'een veiligheidsgarantie'),
             (r'(?i)hochstein', 'Hochstein (is in de winter gesloten)')]
@@ -42,7 +42,7 @@ def controleer(c, g, nu):
         f.append('gegevens.json is ouder dan 3 uur: draai verzamel.py opnieuw')
     if c.get('voor') != g['advies_voor']:
         f.append(f"'voor' moet {g['advies_voor']} zijn")
-    velden = {'kort': c.get('kort'), 'lawine': c.get('lawine'), 'gisteren': c.get('gisteren', '')}
+    velden = {'kort': c.get('kort'), 'lawine': c.get('lawine'), 'wind': c.get('wind'), 'gisteren': c.get('gisteren', '')}
     for k, sub in (('zekerheid', 'uitleg'), ('eerste', 'waarom'), ('planB', 'waarom'), ('toer', 'advies')):
         velden[f'{k}.{sub}'] = (c.get(k) or {}).get(sub)
     checks = c.get('ochtend')
@@ -79,6 +79,12 @@ def controleer(c, g, nu):
     if ZEKER.index(c['zekerheid']['niveau']) > ZEKER.index(top):
         f.append(f"zekerheid mag hooguit '{top}' zijn: de weermodellen liggen te ver uit elkaar")
 
+    stoot = lambda p: (p['dag'].get('windstoot_boven_kmu') or {}).get('mediaan') or 0
+    if stoot(piste[e]) > 60 and not re.search(r'(?i)lift', c['wind']):
+        f.append(f"'wind' moet waarschuwen dat liften dicht kunnen: stoten rond {round(stoot(piste[e]))} km/u bij de eerste keus")
+    if t and stoot(toer[t]) > 60:
+        f.append(f"toer '{t}' mag niet: stoten boven 60 km/u op de top")
+
     # Lawine: het niveau komt altijd uit het bulletin, nooit uit de AI-tekst
     alle = [p['lawine'] for p in g['plekken'] if p['lawine']]
     niveau = max((l['niveau_max'] for l in alle), default=None)
@@ -112,7 +118,7 @@ def controleer(c, g, nu):
            'eerste': {'id': e, 'naam': piste[e]['naam'], 'waarom': c['eerste']['waarom']},
            'planB': {'id': b, 'naam': piste[b]['naam'], 'waarom': c['planB']['waarom']},
            'toer': {'id': t, 'naam': toer[t]['naam'] if t else None, 'advies': c['toer']['advies']},
-           'lawine': {'niveau': niveau, 'geldig': geldig, 'tekst': c['lawine']},
+           'lawine': {'niveau': niveau, 'geldig': geldig, 'tekst': c['lawine']}, 'wind': c['wind'],
            'ochtend': checks, 'gisteren': c.get('gisteren', ''), 'tabel': tabel}
     return [], uit
 

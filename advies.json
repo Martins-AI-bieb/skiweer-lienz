@@ -1,36 +1,36 @@
 {
  "voor": "2026-12-23",
- "gemaakt": "2026-12-22T13:30:33+01:00",
- "kort": "Woensdag wordt een rustige, droge skidag met weinig wind. Ga woensdag en niet donderdag, want donderdag komt er mogelijk veel wind en sneeuw.",
+ "gemaakt": "2026-12-23T09:28:08+01:00",
+ "kort": "Vandaag is een droge, rustige skidag met weinig wind. Ga vandaag als het kan: donderdag komen er sneeuw, slecht zicht en meer wind, en dan neemt ook het lawinegevaar toe.",
  "zekerheid": {
   "niveau": "hoog",
-  "uitleg": "Alle zes weermodellen geven een droge dag met weinig wind. Alleen over de hoeveelheid zon verschillen ze. Voor donderdag zijn ze het juist helemaal niet eens: van een beetje wind tot storm."
+  "uitleg": "Alle zes weermodellen houden het vandaag droog, met weinig wind. Over de zon verschillen ze: van flink wat zon tot vooral wolken. Voor donderdag zijn ze het eens over sneeuw, maar niet over hoeveel en hoe hard het waait."
  },
  "eerste": {
   "id": "zettersfeld",
   "naam": "Zettersfeld",
-  "waarom": "Op tien minuten rijden, met 5 van de 6 liften open. Het meetstation op 1900 meter geeft ruim 50 cm sneeuw en op de foto van vanmiddag zien de pistes er goed uit. Bovenin blijft het rond min 5 graden, dus een fijne dag om rustig techniek te oefenen."
+  "waarom": "Op tien minuten rijden, met 5 van de 6 liften open. Op 1900 meter is vanochtend 50 cm sneeuw gemeten en op de foto van gistermiddag lagen de pistes er goed bij. Boven wordt het rond min 5 graden. Een goede dag om rustig aan jullie techniek te werken."
  },
  "planB": {
-  "id": "sillian",
-  "naam": "Hochpustertal",
-  "waarom": "Kies dit als er op de webcam van Zettersfeld wolken hangen: hier is de kans op zon wat groter. Er zijn 6 van de 7 liften open, maar pas 8 van de 13 pistes. Het is 35 minuten rijden."
+  "id": "glockner",
+  "naam": "Großglockner Resort",
+  "waarom": "Kies dit als jullie meer pistes willen: 11 van de 12 liften en 27 van de 31 pistes zijn open. Er ligt ook meer sneeuw, bijna 70 cm op 2100 meter. Het is 30 minuten rijden, en boven kouder en waarschijnlijk bewolkter dan op Zettersfeld."
  },
  "toer": {
   "id": "compedal",
   "naam": "Compedal-skihut",
-  "advies": "Een korte, rustige toer naar de Compedal-hut kan, als jullie op het bospad of de bosweg blijven. Bij de hut is vandaag 38 cm sneeuw gemeten. Let op sleeërs op de rodelbaan en vraag vooraf of de hut open is. Sla de toeren naar Zettersfeld en Golzentipp nu over: die gaan door open terrein."
+  "advies": "Een korte toer naar de Compedal-hut kan, als jullie op het bospad of de bosweg blijven. Bij de hut is vanochtend 35 cm sneeuw gemeten. Stop niet onder steile hellingen, let op sleeërs op de rodelbaan en vraag vooraf of de hut open is. Sla Zettersfeld en Golzentipp als toer over: die gaan door open terrein."
  },
  "lawine": {
   "niveau": 3,
-  "geldig": false,
-  "tekst": "Vandaag geldt niveau 3, aanzienlijk, boven de boomgrens. Verse sneeuw ligt op een zwakke oude laag, vooral op steile hellingen op het westen, noorden en oosten. Lawines kunnen makkelijk losgaan, ook van een afstand. Het bulletin voor woensdag komt vandaag rond 17:00; de verwachting is dat het gevaar hetzelfde blijft. Voor jullie betekent dit: op de open pistes en op het pad blijven."
+  "geldig": true,
+  "tekst": "Vandaag geldt niveau 3, aanzienlijk, boven de boomgrens; bij Obertilliach, de Emberger Alm en de Dolomitenhütte al boven 1800 meter. Daaronder is het niveau 2. Onder de sneeuw van de afgelopen dagen zit een zwakke oude laag, vooral op steile hellingen op het westen, noorden en oosten. Eén skiër kan een lawine losmaken, soms ook van een afstand. Op steile grashellingen kan sneeuw vanzelf wegglijden. Voor jullie betekent dit: blijf op de open pistes en op het pad. In een deel van de regio neemt het gevaar donderdag toe door nieuwe sneeuw en wind."
  },
- "wind": "Weinig wind, vooral uit het noorden tot noordwesten. Op de toppen stoten van zo'n 20 km/u, bij Matrei en Kals eerder 35 tot 45. Op de top van Zettersfeld kan het op het koudste moment aanvoelen als min 12, dus neem een winddichte jas mee. Donderdag kan de wind flink aantrekken: dan kunnen hoge liften dicht en is de top geen fijne plek voor een toer.",
+ "wind": "Weinig wind vandaag. Op Zettersfeld stoten rond 17 km/u uit wisselende richting, bij Matrei en Kals rond 30 uit het noorden. Bij de Compedal-hut is hogerop vanochtend al bijna 40 gemeten. In de ochtend kan het op de top van Zettersfeld aanvoelen als min 12, bij Matrei en Kals als min 16, dus neem een winddichte jas mee. Donderdag zijn stoten rond 60 mogelijk: dan kunnen hoge liften stilstaan.",
  "ochtend": [
-  "Lees het nieuwe lawinebulletin.",
   "Kijk op de webcam van Zettersfeld of het zicht goed is.",
-  "Check of de liften draaien; de sleeplift Schoberköpfl was dinsdag dicht."
+  "Check of de liften draaien; de sleeplift Schoberköpfl is dicht.",
+  "Lees voor een toer eerst het officiële lawinebulletin."
  ],
  "gisteren": "",
  "tabel": [
@@ -38,7 +38,7 @@
    "id": "zettersfeld",
    "naam": "Zettersfeld",
    "liften": "5/6",
-   "gemeten_cm": 52,
+   "gemeten_cm": 50,
    "meethoogte": 1903,
    "nacht": {
     "mediaan": 0.0,
@@ -51,21 +51,21 @@
     "hoogst": 0.1
    },
    "erna": {
-    "mediaan": 0.5,
+    "mediaan": 0.4,
     "laagst": 0.0,
-    "hoogst": 3.7
+    "hoogst": 2.8
    },
    "wind": {
-    "mediaan": 20.8,
-    "laagst": 9.7,
-    "hoogst": 36.7
+    "mediaan": 17.1,
+    "laagst": 10.2,
+    "hoogst": 33.1
    }
   },
   {
    "id": "glockner",
    "naam": "Großglockner Resort",
-   "liften": "8/12",
-   "gemeten_cm": 72,
+   "liften": "11/12",
+   "gemeten_cm": 68,
    "meethoogte": 2081,
    "nacht": {
     "mediaan": 0.0,
@@ -78,14 +78,14 @@
     "hoogst": 0.1
    },
    "erna": {
-    "mediaan": 1.9,
-    "laagst": 0.0,
-    "hoogst": 6.9
+    "mediaan": 1.4,
+    "laagst": 0.2,
+    "hoogst": 4.5
    },
    "wind": {
-    "mediaan": 37.3,
-    "laagst": 17.3,
-    "hoogst": 46.1
+    "mediaan": 30.8,
+    "laagst": 16.2,
+    "hoogst": 48.2
    }
   },
   {
@@ -105,21 +105,21 @@
     "hoogst": 0.0
    },
    "erna": {
-    "mediaan": 0.1,
+    "mediaan": 0.0,
     "laagst": 0.0,
-    "hoogst": 2.5
+    "hoogst": 2.3
    },
    "wind": {
-    "mediaan": 17.2,
+    "mediaan": 16.6,
     "laagst": 8.6,
-    "hoogst": 29.9
+    "hoogst": 26.3
    }
   },
   {
    "id": "obertilliach",
    "naam": "Golzentipp",
    "liften": "5/5",
-   "gemeten_cm": 18,
+   "gemeten_cm": 17,
    "meethoogte": 1400,
    "nacht": {
     "mediaan": 0.0,
@@ -134,12 +134,12 @@
    "erna": {
     "mediaan": 0.0,
     "laagst": 0.0,
-    "hoogst": 1.6
+    "hoogst": 1.5
    },
    "wind": {
-    "mediaan": 18.9,
-    "laagst": 7.9,
-    "hoogst": 31.3
+    "mediaan": 17.2,
+    "laagst": 8.6,
+    "hoogst": 40.0
    }
   },
   {
@@ -159,14 +159,14 @@
     "hoogst": 0.0
    },
    "erna": {
-    "mediaan": 0.1,
+    "mediaan": 0.0,
     "laagst": 0.0,
-    "hoogst": 1.3
+    "hoogst": 1.2
    },
    "wind": {
-    "mediaan": 21.6,
-    "laagst": 5.8,
-    "hoogst": 27.4
+    "mediaan": 13.3,
+    "laagst": 6.1,
+    "hoogst": 31.7
    }
   }
  ]

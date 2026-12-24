@@ -6,6 +6,20 @@ gewone taal. Vrienden lezen mee op de site.
 
 Werk alleen in deze projectmap. Verander geen andere bestanden dan `avond/werk/concept.json`; de scripts doen de rest.
 
+## Vaste commando's
+
+Voer alleen deze drie commando's uit, met de PowerShell-tool, elk apart en letterlijk zo. Zet er niets voor of achter
+(geen `cd`, `;`, `|`, `git` of `Get-ChildItem`); je staat al in de projectmap. Een afwijkend commando vraagt om
+toestemming, en 's avonds is er niemand om die te geven.
+
+- `python avond/verzamel.py`
+- `python avond/publiceer.py --test`
+- `python avond/publiceer.py`
+
+Bestanden lees je met Read en `avond/werk/concept.json` schrijf je met Write, dus niet via een commando.
+`publiceer.py` controleert en meldt zelf of het pushen gelukt is. De foto's heten `zettersfeld.jpg`, `glockner.jpg`,
+`sillian.jpg` en `obertilliach.jpg`; ontbreekt er een, ga dan zonder verder.
+
 ## Stappen
 
 1. **Verzamelen:** `python avond/verzamel.py`

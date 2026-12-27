@@ -6,7 +6,7 @@
 <title>Skiweer Lienz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stijl.css?v=20261222c">
+<link rel="stylesheet" href="stijl.css?v=20261227a">
 </head>
 <body>
 <header>
@@ -86,8 +86,9 @@
   </div>
 </footer>
 
-<script src="wind.js?v=20261222c"></script>
-<script src="lawine.js?v=20261222c"></script>
+<script src="wind.js?v=20261227a"></script>
+<script src="verschil.js?v=20261227a"></script>
+<script src="lawine.js?v=20261227a"></script>
 <script>
 {
 const AREAS=[
@@ -152,6 +153,7 @@ async function load(){
   const n=new Date();$('status').textContent=W?`Bijgewerkt ${pad(n.getHours())}:${pad(n.getMinutes())}`:'Geen data';
   if(!sel||!days.includes(sel)||sel<today)sel=days.includes(tom)?tom:days[0];
   render();
+  if(W)verschilLaden(AREAS).then(render);
 }
 
 const H=(d,h)=>W.indexOf(`${d}T${pad(h)}:00`);
@@ -327,7 +329,7 @@ function weerbericht(res){
   // lawine
   if(AV&&sel<=tom){const lv=Math.max(0,...res.map(r=>r.av?.lv||0));if(lv)p2.push(`Lawinegevaar buiten de piste: tot niveau ${lv} (${LVN[lv]}).`)}
   const wi=windbericht(res.map(r=>({naam:nm(r),h:r.a.T,vers:r.s.f72})),{van:H(sel,9),tot:H(sel,16)+1,plek:'in',ver:Math.round((dObj(sel)-dObj(today))/864e5)});
-  $('wb').innerHTML=`<p>${esc(p1.join(' '))}</p><p>${esc(p2.join(' '))}</p>${wi?`<p><b>Wind.</b> ${esc(wi)}</p>`:''}`;
+  $('wb').innerHTML=`<p>${esc(p1.join(' '))}</p><p>${esc(p2.join(' '))}</p>${wi?`<p><b>Wind.</b> ${esc(wi)}</p>`:''}<p><b>Veranderd sinds gisteren (sneeuw).</b> ${esc(verschilBericht(res.map(r=>r.a),'in',dLabel))}</p>`;
 }
 
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;sel=b.dataset.d;try{localStorage.setItem('skiSel',sel)}catch(x){}render()});
@@ -338,6 +340,6 @@ $('reload').addEventListener('click',load);
 load();
 }
 </script>
-<script src="avond.js?v=20261222c"></script>
+<script src="avond.js?v=20261227a"></script>
 </body>
 </html>

@@ -152,9 +152,16 @@ def main():
         print('GESTOPT: git gebruikt niet het anonieme GitHub-adres, er is niets online gezet.')
         return 1
     (ROOT / 'advies.json').write_text(json.dumps(uit, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
-    git('add', '--', 'advies.json')
+    bestanden = ['advies.json']
+    try:
+        import sneeuw
+        sneeuw.bewaar()
+        bestanden.append('sneeuw.json')
+    except Exception as e:  # het advies gaat voor; alleen de vergelijking van morgen ontbreekt dan
+        print(f'LET OP: sneeuwvoorspelling niet bewaard ({e})')
+    git('add', '--', *bestanden)
     git('commit', '-m', f"Avondadvies voor {uit['voor']}",
-        '-m', 'Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>', '--', 'advies.json')
+        '-m', 'Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>', '--', *bestanden)
     if git('push', 'origin', 'main', check=False).returncode:
         git('pull', '--rebase', '--autostash', 'origin', 'main')
         git('push', 'origin', 'main')

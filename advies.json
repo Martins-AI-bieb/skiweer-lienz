@@ -1,147 +1,145 @@
 {
- "voor": "2026-12-25",
- "gemaakt": "2026-12-24T17:44:13+01:00",
- "kort": "Een lastige dag: verse sneeuw, veel wolken, kans op harde wind en lawinegevaar niveau 4 in een groot deel van de streek. Kies rustige, open pistes op de Golzentipp en maak geen toertocht. Zaterdag wordt waarschijnlijk mooier.",
+ "voor": "2026-12-28",
+ "gemaakt": "2026-12-27T14:12:45+01:00",
+ "kort": "Maandag is een vrijwel droge skidag met wolken en af en toe zon. Ga liefst 's ochtends, want in de middag trekt de wind aan. Dinsdag wordt waarschijnlijk zonniger en rustiger.",
  "zekerheid": {
-  "niveau": "laag",
-  "uitleg": "De voorspellingen zijn het eens over verse sneeuw vannacht en veel wolken op de Golzentipp. Over de hoeveelheid niet: 5 tot 21 cm. Over de wind nog minder: de meeste verwachten daar stoten rond 20 km/u, maar één komt op 56 en één op bijna 100. Kijk daarom morgenochtend eerst of de liften draaien."
+  "niveau": "redelijk",
+  "uitleg": "De voorspellingen zijn het eens dat er nauwelijks sneeuw valt. Over de wind niet: op de top van Zettersfeld lopen de stoten uiteen van ongeveer 20 tot 115 km/u. In het Hochpustertal is dat verschil veel kleiner, van 15 tot 45 km/u."
  },
  "eerste": {
-  "id": "obertilliach",
-  "naam": "Golzentipp",
-  "waarom": "De meeste voorspellingen geven hier de minste wind van alle gebieden. Er komt vannacht ongeveer 10 cm sneeuw bij en overdag nog zo'n 3 cm. Vandaag waren 4 van de 5 liften open. Beneden ligt maar 15 cm en kan het regenen, dus blijf liever hoger als het zicht dat toelaat. Oefen rustige bochten op makkelijke pistes: door de wolken zie je bobbels slecht. Het is 45 minuten rijden."
- },
- "planB": {
   "id": "sillian",
   "naam": "Hochpustertal",
-  "waarom": "Ga hierheen als de Golzentipp dicht is en de liften hier wel draaien. Het is 35 minuten rijden. Vanochtend waren alle 7 liften en 11 van de 13 pistes open. Boven waait het waarschijnlijk harder, met stoten rond 55 km/u. Ga dus vroeg en blijf op de open pistes. Zijn beide gebieden dicht of zie je weinig, neem dan een rustdag."
+  "waarom": "Hier is de kans op harde wind het kleinst van de gebieden waarvan we de liften kennen. Alle 7 liften en 11 van de 13 pistes waren zondag open, en boven ligt bijna 80 cm sneeuw. Onderin wordt het een graad of 5 en dus zacht, dus blijf in de middag hoger. Het is 35 minuten rijden."
+ },
+ "planB": {
+  "id": "zettersfeld",
+  "naam": "Zettersfeld",
+  "waarom": "Dichtbij, op 10 minuten, met alle 6 liften open en bijna 70 cm sneeuw op 1900 meter. Ga dan vroeg: in de middag zijn boven stoten rond 65 km/u mogelijk en kunnen liften dichtgaan."
  },
  "toer": {
-  "id": null,
-  "naam": null,
-  "advies": "Geen toertocht, ook niet over een pad. Rond de Compedal-skihut en het Zettersfeld geldt boven 1800 meter niveau 4. Bij de Dolomitenhütte is het niveau lager, maar daar zijn stoten rond 55 km/u mogelijk en kan het regenen. Bovendien kunnen lawines soms van een afstand losgaan. Zaterdag wordt het zonniger, maar het lawinebulletin vraagt ook dan om terughoudendheid. Mooi weer betekent dus niet dat een tocht meteen kan."
+  "id": "dolomitenhuette",
+  "naam": "Dolomitenhütte",
+  "advies": "Een toer naar de Dolomitenhütte kan, alleen over het pad en in de ochtend. Hier is het lawinegevaar zondag lager dan bij de andere routes. Ga op tijd terug: rond de middag dooit het en trekt de wind aan. Onderaan kan weinig sneeuw liggen, dat is niet gemeten. Vraag vooraf bij de hut hoe het pad erbij ligt en of ze open zijn. Lees eerst het lawinebulletin voor maandag."
  },
  "lawine": {
-  "niveau": 4,
-  "geldig": true,
-  "tekst": "Het hoogste niveau is 4 van 5. Dat geldt boven 1800 meter bij onder meer het Zettersfeld, het Hochpustertal en het Großglockner Resort; daaronder geldt 3. Verse sneeuw en door wind opgehoopte pakketten gaan daar op alle hellingen heel makkelijk los, ook vanzelf. Lager kan natte sneeuw afglijden door de regen. Op de Golzentipp geldt niveau 3 boven 2000 meter en 2 daaronder, met verse windpakketten op alle hellingen boven de boomgrens. Diep in de sneeuw zitten zwakke lagen, vooral op steile west-, noord- en oosthellingen boven 2000 meter. Voor jullie: blijf op open, gemarkeerde pistes en ga er nergens naast, ook niet een klein stukje."
+  "niveau": 3,
+  "geldig": false,
+  "tekst": "Zondag geldt niveau 3, aanzienlijk: bij Zettersfeld, Matrei, Kals en het Hochpustertal boven 2200 meter, bij de Golzentipp en de Emberger Alm boven 2000 meter. Daaronder is het niveau 2. Bij de Dolomitenhütte is het niveau 2 boven 2000 meter en 1 daaronder. Dikke pakketten windsneeuw liggen op een zwakke oude laag, vooral op het westen, noorden en oosten. Eén skiër kan een lawine losmaken. Op steile grashellingen kan sneeuw vanzelf wegglijden. Het bulletin voor maandag komt zondag rond 17:00; de verwachting is dat het gevaar gelijk blijft. Blijf op de open pistes en op het pad."
  },
- "wind": "De wind komt uit het noorden tot noordwesten. Op de Golzentipp is het gemiddeld rond 5 km/u, met stoten rond 20, maar uitschieters tot bijna 100 zijn niet uitgesloten. Het voelt boven als min 9. Op het Zettersfeld zijn stoten rond 70 waarschijnlijker en kunnen liften dichtgaan. In het Hochpustertal trekt de wind in de middag aan. De wind hoopt verse sneeuw op aan de luwe kant, vooral op het zuiden en zuidoosten: daar kunnen gevaarlijke pakketten liggen.",
+ "wind": "De wind komt uit het westen tot noordwesten en trekt in de middag aan. In het Hochpustertal boven stoten rond 25 km/u in de ochtend en 35 in de middag. Op Zettersfeld kan het 's middags rond 65 worden, bij Matrei en Kals rond 75: daar kunnen hoge liften stilstaan. In het Hochpustertal voelt het boven als min 11, dus neem een winddichte jas mee.",
  "ochtend": [
-  "Kijk of de liften op de Golzentipp draaien en of er op eerste kerstdag andere tijden gelden.",
-  "Bekijk de webcam: zie je de pistes duidelijk? Zo niet, kies een kortere dag of een rustdag.",
-  "Check de windstoten nog eens. Boven 60 km/u kunnen liften dichtgaan.",
-  "Lees het nieuwste lawinebulletin en let op afgesloten pistes.",
-  "Kijk of de weg goed berijdbaar is: na de sneeuw van vannacht kan het glad zijn."
+  "Lees het nieuwe lawinebulletin.",
+  "Check de windverwachting en of de liften draaien.",
+  "Bekijk de webcam: is het zicht boven goed?"
  ],
  "gisteren": "",
  "tabel": [
   {
    "id": "zettersfeld",
    "naam": "Zettersfeld",
-   "liften": "5/6",
-   "gemeten_cm": 64,
+   "liften": "6/6",
+   "gemeten_cm": 69,
    "meethoogte": 1903,
    "nacht": {
-    "mediaan": 16.7,
-    "laagst": 5.4,
-    "hoogst": 24.8
+    "mediaan": 0.5,
+    "laagst": 0.0,
+    "hoogst": 1.0
    },
    "dag": {
-    "mediaan": 4.1,
-    "laagst": 0.4,
-    "hoogst": 16.3
+    "mediaan": 0.3,
+    "laagst": 0.0,
+    "hoogst": 2.0
    },
    "erna": {
-    "mediaan": 2.4,
+    "mediaan": 0.0,
     "laagst": 0.0,
-    "hoogst": 10.5
+    "hoogst": 0.5
    },
    "wind": {
-    "mediaan": 69.0,
-    "laagst": 23.8,
-    "hoogst": 101.2
+    "mediaan": 65.0,
+    "laagst": 20.9,
+    "hoogst": 115.1
    }
   },
   {
    "id": "glockner",
    "naam": "Großglockner Resort",
-   "liften": "11/12",
-   "gemeten_cm": 91,
+   "liften": "14/15",
+   "gemeten_cm": 108,
    "meethoogte": 2081,
    "nacht": {
-    "mediaan": 24.6,
-    "laagst": 13.2,
-    "hoogst": 43.1
+    "mediaan": 0.3,
+    "laagst": 0.0,
+    "hoogst": 0.6
    },
    "dag": {
-    "mediaan": 15.4,
-    "laagst": 9.7,
-    "hoogst": 30.5
+    "mediaan": 1.8,
+    "laagst": 0.6,
+    "hoogst": 2.2
    },
    "erna": {
-    "mediaan": 13.9,
-    "laagst": 7.8,
-    "hoogst": 24.4
+    "mediaan": 0.1,
+    "laagst": 0.0,
+    "hoogst": 0.6
    },
    "wind": {
-    "mediaan": 66.0,
-    "laagst": 29.2,
-    "hoogst": 134.3
+    "mediaan": 73.8,
+    "laagst": 25.6,
+    "hoogst": 114.8
    }
   },
   {
    "id": "sillian",
    "naam": "Hochpustertal",
    "liften": "7/7",
-   "gemeten_cm": 69,
+   "gemeten_cm": 78,
    "meethoogte": 2193,
    "nacht": {
-    "mediaan": 10.7,
-    "laagst": 3.6,
-    "hoogst": 21.0
+    "mediaan": 0.6,
+    "laagst": 0.2,
+    "hoogst": 2.2
    },
    "dag": {
-    "mediaan": 3.1,
-    "laagst": 0.7,
-    "hoogst": 7.6
+    "mediaan": 0.0,
+    "laagst": 0.0,
+    "hoogst": 0.2
    },
    "erna": {
-    "mediaan": 0.9,
+    "mediaan": 0.0,
     "laagst": 0.0,
-    "hoogst": 3.5
+    "hoogst": 0.0
    },
    "wind": {
-    "mediaan": 53.1,
-    "laagst": 18.7,
-    "hoogst": 68.0
+    "mediaan": 33.0,
+    "laagst": 13.7,
+    "hoogst": 43.2
    }
   },
   {
    "id": "obertilliach",
    "naam": "Golzentipp",
-   "liften": "4/5",
+   "liften": "5/5",
    "gemeten_cm": 15,
    "meethoogte": 1400,
    "nacht": {
-    "mediaan": 10.7,
-    "laagst": 4.9,
-    "hoogst": 21.4
+    "mediaan": 0.8,
+    "laagst": 0.0,
+    "hoogst": 1.3
    },
    "dag": {
-    "mediaan": 2.8,
-    "laagst": 1.0,
-    "hoogst": 6.8
+    "mediaan": 0.0,
+    "laagst": 0.0,
+    "hoogst": 0.3
    },
    "erna": {
     "mediaan": 0.0,
     "laagst": 0.0,
-    "hoogst": 5.5
+    "hoogst": 0.0
    },
    "wind": {
-    "mediaan": 20.7,
-    "laagst": 15.8,
-    "hoogst": 97.9
+    "mediaan": 40.5,
+    "laagst": 10.1,
+    "hoogst": 88.9
    }
   },
   {
@@ -151,24 +149,24 @@
    "gemeten_cm": null,
    "meethoogte": null,
    "nacht": {
-    "mediaan": 7.5,
-    "laagst": 5.0,
-    "hoogst": 17.1
+    "mediaan": 0.8,
+    "laagst": 0.0,
+    "hoogst": 1.3
    },
    "dag": {
-    "mediaan": 1.9,
-    "laagst": 0.1,
-    "hoogst": 8.1
+    "mediaan": 0.0,
+    "laagst": 0.0,
+    "hoogst": 0.3
    },
    "erna": {
-    "mediaan": 2.3,
+    "mediaan": 0.0,
     "laagst": 0.0,
-    "hoogst": 3.7
+    "hoogst": 0.0
    },
    "wind": {
-    "mediaan": 42.5,
-    "laagst": 14.4,
-    "hoogst": 105.5
+    "mediaan": 37.2,
+    "laagst": 11.5,
+    "hoogst": 121.7
    }
   }
  ]

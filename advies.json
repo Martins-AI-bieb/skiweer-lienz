@@ -1,36 +1,38 @@
 {
  "voor": "2026-12-28",
- "gemaakt": "2026-12-27T14:12:45+01:00",
- "kort": "Maandag is een vrijwel droge skidag met wolken en af en toe zon. Ga liefst 's ochtends, want in de middag trekt de wind aan. Dinsdag wordt waarschijnlijk zonniger en rustiger.",
+ "gemaakt": "2026-12-27T14:17:24+01:00",
+ "kort": "Kies maandag voor het Hochpustertal bij Sillian: daar verwachten we de minste wind. Er komt nauwelijks verse sneeuw bij en de pistes kunnen 's ochtends hard zijn.",
  "zekerheid": {
   "niveau": "redelijk",
-  "uitleg": "De voorspellingen zijn het eens dat er nauwelijks sneeuw valt. Over de wind niet: op de top van Zettersfeld lopen de stoten uiteen van ongeveer 20 tot 115 km/u. In het Hochpustertal is dat verschil veel kleiner, van 15 tot 45 km/u."
+  "uitleg": "De berekeningen zijn het eens dat er maandag vrijwel geen sneeuw valt. Over de wind zijn ze het oneens: voor de top van het Zettersfeld lopen de windstoten uiteen van ongeveer 20 tot 115 km/u. Voor Sillian blijven ze allemaal onder 45 km/u. Ook over de zon verschillen ze; reken op veel wolken."
  },
  "eerste": {
   "id": "sillian",
   "naam": "Hochpustertal",
-  "waarom": "Hier is de kans op harde wind het kleinst van de gebieden waarvan we de liften kennen. Alle 7 liften en 11 van de 13 pistes waren zondag open, en boven ligt bijna 80 cm sneeuw. Onderin wordt het een graad of 5 en dus zacht, dus blijf in de middag hoger. Het is 35 minuten rijden."
+  "waarom": "Hier is de kans op rustige wind het grootst. Vandaag meldde het gebied alle 7 liften en 11 van de 13 pistes open. Boven ligt ongeveer 80 cm sneeuw, in het dal 30 cm. Het was de afgelopen dag zacht en het koelt nu af, dus de sneeuw kan 's ochtends hard en glad zijn. Begin rustig op een brede, makkelijke piste en werk aan jullie bochten. Het is ongeveer 35 minuten rijden."
  },
  "planB": {
   "id": "zettersfeld",
   "naam": "Zettersfeld",
-  "waarom": "Dichtbij, op 10 minuten, met alle 6 liften open en bijna 70 cm sneeuw op 1900 meter. Ga dan vroeg: in de middag zijn boven stoten rond 65 km/u mogelijk en kunnen liften dichtgaan."
+  "waarom": "Dit is dichterbij, ongeveer 10 minuten rijden, en vandaag waren alle 6 liften open. Kies dit alleen als de wind 's ochtends rustig is en de liften draaien. Ga dan vroeg, want in de middag kan het boven hard gaan waaien en kunnen liften dichtgaan."
  },
  "toer": {
   "id": "dolomitenhuette",
   "naam": "Dolomitenhütte",
-  "advies": "Een toer naar de Dolomitenhütte kan, alleen over het pad en in de ochtend. Hier is het lawinegevaar zondag lager dan bij de andere routes. Ga op tijd terug: rond de middag dooit het en trekt de wind aan. Onderaan kan weinig sneeuw liggen, dat is niet gemeten. Vraag vooraf bij de hut hoe het pad erbij ligt en of ze open zijn. Lees eerst het lawinebulletin voor maandag."
+  "advies": "Alleen als jullie echt willen oefenen: een korte tocht in de ochtend, op de gewone route naar de hut. Het lawinebulletin voor maandag is er nog niet, dus lees dat eerst. Eén berekening geeft in de middag zware windstoten, tot ongeveer 95 km/u. Wees daarom voor de middag terug. We hebben geen meting van de sneeuw op de route zelf. Onderin kan weinig sneeuw of ijs liggen. Ga niet als het bulletin strenger wordt, als het hard waait of als jullie twijfelen. Een dag op de piste is dan de betere keuze."
  },
  "lawine": {
   "niveau": 3,
   "geldig": false,
-  "tekst": "Zondag geldt niveau 3, aanzienlijk: bij Zettersfeld, Matrei, Kals en het Hochpustertal boven 2200 meter, bij de Golzentipp en de Emberger Alm boven 2000 meter. Daaronder is het niveau 2. Bij de Dolomitenhütte is het niveau 2 boven 2000 meter en 1 daaronder. Dikke pakketten windsneeuw liggen op een zwakke oude laag, vooral op het westen, noorden en oosten. Eén skiër kan een lawine losmaken. Op steile grashellingen kan sneeuw vanzelf wegglijden. Het bulletin voor maandag komt zondag rond 17:00; de verwachting is dat het gevaar gelijk blijft. Blijf op de open pistes en op het pad."
+  "tekst": "Het bulletin voor maandag is er nog niet. In het huidige bulletin is het hoogste niveau 3 (aanzienlijk): in het noorden van de streek en rond Sillian boven 2200 meter, bij Obertilliach en de Emberger Alm al boven 2000 meter. Het gevaar zit vooral op hellingen op het westen, noorden en oosten. Daar ligt door de wind verplaatste sneeuw op een zwakke oude laag. Eén skiër kan een grote lawine losmaken, soms zelfs van een afstand. In het noorden en rond Sillian kan de sneeuw onder 2400 meter ook vanzelf van steile grashellingen glijden. De voorlopige verwachting is dat het gevaar blijft. Voor jullie betekent dat: blijf op open, gemarkeerde pistes en ga er niet naast skiën."
  },
- "wind": "De wind komt uit het westen tot noordwesten en trekt in de middag aan. In het Hochpustertal boven stoten rond 25 km/u in de ochtend en 35 in de middag. Op Zettersfeld kan het 's middags rond 65 worden, bij Matrei en Kals rond 75: daar kunnen hoge liften stilstaan. In het Hochpustertal voelt het boven als min 11, dus neem een winddichte jas mee.",
+ "wind": "Bij Sillian waait het boven gemiddeld zo'n 5 tot 10 km/u uit het westen, met stoten rond 35 km/u. In de middag trekt de wind iets aan. Boven voelt het op het koudst als ongeveer -11 graden, dus bedek jullie gezicht. Op het Zettersfeld komt de wind uit het noordwesten en kunnen de stoten in de middag boven 60 km/u komen. Dan kunnen liften stilvallen. Voor een toer geldt: trek een extra laag aan voordat jullie stoppen, en wissel naar de afdaling op een plek uit de wind.",
  "ochtend": [
-  "Lees het nieuwe lawinebulletin.",
-  "Check de windverwachting en of de liften draaien.",
-  "Bekijk de webcam: is het zicht boven goed?"
+  "Lees het nieuwe lawinebulletin voor maandag.",
+  "Kijk of de liften en pistes in Sillian open zijn.",
+  "Bekijk de webcams: is er genoeg zicht boven?",
+  "Kijk naar de gemeten wind voordat jullie naar het Zettersfeld of op toer gaan.",
+  "Kijk vooruit: dinsdag lijkt rustiger en zonniger, zonder nieuwe sneeuw. Bewaar grotere plannen liever voor dan."
  ],
  "gisteren": "",
  "tabel": [

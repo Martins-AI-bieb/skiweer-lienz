@@ -22,7 +22,7 @@ Dubbelklik `index.html`. De pagina opent in je browser en haalt bij elke keer op
 - **Weerbericht**: twee alinea's in gewone taal voor de gekozen dag. Waar sneeuw viel en waar niet, sneeuw overdag en de nacht erna (met sneeuwgrens), de koudste plek, waar het in het dal boven nul komt, nulgradengrens, zon, wind en lawinegevaar.
 - **Waar naartoe?**: beste gebied met tips en een ranglijst met de redenen per gebied.
 - **Sneeuwval per dag**: verse sneeuw per gebied, gevallen en verwacht.
-- **Per skigebied**: verse sneeuw, sneeuwhoogte, temperatuur, wind, bewolking, ligging, lawinegevaar.
+- **Per skigebied**: aantal liften en pistekilometers (blauw/rood/zwart, vaste totalen in `AREAS`), verse sneeuw, sneeuwhoogte, temperatuur, wind, bewolking, ligging, lawinegevaar.
 - **Lawinegevaar en toerskiën**: laatste Euregio-lawinebulletin, met knop naar het officiële bulletin.
 - **Windbericht**: eigen alinea in het weerbericht op beide pagina's: kracht, richting, piekuur, verloop, gevoelstemperatuur en gevolgen voor liften. Op Toerski ook de overgang in de luwte en waar de wind verse sneeuw kan ophopen. Op een open graat kan het harder waaien dan het model aangeeft.
 - **Veranderd sinds gisteren (sneeuw)**: komt er meer of minder sneeuw dan in de vorige voorspelling? Ongeveer 24 uur vooruit uit Open-Meteo; voor de dagen erna uit `sneeuw.json`, dat `avond/sneeuw.py` bij elk gepubliceerd advies bijwerkt. Zonder recente avondrun ontbreekt dat tweede deel en zegt de site dat.

@@ -1,120 +1,120 @@
 {
- "voor": "2026-12-30",
- "gemaakt": "2026-12-29T19:42:49+01:00",
- "kort": "Droge, rustige skidag met af en toe zon: ga naar het Zettersfeld, lekker dichtbij. Benut deze dag goed, want op oudejaarsdag komen er wolken, sneeuw en meer wind.",
+ "voor": "2026-12-31",
+ "gemaakt": "2026-12-30T21:38:45+01:00",
+ "kort": "Grijze oudejaarsdag met lichte sneeuw en vlagerige wind: ga een paar uur naar het Zettersfeld, dichtbij huis. Bewaar jullie energie voor nieuwjaarsdag, want dan wordt het zonnig en koud.",
  "zekerheid": {
   "niveau": "redelijk",
-  "uitleg": "Alle modellen houden het overdag droog, met weinig wind. Over de kou zijn ze het niet eens: boven op het Zettersfeld is het om 8 uur ergens tussen -1 en -13 graden. Ook is niet zeker hoeveel zon jullie krijgen. Reken op een mix van zon en wolken."
+  "uitleg": "Alle modellen geven veel wolken en sneeuw. Over de hoeveelheid zijn ze het minder eens: op het Zettersfeld valt overdag meestal 2 tot 5 cm, maar één model komt op 8 cm. Voor vrijdag rekenen ze allemaal op een droge dag met veel zon. Hoe koud het dan wordt, is nog niet zeker."
  },
  "eerste": {
   "id": "zettersfeld",
   "naam": "Zettersfeld",
-  "waarom": "Maar 10 minuten rijden en vanavond stonden alle 6 liften als open gemeld. Er ligt ongeveer 65 cm sneeuw op 1900 meter. Verse sneeuw is er nauwelijks, dus dit is een dag om op de piste aan techniek te werken. De hellingen liggen op de zon. Vandaag dooide het daar en 's nachts vriest het waarschijnlijk weer op. De piste kan dus hard beginnen en later zachter worden. Begin rustig op een makkelijke piste."
+  "waarom": "Maar 10 minuten rijden, dus jullie kunnen makkelijk stoppen als het zicht tegenvalt. Vanavond stonden alle 6 liften als open gemeld. Er ligt ongeveer 60 cm sneeuw op 1900 meter. Het vriest er, dus er valt waarschijnlijk sneeuw en geen regen. Vandaag dooide het licht: onder het verse laagje kan de piste hard zijn. In grijs licht zie je hobbels slecht. Kies makkelijke pistes, liefst langs bomen, en oefen rustige, korte bochten."
  },
  "planB": {
-  "id": "glockner",
-  "naam": "Großglockner Resort",
-  "waarom": "Kies dit als jullie meer en hogere pistes willen, of als het Zettersfeld te hard of te druk is. Het is 30 minuten rijden. Vanochtend waren alle 15 liften en 28 van de 31 pistes open. Boven is het een paar graden kouder, dus de sneeuw blijft daar waarschijnlijk langer goed."
+  "id": "sillian",
+  "naam": "Hochpustertal",
+  "waarom": "Kies dit als het op het Zettersfeld te hard waait. Hier worden boven stoten van ongeveer 30 km/u verwacht, al rekent één model op 45. Het is 35 minuten rijden. Vanochtend waren alle 7 liften en 11 van de 13 pistes open. In het dal kan het regenen of natte sneeuw geven, dus blijf hoger op de berg en rijd rustig."
  },
  "toer": {
-  "id": "compedal",
-  "naam": "Compedal-skihut",
-  "advies": "Een korte oefentoer naar de Compedal-skihut past bij deze dag: droog, weinig wind en een route over een pad. Er ligt daar ongeveer 60 cm sneeuw op 1900 meter. Buiten de piste kan een harde korst liggen, en die skiet lastig. Blijf daarom op het pad, ook naar beneden. Ga niet onder of op steile grashellingen staan, want daar kan sneeuw wegglijden. Neem lawinepieper, schep en sonde mee en keer om als jullie twijfelen, het zicht slecht wordt of het pad te ijzig is."
+  "id": null,
+  "naam": null,
+  "advies": "Morgen liever geen toer. Het is bewolkt, het sneeuwt en het zicht kan slecht zijn. Dat is lastig als jullie nog weinig ervaring hebben. Ook maakt de wind boven de boomgrens nieuwe gevaarlijke sneeuwpakketten. Vrijdag lijkt zonniger en droog, en dan past een korte route over een pad beter. Het wordt dan wel erg koud. Lees eerst het lawinebulletin dat donderdag rond 17 uur verschijnt, want de verse sneeuw en de wind maken het er in de bergen niet meteen beter op."
  },
  "lawine": {
   "niveau": 2,
   "geldig": true,
-  "tekst": "Het hoogste niveau is 2 van 5 (matig). In de bergen rond het Zettersfeld en Compedal geldt dat boven 2400 meter, daaronder niveau 1. In de Lienzer Dolomieten en rond Obertilliach begint niveau 2 al bij 2000 meter. Het gevaar zit vooral in zwakke lagen diep in de oude sneeuw, op zeer steile hellingen op het noordwesten, noorden en noordoosten. Boven 2600 meter geldt dat ook voor zeer steile zuidhellingen. Een lawine kan daar soms groot worden. Hoog bij de kammen liggen ook door de wind opgehoopte pakketten. Onder 2400 meter kan sneeuw van zeer steile grashellingen glijden. Ook bij niveau 1 is er dus gevaar. Blijf op de open pistes of op het pad, uit steil terrein."
+  "tekst": "Het hoogste niveau is 2 van 5 (matig). Er zijn twee gevaren. Verse sneeuw en harde wind uit het zuidwesten maken boven de boomgrens pakketten die los kunnen schieten, vooral op hellingen op het noordwesten tot oosten, in geulen en kommen. In de loop van de dag worden ze groter. Daarnaast zitten er zwakke lagen diep in de oude sneeuw op steile noordhellingen: rond Lienz vooral boven 2400 meter, in de Lienzer Dolomieten en rond Obertilliach al boven 2000 meter. Zo'n lawine kan groot worden. Bij niveau 2 kan het dus echt misgaan. Blijf op de open pistes."
  },
- "wind": "Op het Zettersfeld waait het zwak uit het westen, gemiddeld rond 6 km/u met stoten van ongeveer 15 tot 35 km/u. In de middag wordt het hooguit iets meer. Daar hebben de liften normaal geen last van. Boven voelt het in de ochtend als ongeveer -7, maar één model rekent met -18. Bescherm dus gezicht en handen. Bij Compedal zijn stoten tot 30 km/u mogelijk: wissel van klimmen naar afdalen uit de wind. Op oudejaarsdag trekt de wind aan uit het zuiden, met stoten rond 40 en misschien boven 60 km/u.",
+ "wind": "Op het Zettersfeld komt de wind uit het zuiden, gemiddeld rond 15 km/u met stoten van 30 tot 45 km/u. In de middag wordt het iets sterker. De meeste liften kunnen dat aan, maar een stoeltjeslift kan langzamer gaan of even stoppen. Boven voelt het als ongeveer -10, dus bescherm gezicht en handen. Voor een toer is het vervelend: op een open kam sta je in de wind en stuift er sneeuw. Vrijdag voelt het in de ochtend nog kouder, rond -16.",
  "ochtend": [
-  "Kijk of de liften op het Zettersfeld open zijn.",
-  "Bekijk de webcam: is er zon, en hoe is het zicht?",
-  "Check de temperatuur boven en kies je kleding daarop.",
-  "Lees het lawinebulletin opnieuw als jullie gaan toeren.",
-  "Voel op de eerste, makkelijke afdaling hoe hard de piste is."
+  "Kijk welke liften open zijn en hoe laat ze sluiten; op oudejaarsdag kan dat anders zijn.",
+  "Bekijk de webcam: kun je de piste goed zien?",
+  "Check de wind boven. Waait het hard, kies dan plan B of begin later.",
+  "Neem een skibril mee voor slecht licht en een warme laag extra.",
+  "Kijk of de weg nat, wit of glad is voordat jullie vertrekken."
  ],
- "gisteren": "",
+ "gisteren": "De voorspelling voor vandaag klopte grotendeels: het bleef overal droog. Het werd wel wat zachter dan verwacht. Op 1900 meter bij het Zettersfeld werd het 1 graad, en bij Compedal bijna 4 graden in plaats van ruim 1.",
  "tabel": [
   {
    "id": "zettersfeld",
    "naam": "Zettersfeld",
    "liften": "6/6",
-   "gemeten_cm": 65,
+   "gemeten_cm": 62,
    "meethoogte": 1903,
    "nacht": {
-    "mediaan": 0.0,
-    "laagst": 0.0,
-    "hoogst": 0.0
+    "mediaan": 1.6,
+    "laagst": 0.8,
+    "hoogst": 2.5
    },
    "dag": {
-    "mediaan": 0.0,
-    "laagst": 0.0,
-    "hoogst": 0.0
+    "mediaan": 3.4,
+    "laagst": 2.4,
+    "hoogst": 8.1
    },
    "erna": {
-    "mediaan": 2.2,
-    "laagst": 1.0,
-    "hoogst": 2.6
+    "mediaan": 3.0,
+    "laagst": 2.4,
+    "hoogst": 6.3
    },
    "wind": {
-    "mediaan": 22.5,
-    "laagst": 16.2,
-    "hoogst": 33.1
+    "mediaan": 40.7,
+    "laagst": 29.5,
+    "hoogst": 46.1
    }
   },
   {
    "id": "glockner",
    "naam": "Großglockner Resort",
    "liften": "15/15",
-   "gemeten_cm": 99,
+   "gemeten_cm": 96,
    "meethoogte": 2081,
    "nacht": {
-    "mediaan": 0.0,
-    "laagst": 0.0,
-    "hoogst": 0.0
+    "mediaan": 1.4,
+    "laagst": 0.3,
+    "hoogst": 2.0
    },
    "dag": {
-    "mediaan": 0.0,
-    "laagst": 0.0,
-    "hoogst": 0.0
+    "mediaan": 4.9,
+    "laagst": 2.4,
+    "hoogst": 8.5
    },
    "erna": {
-    "mediaan": 1.9,
-    "laagst": 0.5,
-    "hoogst": 3.3
+    "mediaan": 4.2,
+    "laagst": 2.2,
+    "hoogst": 12.6
    },
    "wind": {
-    "mediaan": 17.4,
-    "laagst": 9.7,
-    "hoogst": 43.2
+    "mediaan": 46.1,
+    "laagst": 23.4,
+    "hoogst": 59.4
    }
   },
   {
    "id": "sillian",
    "naam": "Hochpustertal",
    "liften": "7/7",
-   "gemeten_cm": 74,
+   "gemeten_cm": 71,
    "meethoogte": 2193,
    "nacht": {
-    "mediaan": 0.0,
-    "laagst": 0.0,
-    "hoogst": 0.0
+    "mediaan": 0.8,
+    "laagst": 0.6,
+    "hoogst": 1.3
    },
    "dag": {
-    "mediaan": 0.0,
-    "laagst": 0.0,
-    "hoogst": 0.0
+    "mediaan": 2.2,
+    "laagst": 1.3,
+    "hoogst": 8.9
    },
    "erna": {
     "mediaan": 1.1,
     "laagst": 0.4,
-    "hoogst": 1.3
+    "hoogst": 9.4
    },
    "wind": {
-    "mediaan": 16.9,
-    "laagst": 7.2,
-    "hoogst": 30.2
+    "mediaan": 27.9,
+    "laagst": 10.8,
+    "hoogst": 46.1
    }
   },
   {
@@ -124,24 +124,24 @@
    "gemeten_cm": 16,
    "meethoogte": 1400,
    "nacht": {
-    "mediaan": 0.0,
-    "laagst": 0.0,
-    "hoogst": 0.0
+    "mediaan": 1.4,
+    "laagst": 0.8,
+    "hoogst": 3.3
    },
    "dag": {
-    "mediaan": 0.0,
-    "laagst": 0.0,
-    "hoogst": 0.0
+    "mediaan": 3.4,
+    "laagst": 2.4,
+    "hoogst": 11.7
    },
    "erna": {
     "mediaan": 1.5,
-    "laagst": 0.8,
-    "hoogst": 3.4
+    "laagst": 0.4,
+    "hoogst": 9.9
    },
    "wind": {
-    "mediaan": 22.4,
-    "laagst": 7.9,
-    "hoogst": 29.2
+    "mediaan": 48.8,
+    "laagst": 9.7,
+    "hoogst": 54.4
    }
   },
   {
@@ -151,24 +151,24 @@
    "gemeten_cm": null,
    "meethoogte": null,
    "nacht": {
-    "mediaan": 0.0,
-    "laagst": 0.0,
-    "hoogst": 0.0
+    "mediaan": 1.2,
+    "laagst": 0.1,
+    "hoogst": 2.8
    },
    "dag": {
-    "mediaan": 0.0,
-    "laagst": 0.0,
-    "hoogst": 0.0
+    "mediaan": 4.3,
+    "laagst": 2.0,
+    "hoogst": 14.2
    },
    "erna": {
-    "mediaan": 1.5,
+    "mediaan": 3.6,
     "laagst": 1.3,
-    "hoogst": 2.6
+    "hoogst": 10.6
    },
    "wind": {
-    "mediaan": 18.6,
-    "laagst": 8.6,
-    "hoogst": 35.3
+    "mediaan": 42.9,
+    "laagst": 10.8,
+    "hoogst": 47.9
    }
   }
  ]

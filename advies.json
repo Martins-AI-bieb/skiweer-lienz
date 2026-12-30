@@ -1,40 +1,40 @@
 {
  "voor": "2026-12-31",
- "gemaakt": "2026-12-30T21:38:45+01:00",
- "kort": "Grijze oudejaarsdag met lichte sneeuw en vlagerige wind: ga een paar uur naar het Zettersfeld, dichtbij huis. Bewaar jullie energie voor nieuwjaarsdag, want dan wordt het zonnig en koud.",
+ "gemaakt": "2026-12-30T21:52:32+01:00",
+ "kort": "Grijze oudejaarsdag met wat sneeuw en slecht zicht: blijf dichtbij op het Zettersfeld en houd het rustig. Bewaar de toer; vrijdag 1 januari wordt het waarschijnlijk zonnig, maar wel flink koud.",
  "zekerheid": {
   "niveau": "redelijk",
-  "uitleg": "Alle modellen geven veel wolken en sneeuw. Over de hoeveelheid zijn ze het minder eens: op het Zettersfeld valt overdag meestal 2 tot 5 cm, maar één model komt op 8 cm. Voor vrijdag rekenen ze allemaal op een droge dag met veel zon. Hoe koud het dan wordt, is nog niet zeker."
+  "uitleg": "Alle modellen geven een dicht wolkendek en wat sneeuw. Over de hoeveelheid zijn ze het niet eens: op het Zettersfeld overdag meestal 2 tot 5 cm, met een uitschieter naar 8 cm. Het lawinebulletin houdt in de regio zelfs rekening met 20 cm of plaatselijk meer. Ook over de kracht van de windstoten lopen de modellen uiteen."
  },
  "eerste": {
   "id": "zettersfeld",
   "naam": "Zettersfeld",
-  "waarom": "Maar 10 minuten rijden, dus jullie kunnen makkelijk stoppen als het zicht tegenvalt. Vanavond stonden alle 6 liften als open gemeld. Er ligt ongeveer 60 cm sneeuw op 1900 meter. Het vriest er, dus er valt waarschijnlijk sneeuw en geen regen. Vandaag dooide het licht: onder het verse laagje kan de piste hard zijn. In grijs licht zie je hobbels slecht. Kies makkelijke pistes, liefst langs bomen, en oefen rustige, korte bochten."
+  "waarom": "Het is maar 10 minuten rijden, dus jullie kunnen makkelijk stoppen als het tegenvalt. Vanavond stonden alle 6 liften als open gemeld. Het skigebied ligt hoog genoeg voor sneeuw in plaats van regen: rond -1 graad onderaan en -4 bovenaan. Verwacht geen poederdag: er komt overdag zo'n 3 cm bij op een oude laag. Door de wolken zien jullie bulten en randen slecht. Oefen daarom rustig jullie techniek op brede, makkelijke pistes, het liefst dicht bij bomen of pistepaaltjes."
  },
  "planB": {
   "id": "sillian",
   "naam": "Hochpustertal",
-  "waarom": "Kies dit als het op het Zettersfeld te hard waait. Hier worden boven stoten van ongeveer 30 km/u verwacht, al rekent één model op 45. Het is 35 minuten rijden. Vanochtend waren alle 7 liften en 11 van de 13 pistes open. In het dal kan het regenen of natte sneeuw geven, dus blijf hoger op de berg en rijd rustig."
+  "waarom": "Ga hierheen als het op het Zettersfeld te hard waait of als daar liften dicht zijn. De meeste modellen geven hier minder wind. Het is 35 minuten rijden en het zicht is er waarschijnlijk ook slecht. Onderin kan het regenen, dus blijf boven. Vanochtend waren alle 7 liften en 11 van de 13 pistes open; kijk of dat nog klopt."
  },
  "toer": {
   "id": null,
   "naam": null,
-  "advies": "Morgen liever geen toer. Het is bewolkt, het sneeuwt en het zicht kan slecht zijn. Dat is lastig als jullie nog weinig ervaring hebben. Ook maakt de wind boven de boomgrens nieuwe gevaarlijke sneeuwpakketten. Vrijdag lijkt zonniger en droog, en dan past een korte route over een pad beter. Het wordt dan wel erg koud. Lees eerst het lawinebulletin dat donderdag rond 17 uur verschijnt, want de verse sneeuw en de wind maken het er in de bergen niet meteen beter op."
+  "advies": "Morgen liever geen toer. Met sneeuwval, dichte bewolking en wind is het lastig om je te oriënteren, en lager kan de sneeuw nat zijn. Vrijdagochtend lijkt beter: veel zon en eerst weinig wind. Het wordt dan wel koud en er ligt verse, door de wind verplaatste sneeuw. Beslis pas na het nieuwe lawinebulletin van morgenavond. Willen jullie morgen toch oefenen, doe dat dan met de spullen: vellen opplakken, bindingen omzetten en de lawinepieper testen."
  },
  "lawine": {
   "niveau": 2,
   "geldig": true,
-  "tekst": "Het hoogste niveau is 2 van 5 (matig). Er zijn twee gevaren. Verse sneeuw en harde wind uit het zuidwesten maken boven de boomgrens pakketten die los kunnen schieten, vooral op hellingen op het noordwesten tot oosten, in geulen en kommen. In de loop van de dag worden ze groter. Daarnaast zitten er zwakke lagen diep in de oude sneeuw op steile noordhellingen: rond Lienz vooral boven 2400 meter, in de Lienzer Dolomieten en rond Obertilliach al boven 2000 meter. Zo'n lawine kan groot worden. Bij niveau 2 kan het dus echt misgaan. Blijf op de open pistes."
+  "tekst": "Het hoogste niveau is 2 van 5: matig. Dat betekent niet dat er niets kan gebeuren. Boven de boomgrens maakt de wind verse pakketten sneeuw die kunnen losschieten, vooral op hellingen op het noordwesten, noorden en oosten, in geulen en kommen en achter randen. In de loop van de dag worden die groter. Daarnaast zitten er zwakke lagen diep in de oude sneeuw op steile schaduwhellingen, vooral boven 2400 meter en in het zuiden van de regio al vanaf 2000 meter. Lawines daaruit kunnen groot worden. Voor jullie: blijf op de open pistes en ga er niet naast skiën."
  },
- "wind": "Op het Zettersfeld komt de wind uit het zuiden, gemiddeld rond 15 km/u met stoten van 30 tot 45 km/u. In de middag wordt het iets sterker. De meeste liften kunnen dat aan, maar een stoeltjeslift kan langzamer gaan of even stoppen. Boven voelt het als ongeveer -10, dus bescherm gezicht en handen. Voor een toer is het vervelend: op een open kam sta je in de wind en stuift er sneeuw. Vrijdag voelt het in de ochtend nog kouder, rond -16.",
+ "wind": "Op het Zettersfeld waait het bovenaan gemiddeld zo'n 15 km/u uit het zuidwesten, met stoten rond 40 en mogelijk 45 km/u. In de middag trekt de wind iets aan. Dat blijft onder de grens van 60 km/u waarbij liften vaak dichtgaan, maar in de stoeltjeslift is het guur. Het voelt bovenaan als -10 graden, dus neem iets mee om je gezicht te bedekken. De wind legt sneeuw neer aan de luwe kant, vooral op het noordoosten. Daar kunnen gevaarlijke pakketten liggen, ook als er weinig sneeuw valt.",
  "ochtend": [
-  "Kijk welke liften open zijn en hoe laat ze sluiten; op oudejaarsdag kan dat anders zijn.",
-  "Bekijk de webcam: kun je de piste goed zien?",
-  "Check de wind boven. Waait het hard, kies dan plan B of begin later.",
-  "Neem een skibril mee voor slecht licht en een warme laag extra.",
-  "Kijk of de weg nat, wit of glad is voordat jullie vertrekken."
+  "Kijk of de liften op het Zettersfeld open zijn en hoe laat ze op oudejaarsdag stoppen.",
+  "Bekijk de webcam: zien jullie de pistepaaltjes en de randen goed?",
+  "Controleer de windstoten. Bij meer dan 60 km/u kunnen liften dichtgaan.",
+  "Kijk of er 's nachts meer sneeuw viel dan de verwachte 1 tot 3 cm, en of de weg goed te rijden is.",
+  "Neem een skibril voor slecht licht en iets warms voor je gezicht mee."
  ],
- "gisteren": "De voorspelling voor vandaag klopte grotendeels: het bleef overal droog. Het werd wel wat zachter dan verwacht. Op 1900 meter bij het Zettersfeld werd het 1 graad, en bij Compedal bijna 4 graden in plaats van ruim 1.",
+ "gisteren": "De voorspelling dat het droog zou blijven klopte: op geen van de vijf meetpunten kwam er sneeuw bij. Het werd wel iets warmer dan verwacht, meestal 1 tot 3 graden. Op het Zettersfeld werd het 1 graad.",
  "tabel": [
   {
    "id": "zettersfeld",

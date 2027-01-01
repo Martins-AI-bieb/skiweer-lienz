@@ -1,174 +1,255 @@
 {
- "voor": "2026-12-31",
- "gemaakt": "2026-12-30T21:52:32+01:00",
- "kort": "Grijze oudejaarsdag met wat sneeuw en slecht zicht: blijf dichtbij op het Zettersfeld en houd het rustig. Bewaar de toer; vrijdag 1 januari wordt het waarschijnlijk zonnig, maar wel flink koud.",
+ "voor": "2027-01-02",
+ "gemaakt": "2027-01-01T21:51:33+01:00",
+ "kort": "Grijze maar bijna droge skidag met een vers laagje van afgelopen nacht: ga naar Lienz (Zettersfeld), dichtbij en redelijk rustig. De volgende sneeuw valt vooral zaterdagnacht, en zondag kan het boven hard waaien.",
  "zekerheid": {
   "niveau": "redelijk",
-  "uitleg": "Alle modellen geven een dicht wolkendek en wat sneeuw. Over de hoeveelheid zijn ze het niet eens: op het Zettersfeld overdag meestal 2 tot 5 cm, met een uitschieter naar 8 cm. Het lawinebulletin houdt in de regio zelfs rekening met 20 cm of plaatselijk meer. Ook over de kracht van de windstoten lopen de modellen uiteen."
+  "uitleg": "De modellen zijn het eens over veel wolken en weinig sneeuw overdag. Over de wind is twijfel: de modellen verwachten zaterdag geen storm, maar het lawinebulletin waarschuwt voor stormachtige wind hoog in de bergen, vooral in de nacht. Ook de hoeveelheid sneeuw in de nacht van zaterdag op zondag is onzeker: bij Lienz 1 tot 6 cm."
  },
  "eerste": {
   "id": "zettersfeld",
-  "naam": "Zettersfeld",
-  "waarom": "Het is maar 10 minuten rijden, dus jullie kunnen makkelijk stoppen als het tegenvalt. Vanavond stonden alle 6 liften als open gemeld. Het skigebied ligt hoog genoeg voor sneeuw in plaats van regen: rond -1 graad onderaan en -4 bovenaan. Verwacht geen poederdag: er komt overdag zo'n 3 cm bij op een oude laag. Door de wolken zien jullie bulten en randen slecht. Oefen daarom rustig jullie techniek op brede, makkelijke pistes, het liefst dicht bij bomen of pistepaaltjes."
+  "naam": "Lienz",
+  "waarom": "Maar 10 minuten rijden en vanavond stonden alle 6 liften als open gemeld. In de nacht ervoor valt ongeveer 2 tot 5 cm sneeuw, overdag bijna niets en in de nacht erna weer zo'n 4 cm. Begin dus vroeg, dan ski je nog in het verse laagje. Het blijft de hele dag vriezen, dus de sneeuw blijft droog. Het is grijs en je ziet hobbels slecht: kies makkelijke pistes langs de bomen en werk rustig aan jullie techniek."
  },
  "planB": {
   "id": "sillian",
-  "naam": "Hochpustertal",
-  "waarom": "Ga hierheen als het op het Zettersfeld te hard waait of als daar liften dicht zijn. De meeste modellen geven hier minder wind. Het is 35 minuten rijden en het zicht is er waarschijnlijk ook slecht. Onderin kan het regenen, dus blijf boven. Vanochtend waren alle 7 liften en 11 van de 13 pistes open; kijk of dat nog klopt."
+  "naam": "Sillian Hochpustertal",
+  "waarom": "Kies dit als het bij Lienz te hard waait of als jullie iets anders willen. Boven zijn stoten rond 20 km/u verwacht, in de middag nog minder. In de nacht ervoor valt ongeveer 2 cm, overdag bijna niets en in de nacht erna weer 2 cm. Vanochtend waren alle 7 liften en 12 van de 13 pistes open. Het is 35 minuten rijden."
  },
  "toer": {
-  "id": null,
-  "naam": null,
-  "advies": "Morgen liever geen toer. Met sneeuwval, dichte bewolking en wind is het lastig om je te oriënteren, en lager kan de sneeuw nat zijn. Vrijdagochtend lijkt beter: veel zon en eerst weinig wind. Het wordt dan wel koud en er ligt verse, door de wind verplaatste sneeuw. Beslis pas na het nieuwe lawinebulletin van morgenavond. Willen jullie morgen toch oefenen, doe dat dan met de spullen: vellen opplakken, bindingen omzetten en de lawinepieper testen."
+  "id": "dolomitenhuette",
+  "naam": "Dolomitenhütte",
+  "advies": "Willen jullie toch toeren, kies dan alleen het pad naar de Dolomitenhütte, en alleen als het pad open is en jullie het goed kunnen zien. De route blijft laag en overdag valt er weinig sneeuw. Het wordt wel grijs. Blijf op het pad, ook naar beneden, en stop niet onder steile hellingen. Ga niet verder omhoog dan de hut. De andere routes liever niet: daar ligt boven de boomgrens verse, door de wind opgehoopte sneeuw. Neem lawinepieper, schep en sonde mee en keer om als jullie twijfelen."
  },
  "lawine": {
-  "niveau": 2,
+  "niveau": 3,
   "geldig": true,
-  "tekst": "Het hoogste niveau is 2 van 5: matig. Dat betekent niet dat er niets kan gebeuren. Boven de boomgrens maakt de wind verse pakketten sneeuw die kunnen losschieten, vooral op hellingen op het noordwesten, noorden en oosten, in geulen en kommen en achter randen. In de loop van de dag worden die groter. Daarnaast zitten er zwakke lagen diep in de oude sneeuw op steile schaduwhellingen, vooral boven 2400 meter en in het zuiden van de regio al vanaf 2000 meter. Lawines daaruit kunnen groot worden. Voor jullie: blijf op de open pistes en ga er niet naast skiën."
+  "tekst": "Het hoogste niveau is 3 van 5 (aanzienlijk). Dat geldt boven de boomgrens rond Lienz, Sillian, Kals-Matrei en St. Jakob, en boven 2000 meter bij de Mölltaler Gletscher en Ankogel. Rond Obertilliach, Kartitsch en de Lienzer Dolomieten is het niveau 2 boven de boomgrens. Harde wind heeft verse sneeuw opgehoopt in geulen, kommen en achter randen, vooral op hellingen van noordwest tot zuidoost. Eén skiër kan zo'n plaat al losmaken. Op steile noordhellingen zit dieper ook een oude zwakke laag. Blijf op de open pistes en ga er niet naast, ook niet voor een klein stukje verse sneeuw."
  },
- "wind": "Op het Zettersfeld waait het bovenaan gemiddeld zo'n 15 km/u uit het zuidwesten, met stoten rond 40 en mogelijk 45 km/u. In de middag trekt de wind iets aan. Dat blijft onder de grens van 60 km/u waarbij liften vaak dichtgaan, maar in de stoeltjeslift is het guur. Het voelt bovenaan als -10 graden, dus neem iets mee om je gezicht te bedekken. De wind legt sneeuw neer aan de luwe kant, vooral op het noordoosten. Daar kunnen gevaarlijke pakketten liggen, ook als er weinig sneeuw valt.",
+ "wind": "Bij Lienz waait het boven zwak, gemiddeld 8 km/u, met stoten rond 30 km/u in de ochtend en iets minder in de middag. De richting wisselt. Het voelt als ongeveer -13, dus bedek gezicht en handen. De liften kunnen deze wind normaal aan, maar vanavond waaide het hoog in de bergen nog hard. Zondag komt de wind uit het noorden. Bij Kals-Matrei zijn dan stoten rond 75 km/u verwacht en kunnen hoge liften dicht blijven.",
  "ochtend": [
-  "Kijk of de liften op het Zettersfeld open zijn en hoe laat ze op oudejaarsdag stoppen.",
-  "Bekijk de webcam: zien jullie de pistepaaltjes en de randen goed?",
-  "Controleer de windstoten. Bij meer dan 60 km/u kunnen liften dichtgaan.",
-  "Kijk of er 's nachts meer sneeuw viel dan de verwachte 1 tot 3 cm, en of de weg goed te rijden is.",
-  "Neem een skibril voor slecht licht en iets warms voor je gezicht mee."
+  "Kijk welke liften open zijn, zeker als het in de nacht hard heeft gewaaid.",
+  "Bekijk de webcam: kun je de piste goed zien?",
+  "Neem een skibril voor slecht licht en een extra warme laag mee.",
+  "Gaan jullie toeren? Lees het lawinebulletin en check of het pad open is.",
+  "Kijk of de weg wit of glad is voordat jullie vertrekken."
  ],
- "gisteren": "De voorspelling dat het droog zou blijven klopte: op geen van de vijf meetpunten kwam er sneeuw bij. Het werd wel iets warmer dan verwacht, meestal 1 tot 3 graden. Op het Zettersfeld werd het 1 graad.",
+ "gisteren": "",
  "tabel": [
   {
    "id": "zettersfeld",
-   "naam": "Zettersfeld",
+   "naam": "Lienz",
    "liften": "6/6",
-   "gemeten_cm": 62,
+   "gemeten_cm": 68,
    "meethoogte": 1903,
    "nacht": {
-    "mediaan": 1.6,
-    "laagst": 0.8,
-    "hoogst": 2.5
+    "mediaan": 3.2,
+    "laagst": 1.7,
+    "hoogst": 5.3
    },
    "dag": {
-    "mediaan": 3.4,
-    "laagst": 2.4,
-    "hoogst": 8.1
+    "mediaan": 0.6,
+    "laagst": 0.1,
+    "hoogst": 2.9
    },
    "erna": {
-    "mediaan": 3.0,
-    "laagst": 2.4,
-    "hoogst": 6.3
+    "mediaan": 4.2,
+    "laagst": 0.6,
+    "hoogst": 5.7
    },
    "wind": {
-    "mediaan": 40.7,
-    "laagst": 29.5,
-    "hoogst": 46.1
+    "mediaan": 33.1,
+    "laagst": 18.7,
+    "hoogst": 37.8
    }
   },
   {
    "id": "glockner",
-   "naam": "Großglockner Resort",
+   "naam": "Kals-Matrei",
    "liften": "15/15",
-   "gemeten_cm": 96,
+   "gemeten_cm": 104,
    "meethoogte": 2081,
    "nacht": {
-    "mediaan": 1.4,
+    "mediaan": 3.4,
+    "laagst": 1.8,
+    "hoogst": 7.1
+   },
+   "dag": {
+    "mediaan": 0.7,
     "laagst": 0.3,
-    "hoogst": 2.0
-   },
-   "dag": {
-    "mediaan": 4.9,
-    "laagst": 2.4,
-    "hoogst": 8.5
+    "hoogst": 3.1
    },
    "erna": {
-    "mediaan": 4.2,
-    "laagst": 2.2,
-    "hoogst": 12.6
+    "mediaan": 3.3,
+    "laagst": 0.7,
+    "hoogst": 4.4
    },
    "wind": {
-    "mediaan": 46.1,
-    "laagst": 23.4,
-    "hoogst": 59.4
-   }
-  },
-  {
-   "id": "sillian",
-   "naam": "Hochpustertal",
-   "liften": "7/7",
-   "gemeten_cm": 71,
-   "meethoogte": 2193,
-   "nacht": {
-    "mediaan": 0.8,
-    "laagst": 0.6,
-    "hoogst": 1.3
-   },
-   "dag": {
-    "mediaan": 2.2,
-    "laagst": 1.3,
-    "hoogst": 8.9
-   },
-   "erna": {
-    "mediaan": 1.1,
-    "laagst": 0.4,
-    "hoogst": 9.4
-   },
-   "wind": {
-    "mediaan": 27.9,
-    "laagst": 10.8,
+    "mediaan": 29.9,
+    "laagst": 16.2,
     "hoogst": 46.1
    }
   },
   {
-   "id": "obertilliach",
-   "naam": "Golzentipp",
-   "liften": "5/5",
-   "gemeten_cm": 16,
-   "meethoogte": 1400,
+   "id": "sillian",
+   "naam": "Sillian Hochpustertal",
+   "liften": "7/7",
+   "gemeten_cm": 79,
+   "meethoogte": 2193,
    "nacht": {
-    "mediaan": 1.4,
-    "laagst": 0.8,
-    "hoogst": 3.3
+    "mediaan": 1.7,
+    "laagst": 0.1,
+    "hoogst": 3.6
    },
    "dag": {
-    "mediaan": 3.4,
-    "laagst": 2.4,
-    "hoogst": 11.7
+    "mediaan": 0.4,
+    "laagst": 0.1,
+    "hoogst": 2.5
    },
    "erna": {
-    "mediaan": 1.5,
-    "laagst": 0.4,
-    "hoogst": 9.9
+    "mediaan": 2.2,
+    "laagst": 0.2,
+    "hoogst": 5.2
    },
    "wind": {
-    "mediaan": 48.8,
-    "laagst": 9.7,
-    "hoogst": 54.4
+    "mediaan": 22.0,
+    "laagst": 11.9,
+    "hoogst": 36.0
    }
   },
   {
-   "id": "emberger",
-   "naam": "Emberger Alm",
-   "liften": null,
+   "id": "obertilliach",
+   "naam": "Obertilliach",
+   "liften": "5/5",
+   "gemeten_cm": 24,
+   "meethoogte": 1400,
+   "nacht": {
+    "mediaan": 3.0,
+    "laagst": 0.9,
+    "hoogst": 4.0
+   },
+   "dag": {
+    "mediaan": 0.5,
+    "laagst": 0.0,
+    "hoogst": 2.7
+   },
+   "erna": {
+    "mediaan": 3.7,
+    "laagst": 0.5,
+    "hoogst": 6.8
+   },
+   "wind": {
+    "mediaan": 27.4,
+    "laagst": 10.4,
+    "hoogst": 51.8
+   }
+  },
+  {
+   "id": "stjakob",
+   "naam": "St. Jakob",
+   "liften": "7/7",
+   "gemeten_cm": 74,
+   "meethoogte": 2235,
+   "nacht": {
+    "mediaan": 4.3,
+    "laagst": 2.3,
+    "hoogst": 6.7
+   },
+   "dag": {
+    "mediaan": 0.4,
+    "laagst": 0.1,
+    "hoogst": 3.9
+   },
+   "erna": {
+    "mediaan": 1.6,
+    "laagst": 0.0,
+    "hoogst": 7.7
+   },
+   "wind": {
+    "mediaan": 22.1,
+    "laagst": 13.7,
+    "hoogst": 36.0
+   }
+  },
+  {
+   "id": "kartitsch",
+   "naam": "Kartitsch",
+   "liften": "2/2",
    "gemeten_cm": null,
    "meethoogte": null,
    "nacht": {
-    "mediaan": 1.2,
-    "laagst": 0.1,
-    "hoogst": 2.8
+    "mediaan": 2.1,
+    "laagst": 0.5,
+    "hoogst": 3.6
    },
    "dag": {
-    "mediaan": 4.3,
-    "laagst": 2.0,
-    "hoogst": 14.2
+    "mediaan": 0.3,
+    "laagst": 0.0,
+    "hoogst": 3.1
    },
    "erna": {
-    "mediaan": 3.6,
-    "laagst": 1.3,
-    "hoogst": 10.6
+    "mediaan": 2.2,
+    "laagst": 0.4,
+    "hoogst": 8.4
    },
    "wind": {
-    "mediaan": 42.9,
-    "laagst": 10.8,
-    "hoogst": 47.9
+    "mediaan": 21.9,
+    "laagst": 11.9,
+    "hoogst": 32.8
+   }
+  },
+  {
+   "id": "moelltal",
+   "naam": "Mölltaler Gletscher",
+   "liften": "6/8",
+   "gemeten_cm": null,
+   "meethoogte": null,
+   "nacht": {
+    "mediaan": 4.8,
+    "laagst": 1.8,
+    "hoogst": 10.8
+   },
+   "dag": {
+    "mediaan": 0.9,
+    "laagst": 0.5,
+    "hoogst": 7.0
+   },
+   "erna": {
+    "mediaan": 8.5,
+    "laagst": 2.9,
+    "hoogst": 17.2
+   },
+   "wind": {
+    "mediaan": 37.8,
+    "laagst": 18.4,
+    "hoogst": 43.6
+   }
+  },
+  {
+   "id": "ankogel",
+   "naam": "Ankogel Mallnitz",
+   "liften": "6/6",
+   "gemeten_cm": null,
+   "meethoogte": null,
+   "nacht": {
+    "mediaan": 4.0,
+    "laagst": 1.9,
+    "hoogst": 9.7
+   },
+   "dag": {
+    "mediaan": 1.0,
+    "laagst": 0.4,
+    "hoogst": 11.3
+   },
+   "erna": {
+    "mediaan": 8.3,
+    "laagst": 3.6,
+    "hoogst": 19.5
+   },
+   "wind": {
+    "mediaan": 34.5,
+    "laagst": 13.0,
+    "hoogst": 43.9
    }
   }
  ]

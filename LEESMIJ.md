@@ -58,7 +58,7 @@ Start op 50, daarna plus- en minpunten:
 - **+** noordhelling als het warm is (blijft koel)
 - **−** harde wind (liften kunnen dicht), slecht zicht, sneeuw of regen overdag
 - **−** dooi op zuidhellingen (korst, papsneeuw), boven 0° in het dal
-- **−** rijtijd
+- **−** rijtijd, alleen vanaf 35 minuten (ook bij Toerski)
 
 ## Databronnen
 

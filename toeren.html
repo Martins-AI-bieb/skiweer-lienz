@@ -361,7 +361,7 @@ function judge(r,s,av){
   if(s.f72>=10&&r.typ==='piste'||r.typ==='pad'&&s.f72>=5&&s.f72<20)add(4,'verse sneeuw voor de afdaling');
   if(s.dB<15&&r.typ==='pad')add(-6,'weinig natuursneeuw onderaan (model): check of het pad open is');
   else if(s.dB<15&&r.typ!=='piste')add(-15,'weinig sneeuw onderaan (model)',1);
-  add(-r.drive/10,`${r.drive} min rijden`);
+  if(r.drive>=35)add(-r.drive/10,`${r.drive} min rijden`);
   if(r.next)add(-5,'volgende-stap-route');
   sc=Math.max(0,Math.min(100,Math.round(sc)));
   if(lvl<2&&sc<35)lvl=Math.max(lvl,1);

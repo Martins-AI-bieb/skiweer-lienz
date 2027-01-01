@@ -57,12 +57,15 @@ function verschilBericht(lijst,plek,label){
   const s=(VS.snaps||[]).filter(x=>oud(x)>=12&&oud(x)<=60).sort((a,b)=>Math.abs(oud(a)-24)-Math.abs(oud(b)-24))[0];
   const perDag=a=>{const m={};a.T.time.forEach((t,i)=>{const d=t.slice(0,10);(m[d]=m[d]||[]).push(a.T.snowfall[i])});return m};
   let later=false;
-  if(s&&lijst.every(a=>s.dagen[vsKey(a)]&&a.T)){
+  // een nieuw gebied staat nog niet in de bewaarde voorspelling: vergelijk de rest en zeg het erbij
+  const mist=s?lijst.filter(a=>!s.dagen[vsKey(a)]).map(a=>a.name):[];
+  if(s)lijst=lijst.filter(a=>s.dagen[vsKey(a)]&&a.T);
+  if(s&&lijst.length){
     const P=lijst.map(perDag),dagen=Object.keys(P[0]).filter(d=>d>vanaf&&lijst.every((a,k)=>s.dagen[vsKey(a)][d]!=null&&P[k][d]?.length===24&&P[k][d].every(x=>x!=null))).slice(0,7);
     if(dagen.length){
       const rijen=lijst.map((a,k)=>({naam:a.name,nu:som(dagen.map(d=>som(P[k][d]))),oud:som(dagen.map(d=>s.dagen[vsKey(a)][d]))}));
       const g=new Date(s.gemaakt).toLocaleString('nl-NL',{timeZone:'Europe/Vienna',weekday:'long',hour:'2-digit',minute:'2-digit'});
-      uit.push(`De dagen erna (${dagen.length>1?label(dagen[0])+' tot en met '+label(dagen.at(-1)):label(dagen[0])}), vergeleken met de voorspelling van ${g}: ${vsZinnen(rijen,plek)}`);
+      uit.push(`De dagen erna (${dagen.length>1?label(dagen[0])+' tot en met '+label(dagen.at(-1)):label(dagen[0])}), vergeleken met de voorspelling van ${g}: ${vsZinnen(rijen,plek)}${mist.length?` Nog niet te vergelijken: ${mist.join(', ')}.`:''}`);
       later=true;
     }
   }

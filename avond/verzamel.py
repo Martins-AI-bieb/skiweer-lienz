@@ -46,6 +46,8 @@ WEBCAMS = {  # middagfoto's, want om 17:30 is het donker
     'obertilliach': 'https://www.megacam.at/webcam/obertilliach-Golzentipp',
     'sillian': 'https://www.megacam.at/webcam/bergstation-Gadein',
     'glockner': 'https://www.megacam.at/webcam/matrei-Bergstation',
+    'kartitsch': 'https://www.megacam.at/webcam/kartitsch',
+    'ankogel': 'https://www.foto-webcam.eu/webcam/ankogel-sued',
 }
 LV = {'low': 1, 'moderate': 2, 'considerable': 3, 'high': 4, 'very_high': 5}
 fouten = []
@@ -85,7 +87,7 @@ def plekken():
             n = lambda k: float(re.search(rf'\b{k}:([\d.]+)', r)[1])
             if soort == 'toer' and 'next:true' in r:
                 continue
-            uit.append(dict(id=s('id'), naam=s('name'), soort=soort, typ=s('typ'), av=s('av'), ver='far:true' in r,
+            uit.append(dict(id=s('id'), naam=s('name'), soort=soort, typ=s('typ'), av=s('av'), ver=n('drive') > 45,
                             ligging=s('aspTxt'), rijden=int(n('drive')), lat=n('lat'), lon=n('lon'), dal=n('bot'), top=n('top')))
     if len(uit) < 8:
         raise RuntimeError('te weinig gebieden gevonden in index.html/toeren.html')
@@ -200,7 +202,9 @@ def meetstations():
 
 
 def bulletins():
-    return json.loads(haal('https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json'))['bulletins']
+    """Tirol eerst: het Karinthische bulletin (AT-02) noemt soms ook Osttiroolse grensgebieden."""
+    een = lambda r: json.loads(haal(f'https://static.avalanche.report/bulletins/latest/{r}_en_CAAMLv6.json'))['bulletins']
+    return een('EUREGIO') + (poging('lawinebulletin Karinthië', een, 'AT-02') or [])
 
 
 def schoon(x):
@@ -274,8 +278,29 @@ def skigebieden():
         uit['obertilliach'] = {'stand_van': 'live', 'liften_open': f"{sum(s == 'geöffnet' for _, s in l)}/{len(l)}",
                                'gesloten_liften': [n for n, s in l if s != 'geöffnet']}
 
+    def moelltal():
+        t = haal('https://laravel.moelltaler-gletscher.at/api/molltaler/lanovky?lang=de').decode('utf8', 'ignore')
+        rijen = [(re.search(r'class="stav[^"]*"><img[^>]*alt="([^"]*)"', r), re.search(r'class="name">\s*([^<]+?)\s*<', r)) for r in t.split('<tr id=')[1:]]
+        l = [(a[1], html.unescape(b[1])) for a, b in rijen if a and b]
+        if not l:
+            raise RuntimeError('opmaak liftstatus veranderd')
+        uit['moelltal'] = {'stand_van': getal(r'aktualisiert:\s*([\d.]+ [\d:]+)', t), 'liften_open': f"{sum(s == 'In Betrieb' for s, _ in l)}/{len(l)}",
+                           'gesloten_liften': [n for s, n in l if s != 'In Betrieb']}
+
+    def ankogel():
+        t = tekst('https://www.ankogel-mallnitz.at/de/wetter-webcams')
+        m = re.search(r'Schneehöhe (\d+) cm (?:\d+) cm (\d+) cm', t)
+        uit['ankogel'] = {'stand_van': getal(r'aktualisiert: (\d\d\.\d\d\.\d{4} - \d\d:\d\d)', t), 'liften_open': re.search(r'(\d+/\d+) Anlagen', t)[1],
+                          'pistes_open': getal(r'(\d+/\d+) Pisten', t), 'sneeuw_berg_cm': m and m[1], 'sneeuw_dal_cm': m and m[2]}
+
+    def kartitsch():
+        t = tekst('https://www.osttirol.com/en/active-outdoor/skiing/family-ski-area-kartitsch')
+        m = re.search(r'valley: (\d+) cm mountain: (\d+) cm lifts \((\d+) / (\d+)\)', t)
+        uit['kartitsch'] = {'stand_van': 'live', 'liften_open': f'{m[3]}/{m[4]}', 'sneeuw_berg_cm': m[2], 'sneeuw_dal_cm': m[1]}
+
     with ThreadPoolExecutor() as ex:
-        list(ex.map(lambda x: poging(*x), [('sneeuwbericht Matrei/Sillian/St. Jakob', drie), ('liftstatus Zettersfeld', lienz), ('liftstatus Obertilliach', tilliach)]))
+        list(ex.map(lambda x: poging(*x), [('liftstatus Mölltaler Gletscher', moelltal), ('liftstatus Ankogel', ankogel), ('liftstatus Kartitsch', kartitsch),
+                                           ('sneeuwbericht Matrei/Sillian/St. Jakob', drie), ('liftstatus Zettersfeld', lienz), ('liftstatus Obertilliach', tilliach)]))
     return uit
 
 

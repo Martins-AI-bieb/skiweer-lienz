@@ -106,8 +106,6 @@ def controleer(c, g, nu):
     kort = lambda v: v and {k: v[k] for k in ('mediaan', 'laagst', 'hoogst')}
     tabel = []
     for p in piste.values():
-        if p['ver'] and p['id'] not in (e, b):
-            continue
         r, s = p['skigebied_meldt'] or {}, next((x for x in p['gemeten'].values() if x['sneeuwhoogte_cm'] is not None), None)
         tabel.append({'id': p['id'], 'naam': p['naam'], 'liften': r.get('liften_open'),
                       'gemeten_cm': round(s['sneeuwhoogte_cm']) if s else None, 'meethoogte': s['hoogte_m'] if s else None,

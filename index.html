@@ -6,7 +6,7 @@
 <title>Skiweer Lienz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stijl.css?v=20261227a">
+<link rel="stylesheet" href="stijl.css?v=20270101a">
 </head>
 <body>
 <header>
@@ -14,7 +14,7 @@
     <div class="top">
       <div>
         <h1>Skiweer Lienz</h1>
-        <p>Sneeuw, weer en lawinegevaar voor de skigebieden tot ca. 45 minuten rijden · vakantie 29 december – 7 januari</p>
+        <p>Sneeuw, weer en lawinegevaar voor de acht gebieden op de SkiHit-skipas · vakantie 29 december – 7 januari</p>
         <nav class="tabs"><a href="index.html" aria-current="page">Pistes</a><a href="toeren.html">Toerski</a></nav>
       </div>
       <div style="display:flex;gap:12px;align-items:center">
@@ -24,7 +24,6 @@
     </div>
     <div class="days" id="days" role="tablist" aria-label="Kies een dag"></div>
     <div class="opts">
-      <label><input type="checkbox" id="far"> Ook gebieden verder dan 45 min tonen (St. Jakob, Sexten)</label>
       <span>Omlijnde dagen = vakantie · oranje = gekozen dag</span>
     </div>
     <div id="err"></div>
@@ -54,8 +53,8 @@
 
   <section>
     <div class="wrap">
-      <h2>Sneeuwval per dag</h2>
-      <p class="sub">Centimeters verse sneeuw per dag op het hoogste punt. Gestreepte vakken zijn verwachting; klik op een dag om die te kiezen.</p>
+      <h2>Sneeuw: overdag of ’s nachts?</h2>
+      <p class="sub">Centimeters verse sneeuw op het hoogste punt. ☀ dag is 8–17 uur, als de liften draaien. ☾ nacht is 17 uur tot 8 uur de volgende ochtend: sneeuw in de nacht van vrijdag ligt er dus op zaterdag. Gestreepte vakken zijn verwachting; klik op een dag om die te kiezen.</p>
       <div class="heat" id="heat"></div>
     </div>
   </section>
@@ -71,8 +70,8 @@
   <section>
     <div class="wrap">
       <h2 id="lawine">Lawinegevaar en toerskiën</h2>
-      <p class="sub" id="avSub">Laatste lawinebulletin van de Euregio (Tirol, Zuid-Tirol). Het bulletin voor morgen verschijnt rond 17:00.</p>
-      <p class="knoppen"><a class="btn" href="https://avalanche.report/bulletin/latest" target="_blank" rel="noopener">Officieel lawinebulletin ↗</a> <a class="btn" href="https://lawinenwarndienst.ktn.gv.at" target="_blank" rel="noopener">Karinthië (Emberger Alm) ↗</a></p>
+      <p class="sub" id="avSub">Laatste lawinebulletins van Tirol en Karinthië. Het bulletin voor morgen verschijnt rond 17:00.</p>
+      <p class="knoppen"><a class="btn" href="https://avalanche.report/bulletin/latest" target="_blank" rel="noopener">Officieel lawinebulletin ↗</a> <a class="btn" href="https://lawinenwarndienst.ktn.gv.at" target="_blank" rel="noopener">Karinthië (Mölltaler, Ankogel) ↗</a></p>
       <div class="aval" id="aval"></div>
       <p class="note" style="margin-top:16px">Op weg naar toerskiën: bij gevaarniveau 3 (aanzienlijk) of hoger alleen met een berggids buiten de piste. Neem altijd lawinepieper, schep en sonde mee en oefen ermee. Op de pistes zelf ben je beschermd; het lawinegevaar geldt voor alles daarbuiten.</p>
     </div>
@@ -81,26 +80,27 @@
 
 <footer>
   <div class="wrap">
-    <p>Aantal liften en pistekilometers zijn totalen, niet wat er vandaag open is. Bronnen: de skigebieden zelf, <a href="https://www.kaernten.at/kaernten-skigebiete/emberger-alm/" target="_blank" rel="noopener">kaernten.at</a> en <a href="https://www.skiresort.info" target="_blank" rel="noopener">skiresort.info</a>. Andere sites tellen soms anders, waardoor getallen kunnen verschillen.</p>
-    <p>Weerdata: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (weermodellen, omgerekend naar de hoogte van dal- en bergstation). Lawinedata: <a href="https://avalanche.report" target="_blank" rel="noopener">avalanche.report</a> (Euregio). Emberger Alm ligt in Karinthië: daarvoor gebruikt deze pagina het naastgelegen Osttiroolse gebied (Kreuzeckgruppe). Kijk voor Karinthië ook op <a href="https://lawinenwarndienst.ktn.gv.at" target="_blank" rel="noopener">lawinenwarndienst.ktn.gv.at</a>.</p>
+    <p>Aantal liften en pistekilometers zijn totalen, niet wat er vandaag open is. Bronnen: de skigebieden zelf, <a href="https://www.osttirol.com" target="_blank" rel="noopener">osttirol.com</a> en <a href="https://www.skiresort.info" target="_blank" rel="noopener">skiresort.info</a>. Andere sites tellen soms anders, waardoor getallen kunnen verschillen.</p>
+    <p>Weerdata: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (weermodellen, omgerekend naar de hoogte van dal- en bergstation). Lawinedata: <a href="https://avalanche.report" target="_blank" rel="noopener">avalanche.report</a> (Tirol en Karinthië).</p>
     <p>Hoogtes, rijtijden en hellingsligging zijn richtwaarden. De score is een hulpmiddel, geen garantie: kijk 's ochtends altijd even naar het sneeuwbericht en de webcams.</p>
   </div>
 </footer>
 
-<script src="wind.js?v=20261227a"></script>
-<script src="verschil.js?v=20261227a"></script>
-<script src="lawine.js?v=20261227a"></script>
+<script src="wind.js?v=20270101a"></script>
+<script src="verschil.js?v=20270101a"></script>
+<script src="lawine.js?v=20270101a"></script>
 <script>
 {
-// liften: officiële liftstatus (Emberger Alm: kaernten.at, Sexten: skiresort.info). km: [blauw, rood, zwart] volgens skiresort.info, dec 2026
+// Alleen gebieden op de SkiHit-skipas. liften: opgave van het gebied (Mölltaler: skiresort.info). km: [blauw, rood, zwart] volgens skiresort.info (Kartitsch: osttirol.com), dec 2026
 const AREAS=[
  {id:'zettersfeld',name:'Zettersfeld',liften:6,km:[7.9,11.5,1.6],plaats:'Lienz',drive:10,lat:46.872,lon:12.766,bot:1800,top:2278,asp:'Z',aspTxt:'zuid / zuidoost, veel zon',av:'AT-07-28',site:'https://www.lienzer-bergbahnen.at',snow:'https://www.bergfex.at/lienz/schneebericht/'},
  {id:'glockner',name:'Großglockner Resort',liften:15,km:[9.5,27,10.6],plaats:'Matrei / Kals',drive:30,lat:47.012,lon:12.6,bot:1000,top:2621,asp:'M',aspTxt:'gemengd: oost (Matrei), west (Kals)',av:'AT-07-26',site:'https://www.gg-resort.at',snow:'https://www.bergfex.com/matrei/schneebericht/'},
  {id:'sillian',name:'Hochpustertal',liften:7,km:[5.3,16.1,1],plaats:'Sillian (Thurntaler)',drive:35,lat:46.765,lon:12.42,bot:1100,top:2407,asp:'M',aspTxt:'vooral zuid (Sillian), noord (Außervillgraten)',av:'AT-07-27',site:'https://www.hochpustertal.com',snow:'https://www.bergfex.at/sillian/schneebericht/'},
  {id:'obertilliach',name:'Golzentipp',liften:5,km:[3.4,7.8,1],plaats:'Obertilliach',drive:45,lat:46.713,lon:12.63,bot:1430,top:2250,asp:'Z',aspTxt:'zuid, zonnig',av:'AT-07-29',site:'https://bergbahnen-obertilliach.com',snow:'https://www.bergfex.com/golzentipp-obertilliach-lesachtal/schneebericht/'},
- {id:'emberger',name:'Emberger Alm',liften:4,km:[3,3.5,0.5],plaats:'Berg im Drautal',drive:45,lat:46.773,lon:13.07,bot:1750,top:2130,asp:'Z',aspTxt:'zuid, zonnig',av:'AT-07-29-03',avProxy:true,site:'https://www.embergeralm.info',snow:'https://www.bergfex.at/embergeralm/schneebericht/'},
- {id:'stjakob',name:'Brunnalm',liften:7,km:[5,12.5,6.2],plaats:'St. Jakob i. Defereggen',drive:55,far:true,lat:46.905,lon:12.355,bot:1400,top:2525,asp:'N',aspTxt:'noord, schaduwrijk',av:'AT-07-25',site:'https://www.stjakob-ski.at',snow:'https://www.bergfex.at/stjakob-defereggen/schneebericht/'},
- {id:'sexten',name:'3 Zinnen Dolomieten',liften:19,km:[40.4,37.6,8.4],plaats:'Sexten (Italië)',drive:55,far:true,lat:46.68,lon:12.375,bot:1130,top:2200,asp:'M',aspTxt:'gemengd',av:'IT-32-BZ-20',site:'https://www.dreizinnen.com',snow:'https://www.dreizinnen.com/de/wetter'}
+ {id:'stjakob',name:'Brunnalm',liften:7,km:[5,12.5,6.2],plaats:'St. Jakob i. Defereggen',drive:55,lat:46.905,lon:12.355,bot:1400,top:2525,asp:'N',aspTxt:'noord, schaduwrijk',av:'AT-07-25',site:'https://www.stjakob-ski.at',snow:'https://www.bergfex.at/stjakob-defereggen/schneebericht/'},
+ {id:'kartitsch',name:'Kartitsch',liften:3,km:[2.4,2,0],plaats:'Dorfberg',drive:40,lat:46.7365,lon:12.4945,bot:1356,top:1820,asp:'Z',aspTxt:'zuid, klein familiegebied',av:'AT-07-29-02',site:'https://kartitscher-liftgesellschaft.jimdofree.com/',snow:'https://www.osttirol.com/en/active-outdoor/skiing/family-ski-area-kartitsch'},
+ {id:'moelltal',name:'Mölltaler Gletscher',liften:8,km:[6.5,20,9.5],plaats:'Flattach (Karinthië)',drive:55,lat:47.024,lon:13.0145,bot:2108,top:3122,asp:'M',aspTxt:'gemengd, hoog op de gletsjer',av:'AT-02-01-02-01',site:'https://www.moelltaler-gletscher.at',snow:'https://www.moelltaler-gletscher.at/gletscher/geoeffnete-anlagen-pisten'},
+ {id:'ankogel',name:'Ankogel',liften:6,km:[2.8,5,5],plaats:'Mallnitz (Karinthië)',drive:70,lat:47.0352,lon:13.2048,bot:1266,top:2636,asp:'Z',aspTxt:'vooral zuidwest',av:'AT-02-03-01-01',site:'https://www.ankogel-mallnitz.at/de',snow:'https://www.ankogel-mallnitz.at/de/pisten-anlagen'}
 ];
 // Webcams per gebied: [naam, link]
 const CAMS={
@@ -108,9 +108,10 @@ const CAMS={
  glockner:[['Matrei bergstation','https://webcamsggresort.schultz.at/webcam/matrei-Bergstation/'],['Matrei Adler Lounge','https://www.megacam.at/webcam/matrei-AdlerLounge/'],['Kals dal','https://webcamsggresort.schultz.at/webcam/kals-Gradonna/']],
  sillian:[['Bergstation Gadein','https://hochpustertal.megacam.at/webcam/bergstation-Gadein/'],['Bovenaan 6-persoonslift','https://hochpustertal.megacam.at/webcam/6er-Sesselbahn/'],['Außervillgraten','https://hochpustertal.megacam.at/webcam/bergstation-Ausservillgraten/']],
  obertilliach:[['Golzentipp','https://www.megacam.at/webcam/obertilliach-Golzentipp/'],['Alle camera’s','https://bergbahnen-obertilliach.com/webcam']],
- emberger:[['Emberger Alm','https://embergeralm.it-wms.com/']],
  stjakob:[['Mooseralm','https://webcamsstjakob.schultz.at/webcam/brunnalm-6EUB/'],['Weißspitz','https://webcamsstjakob.schultz.at/webcam/weissspitz/']],
- sexten:[['Alle camera’s','https://www.dreizinnen.com/de/webcams']]
+ kartitsch:[['Kartitsch','https://hochpustertal.megacam.at/webcam/kartitsch/'],['Kartitsch Monte','https://hochpustertal.megacam.at/webcam/kartitsch-monte/']],
+ moelltal:[['Alle camera’s','https://www.moelltaler-gletscher.at/gletscher/live-kameras']],
+ ankogel:[['Ankogel zuid','https://www.foto-webcam.eu/webcam/ankogel-sued/'],['Ankogel noord','https://www.foto-webcam.eu/webcam/ankogel-nord/']]
 };
 const camLinks=id=>CAMS[id]?`<div class="links cams"><span>Webcams:</span>${CAMS[id].map(c=>`<a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])} ↗</a>`).join('')}</div>`:'';
 const HOL=['2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06','2027-01-07'];
@@ -133,18 +134,18 @@ const r1=x=>x==null||isNaN(x)?'–':(Math.round(x*10)/10).toLocaleString('nl-NL'
 const kmTot=a=>a.km.reduce((x,y)=>x+y,0);
 const grootte=a=>`${a.liften} liften · ${r0(kmTot(a))} km piste`;
 
-let W=null,AV=null,sel=null,showFar=false,days=[];
-try{showFar=localStorage.getItem('skiFar')==='1';const s=localStorage.getItem('skiSel');if(s)sel=s}catch(e){}
-$('far').checked=showFar;
+let W=null,AV=null,sel=null,days=[];
+try{const s=localStorage.getItem('skiSel');if(s)sel=s}catch(e){}
 
 async function load(){
   $('status').textContent='Gegevens laden…';$('err').innerHTML='';
   const pts=AREAS.flatMap(a=>[[a.lat,a.lon,a.bot],[a.lat,a.lon,a.top]]);
   const url='https://api.open-meteo.com/v1/forecast?latitude='+pts.map(p=>p[0]).join(',')+'&longitude='+pts.map(p=>p[1]).join(',')+'&elevation='+pts.map(p=>p[2]).join(',')+
     '&hourly=temperature_2m,snowfall,rain,cloud_cover,wind_gusts_10m,wind_speed_10m,wind_direction_10m,freezing_level_height,snow_depth&past_days=5&forecast_days=16&timezone=Europe%2FVienna';
-  const [w,av]=await Promise.allSettled([
+  const bulletin=r=>fetch(`https://static.avalanche.report/bulletins/latest/${r}_en_CAAMLv6.json`).then(r=>{if(!r.ok)throw new Error('lawine '+r.status);return r.json()});
+  const [w,av,avK]=await Promise.allSettled([
     fetch(url).then(r=>{if(!r.ok)throw new Error('weer '+r.status);return r.json()}),
-    fetch('https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json').then(r=>{if(!r.ok)throw new Error('lawine '+r.status);return r.json()})
+    bulletin('EUREGIO'),bulletin('AT-02')
   ]);
   const errs=[];
   if(w.status==='fulfilled'){
@@ -153,7 +154,10 @@ async function load(){
     W=AREAS[0].T.time;
     days=[...new Set(W.map(t=>t.slice(0,10)))];
   }else errs.push('Weerdata kon niet geladen worden ('+w.reason.message+'). Ben je online?');
-  if(av.status==='fulfilled')AV=av.value.bulletins||[];else errs.push('Lawinebulletin kon niet geladen worden.');
+  if(av.status!=='fulfilled')errs.push('Lawinebulletin van Osttirol kon niet geladen worden.');
+  if(avK.status!=='fulfilled')errs.push('Lawinebulletin van Karinthië (Mölltaler, Ankogel) kon niet geladen worden.');
+  // Euregio eerst: het Karinthische bulletin noemt soms ook Osttiroolse grensgebieden
+  const bl=[av,avK].flatMap(x=>x.status==='fulfilled'?x.value.bulletins||[]:[]);AV=bl.length?bl:null;
   if(errs.length)$('err').innerHTML=errs.map(e=>`<div class="err">${esc(e)}</div>`).join('');
   const n=new Date();$('status').textContent=W?`Bijgewerkt ${pad(n.getHours())}:${pad(n.getMinutes())}`:'Geen data';
   if(!sel||!days.includes(sel)||sel<today)sel=days.includes(tom)?tom:days[0];
@@ -174,13 +178,14 @@ function stats(a,d){
   const pastAvail=i8-72>=0;
   return{
     f24:sum(T.snowfall,i8-24,i8),f72:sum(T.snowfall,i8-72,i8),f72ok:pastAvail,
-    f24b:sum(B.snowfall,i8-24,i8),
-    day:sum(T.snowfall,i9,i16+1),
+    // een uurwaarde is de sneeuw van het uur ervoor: nacht = 17–8 uur, dag = 8–17 uur
+    vn:sum(T.snowfall,i8-14,i8+1),vnB:sum(B.snowfall,i8-14,i8+1),
+    day:sum(T.snowfall,i8+1,i16+2),dayB:sum(B.snowfall,i8+1,i16+2),
     dT:(T.snow_depth[i8]??0)*100,dB:(B.snow_depth[i8]??0)*100,
     tT:mean(T.temperature_2m,i10,i15+1),tB:max(B.temperature_2m,i10,i15+1),tTmin:T.temperature_2m[i8],
     gust:max(T.wind_gusts_10m,i9,i16+1),cloud:mean(T.cloud_cover,i9,i16+1),
     rainB:sum(B.rain,i9,i16+1),fl:max(T.freezing_level_height,i9,i16+1),warm,
-    night:sum(T.snowfall,i16+1,i16+17),nightB:sum(B.snowfall,i16+1,i16+17),nightRain:sum(B.rain,i16+1,i16+17),
+    night:sum(T.snowfall,i16+2,i16+17),nightB:sum(B.snowfall,i16+2,i16+17),nightRain:sum(B.rain,i16+2,i16+17),
     tMinTop:Math.min(...T.temperature_2m.slice(i8,i16+1).filter(v=>v!=null)),flNight:max(T.freezing_level_height,i16+1,i16+17)
   };
 }
@@ -189,7 +194,7 @@ function score(a,s){
   const R=[];let sc=50;
   const add=(v,t)=>{v=Math.round(v);if(v){sc+=v;R.push({v,t})}};
   add(Math.min(s.f72,40)*0.8,`${r0(s.f72)} cm vers (72 u)`);
-  if(s.f24>=3)add(Math.min(s.f24,20)*0.5,`${r0(s.f24)} cm afgelopen nacht`);
+  if(s.f24>=3)add(Math.min(s.f24,20)*0.5,`${r0(s.f24)} cm vers (24 u)`);
   const base=s.dT;
   if(base<30)add(-20,'dunne sneeuwbasis');else if(base<60)add(-6,'matige sneeuwbasis');else if(base>120)add(5,'dikke sneeuwbasis');
   if(s.gust>70)add(-22,`storm boven (${r0(s.gust)} km/u), liften kunnen dicht`);else if(s.gust>50)add(-10,`harde wind boven (${r0(s.gust)} km/u)`);
@@ -204,6 +209,17 @@ function score(a,s){
   add(-a.drive/6,`${a.drive} min rijden`);
   return{sc:Math.max(0,Math.min(100,Math.round(sc))),R};
 }
+
+/* Wanneer valt de sneeuw rond de gekozen skidag: nacht ervoor, overdag of nacht erna? */
+function wanneer(s){
+  const tot=s.vn+s.day+s.night,nacht=s.vn+s.night;
+  if(tot<1)return 'Geen sneeuw van betekenis';
+  if(s.day>=tot*0.6)return 'Sneeuw vooral overdag';
+  if(nacht>=tot*0.6)return s.vn>=nacht*0.7?'Sneeuw vooral in de nacht ervoor':s.night>=nacht*0.7?'Sneeuw vooral in de nacht erna':'Sneeuw vooral ’s nachts, ervoor en erna';
+  return 'Sneeuw zowel overdag als ’s nachts';
+}
+const cm=v=>v>0&&v<1?'<1':r0(v);
+const dagnacht=(s,dal)=>`<div class="dn">${[['☾ Nacht ervoor','17–8 uur',s.vn,s.vnB],['☀ Overdag','8–17 uur',s.day,s.dayB],['☾ Nacht erna','17–8 uur',s.night,s.nightB]].map(x=>`<div class="${x[2]>=1?'valt':''}"><span>${x[0]}<small>${x[1]}</small></span><b>${cm(x[2])} cm</b>${dal?`<small>dal ${cm(x[3])} cm</small>`:''}</div>`).join('')}</div>`;
 
 function avFor(a){
   if(!AV)return null;
@@ -233,7 +249,7 @@ function render(){
     HOL.filter(d=>!days.includes(d)).map(d=>{const o=dObj(d);return `<button class="day hol" disabled title="Nog buiten de verwachting (max. 16 dagen vooruit)">${WD[o.getDay()]}<b>${o.getDate()}</b>${MON[o.getMonth()]}</button>`}).join('');
   const sd=$('days').querySelector('.sel');if(sd)$('days').scrollLeft=sd.offsetLeft-$('days').offsetLeft-80;
   if(!W)return;
-  const list=AREAS.filter(a=>showFar||!a.far);
+  const list=AREAS;
   const res=list.map(a=>{const s=stats(a,sel);return{a,s,...(s?score(a,s):{sc:null,R:[]}),av:avFor(a)}});
   weerbericht(res.filter(r=>r.s));
   const ok=res.filter(r=>r.s).sort((x,y)=>y.sc-x.sc);
@@ -245,36 +261,38 @@ function render(){
     $('win').innerHTML=`<div class="lbl">Beste keuze</div><h3>${esc(w.a.name)}</h3>
       <div class="meta">${esc(w.a.plaats)} · ${w.a.drive} min · ${w.a.bot}–${w.a.top} m · ${grootte(w.a)} · <span class="asp ${w.a.asp}">${w.a.asp==='M'?'N/Z':w.a.asp}</span>${esc(w.a.aspTxt)}</div>
       <div class="big"><div><b>${r0(s.f72)} cm</b><span>vers, 72 uur</span></div><div><b>${r0(s.dT)} cm</b><span>sneeuw boven (model)</span></div><div><b>${r1(s.tT)}°</b><span>boven, overdag</span></div></div>
-      <ul class="tips">${tipsFor(w.a,s,w.av).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${camLinks(w.a.id)}`;
+      <ul class="tips">${tipsFor(w.a,s,w.av).map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="wn"><b>${wanneer(s)}</b></p>${dagnacht(s)}${camLinks(w.a.id)}`;
   }else $('win').innerHTML='<div class="lbl">Geen data voor deze dag</div>';
   $('rank').innerHTML=ok.map(r=>`<div class="row" data-id="${r.a.id}"><div class="n">${esc(r.a.name)}<small>${esc(r.a.plaats)} · ${r.a.drive} min<br>${grootte(r.a)}</small></div>
     <div class="bar"><i style="width:${r.sc}%"></i></div><div class="s">${r.sc}</div>
+    <div class="wn">${wanneer(r.s)}${r.s.vn+r.s.day+r.s.night<1?'':`: nacht ervoor ${cm(r.s.vn)} · overdag ${cm(r.s.day)} · nacht erna ${cm(r.s.night)} cm`}</div>
     <div class="chips">${r.R.filter(x=>Math.abs(x.v)>=3).sort((p,q)=>Math.abs(q.v)-Math.abs(p.v)).slice(0,5).map(x=>`<span class="chip ${x.v>0?'p':'m'}">${x.v>0?'+':''}${x.v} ${esc(x.t)}</span>`).join('')}</div></div>`).join('');
   // heat
-  const max0=Math.max(1,...list.flatMap(a=>days.map(d=>sum(a.T.snowfall,H(d,0),H(d,0)+24))));
-  $('heat').innerHTML=`<table><thead><tr><th></th>${days.map(d=>{const o=dObj(d);return `<th data-d="${d}" class="${d===sel?'sel':''} ${HOL.includes(d)?'hol':''}">${WD[o.getDay()]}<br>${o.getDate()}/${o.getMonth()+1}</th>`}).join('')}</tr></thead><tbody>`+
-    list.map(a=>`<tr><th>${esc(a.name)}</th>${days.map(d=>{const v=sum(a.T.snowfall,H(d,0),H(d,0)+24);const al=v<0.5?0:0.15+0.85*Math.min(v/Math.max(max0,20),1);
-      return `<td class="${d===sel?'sel':''} ${d>=today?'fc':''}" style="background-color:rgba(46,134,222,${al.toFixed(2)});color:${al>0.55?'#fff':'inherit'}" title="${esc(a.name)} ${d}: ${r1(v)} cm">${v>=0.5?r0(v):''}</td>`}).join('')}</tr>`).join('')+'</tbody></table>';
+  const DN=[['☀ dag',d=>[H(d,8)+1,H(d,17)+1]],['☾ nacht',d=>[H(d,17)+1,H(d,17)+16]]],val=(a,d,f)=>{const [x,y]=f(d);return sum(a.T.snowfall,x,y)};
+  const max0=Math.max(1,...list.flatMap(a=>days.flatMap(d=>DN.map(p=>val(a,d,p[1])))));
+  $('heat').innerHTML=`<table class="dagnacht"><thead><tr><th class="plak"></th>${days.map(d=>{const o=dObj(d);return `<th data-d="${d}" class="${d===sel?'sel':''} ${HOL.includes(d)?'hol':''}">${WD[o.getDay()]}<br>${o.getDate()}/${o.getMonth()+1}</th>`}).join('')}</tr></thead>`+
+    list.map(a=>`<tbody>${DN.map(([n,f],k)=>`<tr><th class="plak">${k?'':`<b>${esc(a.name)}</b>`}<span>${n}</span></th>${days.map(d=>{const v=val(a,d,f);const al=v<0.5?0:0.15+0.85*Math.min(v/Math.max(max0,20),1);
+      return `<td class="${d===sel?'sel':''} ${d>=today?'fc':''}" style="background-color:rgba(46,134,222,${al.toFixed(2)});color:${al>0.55?'#fff':'inherit'}" title="${esc(a.name)} ${d}, ${k?'nacht':'dag'}: ${r1(v)} cm">${v>=0.5?r0(v):''}</td>`}).join('')}</tr>`).join('')}</tbody>`).join('')+'</table>';
+  const hs=$('heat').querySelector('th.sel');if(hs)$('heat').scrollLeft=hs.offsetLeft-$('heat').querySelector('.plak').offsetWidth-60;
   // cards
   $('detTitle').textContent=`Per skigebied · ${dLabel(sel)}`;
   $('cards').innerHTML=res.map(r=>{const a=r.a,s=r.s;if(!s)return `<div class="card" id="c-${a.id}"><h3>${esc(a.name)}</h3><p>Geen data voor deze dag.</p></div>`;
     const av=r.av;
     return `<div class="card" id="c-${a.id}"><h3>${esc(a.name)}</h3>
-    <div class="where">${esc(a.plaats)} · ${a.drive} min rijden · ${a.bot}–${a.top} m${a.far?' · buiten 45 min':''}<br><span class="asp ${a.asp}">${a.asp==='M'?'N/Z':a.asp}</span>${esc(a.aspTxt)}</div>
+    <div class="where">${esc(a.plaats)} · ${a.drive} min rijden · ${a.bot}–${a.top} m<br><span class="asp ${a.asp}">${a.asp==='M'?'N/Z':a.asp}</span>${esc(a.aspTxt)}</div>
+    <p class="wn"><b>${wanneer(s)}</b></p>${dagnacht(s,true)}
     <div class="kv">
       <span>Score</span><b>${r.sc}/100</b>
       <span>Liften (totaal)</span><b>${a.liften}</b>
       <span>Pistes (totaal)</span><b>${r1(kmTot(a))} km</b>
       <span>Waarvan blauw / rood / zwart</span><b>${a.km.map(r1).join(' / ')} km</b>
-      <span>Vers afgelopen nacht (boven / dal)</span><b>${r0(s.f24)} / ${r0(s.f24b)} cm</b>
       <span>Vers afgelopen 72 uur</span><b>${s.f72ok?r0(s.f72)+' cm':'–'}</b>
-      <span>Sneeuw overdag verwacht</span><b>${r1(s.day)} cm</b>
       <span>Sneeuwhoogte boven / dal (model)</span><b>${r0(s.dT)} / ${r0(s.dB)} cm</b>
       <span>Temperatuur boven / dal</span><b>${r1(s.tT)}° / ${r1(s.tB)}°</b>
       <span>Nulgradengrens (max)</span><b>${r0(s.fl)} m</b>
       <span>Windstoten boven (max)</span><b>${r0(s.gust)} km/u</b>
       <span>Bewolking</span><b>${r0(s.cloud)}%</b>
-      <span>Lawinegevaar${a.avProxy?' (buurgebied)':''}</span><b>${av?`<span class="lv lv${av.lv}">${av.lv}</span>`:'–'}</b>
+      <span>Lawinegevaar</span><b>${av?`<span class="lv lv${av.lv}">${av.lv}</span>`:'–'}</b>
     </div>
     ${windroos(a.T,H(sel,9),H(sel,16)+1)}
     <div class="links"><a href="${a.snow}" target="_blank" rel="noopener">Sneeuwbericht ↗</a><a href="${a.site}" target="_blank" rel="noopener">Website ↗</a></div>${camLinks(a.id)}</div>`}).join('');
@@ -282,7 +300,7 @@ function render(){
   if(AV){
     const seen=new Map();list.forEach(a=>{const x=avFor(a);if(x){const k=x.b.bulletinID||JSON.stringify(x.b.validTime)+x.b.regions[0].regionID;if(!seen.has(k))seen.set(k,{...x,areas:[]});seen.get(k).areas.push(a.name)}});
     const vt=AV[0]?.validTime;
-    if(vt){const e=new Date(vt.endTime);$('avSub').textContent=`Laatste lawinebulletin van de Euregio, geldig tot ${dLabel(ymd(e))} ${pad(e.getHours())}:${pad(e.getMinutes())}. Het bulletin voor de volgende dag verschijnt rond 17:00.`}
+    if(vt){const e=new Date(vt.endTime);$('avSub').textContent=`Laatste lawinebulletins van Tirol en Karinthië, geldig tot ${dLabel(ymd(e))} ${pad(e.getHours())}:${pad(e.getMinutes())}. Het bulletin voor de volgende dag verschijnt rond 17:00.`}
     $('aval').innerHTML=[...seen.values()].map(x=>lawineKaart(x.b,x.areas)).join('')||'<p>Geen bulletin gevonden.</p>';
   }
 }
@@ -299,16 +317,16 @@ function weerbericht(res){
     if(res.length>3&&arr.length===res.length-1){const m=res.find(r=>!arr.includes(r));return `overal behalve in ${nm(m)}`}
     return 'in '+en(arr.map(f))};
   // sneeuw gevallen
-  const f24=by('f24'),f72=by('f72');
+  const f24=by('vn'),f72=by('f72');
   if(f72[0].s.f72<2)p1.push('De afgelopen drie dagen is er nergens noemenswaardig sneeuw gevallen.');
   else{
-    if(f24[0].s.f24>=5){const top=f24.filter(r=>r.s.f24>=Math.max(5,f24[0].s.f24*0.6));
-      p1.push(`Afgelopen nacht viel de meeste sneeuw in ${en(top.map(r=>`${nm(r)} (${r0(r.s.f24)} cm)`))}.`)}
-    else if(f24[0].s.f24>=1)p1.push(`Afgelopen nacht viel er hooguit een paar centimeter (${r0(f24[0].s.f24)} cm in ${nm(f24[0])}).`)
+    if(f24[0].s.vn>=5){const top=f24.filter(r=>r.s.vn>=Math.max(5,f24[0].s.vn*0.6));
+      p1.push(`Afgelopen nacht viel de meeste sneeuw in ${en(top.map(r=>`${nm(r)} (${r0(r.s.vn)} cm)`))}.`)}
+    else if(f24[0].s.vn>=1)p1.push(`Afgelopen nacht viel er hooguit een paar centimeter (${r0(f24[0].s.vn)} cm in ${nm(f24[0])}).`)
     else p1.push('Afgelopen nacht viel er nauwelijks sneeuw.');
     const none=f72.filter(r=>r.s.f72<2);
     p1.push(`Over drie dagen gerekend staat ${nm(f72[0])} bovenaan met ${r0(f72[0].s.f72)} cm`+(none.length?`, terwijl er in ${en(none.map(nm))} bijna niets bij kwam.`:'.'));
-    const deep=res.filter(r=>r.s.f72>=2&&r.s.f24b<1&&r.s.f24>=3);
+    const deep=res.filter(r=>r.s.f72>=2&&r.s.vnB<1&&r.s.vn>=3);
     if(deep.length)p1.push(`In ${en(deep.map(nm))} viel de verse sneeuw alleen boven; in het dal viel geen sneeuw.`);
   }
   // overdag en komende nacht
@@ -343,11 +361,10 @@ function weerbericht(res){
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;sel=b.dataset.d;try{localStorage.setItem('skiSel',sel)}catch(x){}render()});
 $('heat').addEventListener('click',e=>{const b=e.target.closest('th[data-d]');if(!b)return;sel=b.dataset.d;render()});
 $('rank').addEventListener('click',e=>{const r=e.target.closest('.row');if(r)$('c-'+r.dataset.id)?.scrollIntoView({behavior:'smooth'})});
-$('far').addEventListener('change',e=>{showFar=e.target.checked;try{localStorage.setItem('skiFar',showFar?'1':'0')}catch(x){}render()});
 $('reload').addEventListener('click',load);
 load();
 }
 </script>
-<script src="avond.js?v=20261227a"></script>
+<script src="avond.js?v=20270101a"></script>
 </body>
 </html>

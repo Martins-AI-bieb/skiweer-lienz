@@ -1,7 +1,8 @@
 # Skiweer Lienz
 
 Dashboard voor de skivakantie in Lienz (Oostenrijk), 29 december 2026 – 7 januari 2027.
-Laat per dag zien in welk skigebied (binnen ca. 45 minuten rijden) de sneeuw het best is.
+Laat per dag zien in welk skigebied de sneeuw het best is. Alleen de acht gebieden op de SkiHit-skipas
+(Osttirol, Mölltaler Gletscher, Ankogel) staan erop.
 
 ## Online (om te delen)
 
@@ -21,9 +22,9 @@ Dubbelklik `index.html`. De pagina opent in je browser en haalt bij elke keer op
 - **Dagkeuze**: tot 16 dagen vooruit; vakantiedagen zijn omlijnd.
 - **Weerbericht**: twee alinea's in gewone taal voor de gekozen dag. Waar sneeuw viel en waar niet, sneeuw overdag en de nacht erna (met sneeuwgrens), de koudste plek, waar het in het dal boven nul komt, nulgradengrens, zon, wind en lawinegevaar.
 - **Waar naartoe?**: beste gebied met tips en een ranglijst met de redenen per gebied.
-- **Sneeuwval per dag**: verse sneeuw per gebied, gevallen en verwacht.
+- **Sneeuw: overdag of 's nachts?**: per gebied en per dag een regel voor overdag (8–17 uur) en een voor de nacht erna (17–8 uur). In de ranglijst en op elke kaart staat het ook: nacht ervoor, overdag en nacht erna.
 - **Per skigebied**: aantal liften en pistekilometers (blauw/rood/zwart, vaste totalen in `AREAS`), verse sneeuw, sneeuwhoogte, temperatuur, wind, bewolking, ligging, lawinegevaar.
-- **Lawinegevaar en toerskiën**: laatste Euregio-lawinebulletin, met knop naar het officiële bulletin.
+- **Lawinegevaar en toerskiën**: laatste Euregio-lawinebulletin, van Tirol en Karinthië, met knop naar het officiële bulletin.
 - **Windbericht**: eigen alinea in het weerbericht op beide pagina's: kracht, richting, piekuur, verloop, gevoelstemperatuur en gevolgen voor liften. Op Toerski ook de overgang in de luwte en waar de wind verse sneeuw kan ophopen. Op een open graat kan het harder waaien dan het model aangeeft.
 - **Veranderd sinds gisteren (sneeuw)**: komt er meer of minder sneeuw dan in de vorige voorspelling? Ongeveer 24 uur vooruit uit Open-Meteo; voor de dagen erna uit `sneeuw.json`, dat `avond/sneeuw.py` bij elk gepubliceerd advies bijwerkt. Zonder recente avondrun ontbreekt dat tweede deel en zegt de site dat.
 - **Windroos**: per skigebied (9–16 u) en per toerroute (8–13 u). Een blad wijst naar de kant waar de wind vandaan komt; langer blad = meer uren. Blauw is rustig, oranje stoten boven 40 km/u, rood boven 60 km/u.
@@ -38,11 +39,13 @@ Dubbelklik `index.html`. De pagina opent in je browser en haalt bij elke keer op
 | Großglockner Resort | Matrei / Kals | 30 min | 1000–2621 m | gemengd |
 | Hochpustertal | Sillian | 35 min | 1100–2407 m | gemengd |
 | Golzentipp | Obertilliach | 45 min | 1430–2250 m | zuid |
-| Emberger Alm | Berg im Drautal | 45 min | 1750–2130 m | zuid |
-| Brunnalm *(optioneel)* | St. Jakob i. Defereggen | 55 min | 1400–2525 m | noord |
-| 3 Zinnen Dolomieten *(optioneel)* | Sexten (IT) | 55 min | 1130–2200 m | gemengd |
+| Brunnalm | St. Jakob i. Defereggen | 55 min | 1400–2525 m | noord |
+| Kartitsch | Dorfberg | 40 min | 1356–1820 m | zuid |
+| Mölltaler Gletscher | Flattach (Karinthië) | 55 min | 2108–3122 m | gemengd |
+| Ankogel | Mallnitz (Karinthië) | 70 min | 1266–2636 m | zuidwest |
 
-Hoogtes, rijtijden en ligging zijn richtwaarden.
+Hoogtes, rijtijden en ligging zijn richtwaarden. Bij de Mölltaler Gletscher is de rijtijd tot het parkeerterrein;
+daarna ga je nog met de ondergrondse trein omhoog.
 
 **Hochstein (Lienz) staat er bewust niet bij:** in januari 2025 is besloten om er in de
 winter definitief te stoppen ([ORF Tirol](https://tirol.orf.at/stories/3288888/)). Alleen de zomerliften draaien nog.
@@ -61,8 +64,8 @@ Start op 50, daarna plus- en minpunten:
 
 - Weer: [Open-Meteo](https://open-meteo.com), omgerekend naar hoogte van dal en top.
   Sneeuwhoogte is een modelschatting (zonder kunstsneeuw).
-- Lawinegevaar: [avalanche.report](https://avalanche.report) (Euregio Tirol – Zuid-Tirol).
-  Emberger Alm (Karinthië) gebruikt het Osttiroolse buurgebied.
+- Lawinegevaar: [avalanche.report](https://avalanche.report), met het bulletin van Tirol en dat van Karinthië
+  (voor de Mölltaler Gletscher en Ankogel).
 
 ## Toerski-weer (`toeren.html`)
 

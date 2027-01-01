@@ -130,3 +130,18 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .aval .lawmute{color:var(--mute);font-size:14px}
 .aval .lawraak{border-left:4px solid var(--raak);padding-left:10px;font-weight:600}
 .lawkaart summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--mute)}
+
+.dn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 14px}
+.dn>div{border:1px solid var(--line);border-radius:8px;padding:8px}
+.dn .valt{border-color:#2e86de;background:rgba(46,134,222,.16)}
+.dn span{font-size:13px;line-height:1.25;display:block}
+.dn b{display:block;font:700 22px "Barlow Condensed",sans-serif}
+.dn small{display:block;font-size:12px;opacity:.75}
+.win .dn>div{border-color:#3c6286}
+p.wn{margin:12px 0 0}
+.row .wn{grid-column:1/-1;font-size:14px}
+.dagnacht .plak{position:sticky;left:0;z-index:1;background:var(--bg);min-width:128px}
+.dagnacht .plak b{display:block;color:var(--ink);font-weight:600}
+.dagnacht .plak span{font-size:12px}
+.dagnacht tbody tr:first-child>*{padding-top:6px}
+.dagnacht td{height:28px}

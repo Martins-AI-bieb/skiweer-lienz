@@ -35,14 +35,14 @@ Dubbelklik `index.html`. De pagina opent in je browser en haalt bij elke keer op
 
 | Gebied | Plaats | Rijden | Hoogte | Ligging |
 |---|---|---|---|---|
-| Zettersfeld | Lienz | 10 min | 1800–2278 m | zuid |
+| Lienz | Zettersfeld | 10 min | 1800–2278 m | zuid |
 | Kals-Matrei | Großglockner Resort | 30 min | 1000–2621 m | gemengd |
-| Hochpustertal | Sillian | 35 min | 1100–2407 m | gemengd |
-| Golzentipp | Obertilliach | 45 min | 1430–2250 m | zuid |
-| Brunnalm | St. Jakob i. Defereggen | 55 min | 1400–2525 m | noord |
+| Sillian Hochpustertal | Thurntaler | 35 min | 1100–2407 m | gemengd |
+| Obertilliach | Golzentipp | 45 min | 1430–2250 m | zuid |
+| St. Jakob | Brunnalm | 55 min | 1400–2525 m | noord |
 | Kartitsch | Dorfberg | 40 min | 1356–1820 m | zuid |
 | Mölltaler Gletscher | Flattach (Karinthië) | 55 min | 2108–3122 m | gemengd |
-| Ankogel | Mallnitz (Karinthië) | 70 min | 1266–2636 m | zuidwest |
+| Ankogel Mallnitz | Karinthië | 70 min | 1266–2636 m | zuidwest |
 
 Hoogtes, rijtijden en ligging zijn richtwaarden. Bij de Mölltaler Gletscher is de rijtijd tot het parkeerterrein;
 daarna ga je nog met de ondergrondse trein omhoog.

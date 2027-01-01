@@ -36,7 +36,7 @@ Dubbelklik `index.html`. De pagina opent in je browser en haalt bij elke keer op
 | Gebied | Plaats | Rijden | Hoogte | Ligging |
 |---|---|---|---|---|
 | Zettersfeld | Lienz | 10 min | 1800–2278 m | zuid |
-| Großglockner Resort | Matrei / Kals | 30 min | 1000–2621 m | gemengd |
+| Kals-Matrei | Großglockner Resort | 30 min | 1000–2621 m | gemengd |
 | Hochpustertal | Sillian | 35 min | 1100–2407 m | gemengd |
 | Golzentipp | Obertilliach | 45 min | 1430–2250 m | zuid |
 | Brunnalm | St. Jakob i. Defereggen | 55 min | 1400–2525 m | noord |

@@ -1,6 +1,6 @@
 {
  "voor": "2027-01-02",
- "gemaakt": "2027-01-02T07:34:08+01:00",
+ "gemaakt": "2027-01-02T07:48:16+01:00",
  "kort": "Het weer is veranderd: vanochtend blijft het grijs en grotendeels droog, maar vanaf ongeveer 13 uur gaat het sneeuwen. Ga dus vroeg. Eerste keus blijft Lienz (Zettersfeld), dan zijn jullie snel boven en snel weer thuis.",
  "zekerheid": {
   "niveau": "redelijk",
@@ -12,9 +12,9 @@
   "waarom": "Maar 10 minuten rijden, dus ideaal voor een vroege, korte skidag. Alle 6 liften zijn als open gemeld. Afgelopen nacht kwam er maar ongeveer 1 cm bij, dus verwacht gewone pistes zonder dik vers laagje. Overdag valt er 2 tot 3 cm, bijna alles na 13 uur, en in de nacht erna nog ongeveer 4 cm. Oefen in de ochtend op makkelijke pistes. Gaat het sneeuwen, dan wordt het zicht slecht: stop dan gerust."
  },
  "planB": {
-  "id": "glockner",
-  "naam": "Kals-Matrei",
-  "waarom": "Kies Kals-Matrei voor meer verse sneeuw en langere pistes. De meters daar kwamen afgelopen nacht 5 tot 6 cm hoger uit. Het is 30 minuten rijden en de meeste pistes zijn rood. Ook hier valt overdag ongeveer 2 cm, vooral na 13 uur, en in de nacht erna ongeveer 3 cm. Vandaag is beter dan morgen, want zondag wordt boven harde wind verwacht. Gisteren waren alle 15 liften open; kijk of dat nu nog zo is."
+  "id": "sillian",
+  "naam": "Sillian Hochpustertal",
+  "waarom": "Kies Sillian voor iets meer verse sneeuw (afgelopen nacht 2 tot 5 cm) en minder wind, met stoten rond 20 km/u. Het is 35 minuten rijden. Ook hier valt overdag 2 tot 3 cm, vooral na 13 uur, en in de nacht erna ongeveer 4 cm. In het dal kan het vanmiddag regenen. Gisteren waren alle 7 liften open; kijk of dat nog zo is. In Kals-Matrei waait het harder en kan het in het dal ook regenen."
  },
  "toer": {
   "id": "dolomitenhuette",

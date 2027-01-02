@@ -1,38 +1,38 @@
 {
  "voor": "2027-01-02",
- "gemaakt": "2027-01-01T21:51:33+01:00",
- "kort": "Grijze maar bijna droge skidag met een vers laagje van afgelopen nacht: ga naar Lienz (Zettersfeld), dichtbij en redelijk rustig. De volgende sneeuw valt vooral zaterdagnacht, en zondag kan het boven hard waaien.",
+ "gemaakt": "2027-01-02T07:34:08+01:00",
+ "kort": "Het weer is veranderd: vanochtend blijft het grijs en grotendeels droog, maar vanaf ongeveer 13 uur gaat het sneeuwen. Ga dus vroeg. Eerste keus blijft Lienz (Zettersfeld), dan zijn jullie snel boven en snel weer thuis.",
  "zekerheid": {
   "niveau": "redelijk",
-  "uitleg": "De modellen zijn het eens over veel wolken en weinig sneeuw overdag. Over de wind is twijfel: de modellen verwachten zaterdag geen storm, maar het lawinebulletin waarschuwt voor stormachtige wind hoog in de bergen, vooral in de nacht. Ook de hoeveelheid sneeuw in de nacht van zaterdag op zondag is onzeker: bij Lienz 1 tot 6 cm."
+  "uitleg": "Alle zes modellen laten het vanmiddag sneeuwen en houden de ochtend bijna droog. Gisteravond leek het nog de hele dag bijna droog. Onzeker is het precieze begin, ergens tussen 12 en 14 uur, en hoeveel er valt: overdag bij Lienz 0 tot 4 cm, vannacht nog 3 tot 7 cm."
  },
  "eerste": {
   "id": "zettersfeld",
   "naam": "Lienz",
-  "waarom": "Maar 10 minuten rijden en vanavond stonden alle 6 liften als open gemeld. In de nacht ervoor valt ongeveer 2 tot 5 cm sneeuw, overdag bijna niets en in de nacht erna weer zo'n 4 cm. Begin dus vroeg, dan ski je nog in het verse laagje. Het blijft de hele dag vriezen, dus de sneeuw blijft droog. Het is grijs en je ziet hobbels slecht: kies makkelijke pistes langs de bomen en werk rustig aan jullie techniek."
+  "waarom": "Maar 10 minuten rijden, dus ideaal voor een vroege, korte skidag. Alle 6 liften zijn als open gemeld. Afgelopen nacht kwam er maar ongeveer 1 cm bij, dus verwacht gewone pistes zonder dik vers laagje. Overdag valt er 2 tot 3 cm, bijna alles na 13 uur, en in de nacht erna nog ongeveer 4 cm. Oefen in de ochtend op makkelijke pistes. Gaat het sneeuwen, dan wordt het zicht slecht: stop dan gerust."
  },
  "planB": {
-  "id": "sillian",
-  "naam": "Sillian Hochpustertal",
-  "waarom": "Kies dit als het bij Lienz te hard waait of als jullie iets anders willen. Boven zijn stoten rond 20 km/u verwacht, in de middag nog minder. In de nacht ervoor valt ongeveer 2 cm, overdag bijna niets en in de nacht erna weer 2 cm. Vanochtend waren alle 7 liften en 12 van de 13 pistes open. Het is 35 minuten rijden."
+  "id": "glockner",
+  "naam": "Kals-Matrei",
+  "waarom": "Kies Kals-Matrei voor meer verse sneeuw en langere pistes. De meters daar kwamen afgelopen nacht 5 tot 6 cm hoger uit. Het is 30 minuten rijden en de meeste pistes zijn rood. Ook hier valt overdag ongeveer 2 cm, vooral na 13 uur, en in de nacht erna ongeveer 3 cm. Vandaag is beter dan morgen, want zondag wordt boven harde wind verwacht. Gisteren waren alle 15 liften open; kijk of dat nu nog zo is."
  },
  "toer": {
   "id": "dolomitenhuette",
   "naam": "Dolomitenhütte",
-  "advies": "Willen jullie toch toeren, kies dan alleen het pad naar de Dolomitenhütte, en alleen als het pad open is en jullie het goed kunnen zien. De route blijft laag en overdag valt er weinig sneeuw. Het wordt wel grijs. Blijf op het pad, ook naar beneden, en stop niet onder steile hellingen. Ga niet verder omhoog dan de hut. De andere routes liever niet: daar ligt boven de boomgrens verse, door de wind opgehoopte sneeuw. Neem lawinepieper, schep en sonde mee en keer om als jullie twijfelen."
+  "advies": "Een toer hoeft vandaag niet. Willen jullie toch, kies dan alleen het pad naar de Dolomitenhütte, vertrek vroeg en zorg dat jullie voor 12 uur weer beneden zijn. Daarna gaat het sneeuwen en zie je weinig. Ga alleen als het pad open is en blijf erop, ook naar beneden. Stop niet onder steile hellingen en ga niet verder dan de hut. De andere routes liever niet: boven de boomgrens ligt verse, door de wind opgehoopte sneeuw. Neem lawinepieper, schep en sonde mee en keer om bij twijfel."
  },
  "lawine": {
   "niveau": 3,
   "geldig": true,
-  "tekst": "Het hoogste niveau is 3 van 5 (aanzienlijk). Dat geldt boven de boomgrens rond Lienz, Sillian, Kals-Matrei en St. Jakob, en boven 2000 meter bij de Mölltaler Gletscher en Ankogel. Rond Obertilliach, Kartitsch en de Lienzer Dolomieten is het niveau 2 boven de boomgrens. Harde wind heeft verse sneeuw opgehoopt in geulen, kommen en achter randen, vooral op hellingen van noordwest tot zuidoost. Eén skiër kan zo'n plaat al losmaken. Op steile noordhellingen zit dieper ook een oude zwakke laag. Blijf op de open pistes en ga er niet naast, ook niet voor een klein stukje verse sneeuw."
+  "tekst": "Het hoogste niveau is 3 van 5 (aanzienlijk). Dat geldt boven de boomgrens rond Lienz, Sillian, Kals-Matrei en St. Jakob, en boven 2000 meter bij de Mölltaler Gletscher en Ankogel. Rond Obertilliach, Kartitsch en de Lienzer Dolomieten is het niveau 2 boven de boomgrens. Harde wind heeft verse sneeuw opgehoopt in geulen, kommen en achter randen, in Osttirol vooral op hellingen van noordwest tot zuidoost. Eén skiër kan zo'n plaat al losmaken. Op steile noordhellingen zit dieper ook een oude zwakke laag. De nieuwe sneeuw van vanmiddag komt daar nog bovenop. Blijf op de open pistes en ga er niet naast, ook niet voor een klein stukje."
  },
- "wind": "Bij Lienz waait het boven zwak, gemiddeld 8 km/u, met stoten rond 30 km/u in de ochtend en iets minder in de middag. De richting wisselt. Het voelt als ongeveer -13, dus bedek gezicht en handen. De liften kunnen deze wind normaal aan, maar vanavond waaide het hoog in de bergen nog hard. Zondag komt de wind uit het noorden. Bij Kals-Matrei zijn dan stoten rond 75 km/u verwacht en kunnen hoge liften dicht blijven.",
+ "wind": "Bij Lienz waait het boven gemiddeld zwak, rond 9 km/u, met stoten rond 34 km/u in de ochtend en iets minder in de middag. De richting wisselt. Het voelt als ongeveer -13. Bij Kals-Matrei werd vanochtend op 2400 meter een stoot van 48 km/u uit het zuiden gemeten. Daar voelt het als ongeveer -17, dus bedek gezicht en handen. Zondag draait de wind naar het noorden. Bij Kals-Matrei zijn dan stoten rond 75 km/u verwacht en kunnen hoge liften dicht blijven. Het wordt dan ook een stuk kouder.",
  "ochtend": [
-  "Kijk welke liften open zijn, zeker als het in de nacht hard heeft gewaaid.",
-  "Bekijk de webcam: kun je de piste goed zien?",
+  "Vertrek vroeg, zodat jullie de droge ochtend benutten.",
+  "Kijk welke liften en pistes vanochtend echt open zijn.",
   "Neem een skibril voor slecht licht en een extra warme laag mee.",
-  "Gaan jullie toeren? Lees het lawinebulletin en check of het pad open is.",
-  "Kijk of de weg wit of glad is voordat jullie vertrekken."
+  "Kijk rond 12 uur naar de lucht: gaat het sneeuwen, plan dan de laatste afdaling.",
+  "Rijd vanmiddag rustig terug, want de weg kan wit worden."
  ],
  "gisteren": "",
  "tabel": [
@@ -40,135 +40,135 @@
    "id": "zettersfeld",
    "naam": "Lienz",
    "liften": "6/6",
-   "gemeten_cm": 68,
+   "gemeten_cm": 69,
    "meethoogte": 1903,
    "nacht": {
-    "mediaan": 3.2,
-    "laagst": 1.7,
-    "hoogst": 5.3
+    "mediaan": 3.8,
+    "laagst": 1.3,
+    "hoogst": 6.4
    },
    "dag": {
-    "mediaan": 0.6,
-    "laagst": 0.1,
-    "hoogst": 2.9
+    "mediaan": 2.6,
+    "laagst": 0.4,
+    "hoogst": 3.9
    },
    "erna": {
-    "mediaan": 4.2,
-    "laagst": 0.6,
-    "hoogst": 5.7
+    "mediaan": 4.4,
+    "laagst": 2.7,
+    "hoogst": 6.7
    },
    "wind": {
-    "mediaan": 33.1,
-    "laagst": 18.7,
-    "hoogst": 37.8
+    "mediaan": 33.7,
+    "laagst": 20.5,
+    "hoogst": 48.2
    }
   },
   {
    "id": "glockner",
    "naam": "Kals-Matrei",
    "liften": "15/15",
-   "gemeten_cm": 104,
+   "gemeten_cm": 110,
    "meethoogte": 2081,
    "nacht": {
-    "mediaan": 3.4,
-    "laagst": 1.8,
-    "hoogst": 7.1
+    "mediaan": 3.5,
+    "laagst": 1.3,
+    "hoogst": 9.1
    },
    "dag": {
-    "mediaan": 0.7,
-    "laagst": 0.3,
-    "hoogst": 3.1
+    "mediaan": 1.9,
+    "laagst": 1.4,
+    "hoogst": 4.9
    },
    "erna": {
-    "mediaan": 3.3,
-    "laagst": 0.7,
-    "hoogst": 4.4
+    "mediaan": 3.1,
+    "laagst": 2.6,
+    "hoogst": 6.4
    },
    "wind": {
-    "mediaan": 29.9,
-    "laagst": 16.2,
-    "hoogst": 46.1
+    "mediaan": 38.5,
+    "laagst": 17.6,
+    "hoogst": 47.5
    }
   },
   {
    "id": "sillian",
    "naam": "Sillian Hochpustertal",
    "liften": "7/7",
-   "gemeten_cm": 79,
+   "gemeten_cm": 84,
    "meethoogte": 2193,
    "nacht": {
-    "mediaan": 1.7,
+    "mediaan": 1.8,
     "laagst": 0.1,
-    "hoogst": 3.6
+    "hoogst": 3.8
    },
    "dag": {
-    "mediaan": 0.4,
-    "laagst": 0.1,
-    "hoogst": 2.5
+    "mediaan": 2.4,
+    "laagst": 0.8,
+    "hoogst": 2.8
    },
    "erna": {
-    "mediaan": 2.2,
-    "laagst": 0.2,
-    "hoogst": 5.2
+    "mediaan": 3.6,
+    "laagst": 1.1,
+    "hoogst": 5.5
    },
    "wind": {
-    "mediaan": 22.0,
-    "laagst": 11.9,
-    "hoogst": 36.0
+    "mediaan": 21.6,
+    "laagst": 12.2,
+    "hoogst": 43.9
    }
   },
   {
    "id": "obertilliach",
    "naam": "Obertilliach",
    "liften": "5/5",
-   "gemeten_cm": 24,
+   "gemeten_cm": 26,
    "meethoogte": 1400,
    "nacht": {
-    "mediaan": 3.0,
-    "laagst": 0.9,
-    "hoogst": 4.0
+    "mediaan": 2.5,
+    "laagst": 0.6,
+    "hoogst": 4.2
    },
    "dag": {
-    "mediaan": 0.5,
-    "laagst": 0.0,
-    "hoogst": 2.7
+    "mediaan": 2.3,
+    "laagst": 1.0,
+    "hoogst": 3.1
    },
    "erna": {
-    "mediaan": 3.7,
-    "laagst": 0.5,
-    "hoogst": 6.8
+    "mediaan": 4.9,
+    "laagst": 2.5,
+    "hoogst": 6.9
    },
    "wind": {
-    "mediaan": 27.4,
-    "laagst": 10.4,
-    "hoogst": 51.8
+    "mediaan": 24.5,
+    "laagst": 10.8,
+    "hoogst": 43.6
    }
   },
   {
    "id": "stjakob",
    "naam": "St. Jakob",
    "liften": "7/7",
-   "gemeten_cm": 74,
+   "gemeten_cm": 83,
    "meethoogte": 2235,
    "nacht": {
-    "mediaan": 4.3,
-    "laagst": 2.3,
-    "hoogst": 6.7
+    "mediaan": 4.2,
+    "laagst": 3.0,
+    "hoogst": 7.4
    },
    "dag": {
-    "mediaan": 0.4,
-    "laagst": 0.1,
-    "hoogst": 3.9
+    "mediaan": 2.2,
+    "laagst": 0.8,
+    "hoogst": 4.5
    },
    "erna": {
-    "mediaan": 1.6,
-    "laagst": 0.0,
-    "hoogst": 7.7
+    "mediaan": 3.5,
+    "laagst": 0.8,
+    "hoogst": 6.2
    },
    "wind": {
-    "mediaan": 22.1,
-    "laagst": 13.7,
-    "hoogst": 36.0
+    "mediaan": 31.1,
+    "laagst": 14.8,
+    "hoogst": 41.4
    }
   },
   {
@@ -178,24 +178,24 @@
    "gemeten_cm": null,
    "meethoogte": null,
    "nacht": {
-    "mediaan": 2.1,
-    "laagst": 0.5,
-    "hoogst": 3.6
+    "mediaan": 2.2,
+    "laagst": 0.3,
+    "hoogst": 3.7
    },
    "dag": {
-    "mediaan": 0.3,
-    "laagst": 0.0,
-    "hoogst": 3.1
+    "mediaan": 2.0,
+    "laagst": 0.6,
+    "hoogst": 2.9
    },
    "erna": {
-    "mediaan": 2.2,
-    "laagst": 0.4,
-    "hoogst": 8.4
+    "mediaan": 4.0,
+    "laagst": 1.8,
+    "hoogst": 7.0
    },
    "wind": {
-    "mediaan": 21.9,
-    "laagst": 11.9,
-    "hoogst": 32.8
+    "mediaan": 17.4,
+    "laagst": 12.2,
+    "hoogst": 31.0
    }
   },
   {
@@ -205,24 +205,24 @@
    "gemeten_cm": null,
    "meethoogte": null,
    "nacht": {
-    "mediaan": 4.8,
-    "laagst": 1.8,
-    "hoogst": 10.8
+    "mediaan": 4.4,
+    "laagst": 1.6,
+    "hoogst": 13.2
    },
    "dag": {
-    "mediaan": 0.9,
-    "laagst": 0.5,
-    "hoogst": 7.0
+    "mediaan": 3.2,
+    "laagst": 1.5,
+    "hoogst": 7.8
    },
    "erna": {
-    "mediaan": 8.5,
-    "laagst": 2.9,
-    "hoogst": 17.2
+    "mediaan": 10.1,
+    "laagst": 6.3,
+    "hoogst": 16.1
    },
    "wind": {
-    "mediaan": 37.8,
-    "laagst": 18.4,
-    "hoogst": 43.6
+    "mediaan": 35.7,
+    "laagst": 19.4,
+    "hoogst": 52.6
    }
   },
   {
@@ -232,23 +232,23 @@
    "gemeten_cm": null,
    "meethoogte": null,
    "nacht": {
-    "mediaan": 4.0,
-    "laagst": 1.9,
-    "hoogst": 9.7
+    "mediaan": 4.2,
+    "laagst": 1.5,
+    "hoogst": 10.9
    },
    "dag": {
-    "mediaan": 1.0,
-    "laagst": 0.4,
-    "hoogst": 11.3
+    "mediaan": 3.7,
+    "laagst": 1.5,
+    "hoogst": 10.6
    },
    "erna": {
-    "mediaan": 8.3,
-    "laagst": 3.6,
-    "hoogst": 19.5
+    "mediaan": 11.3,
+    "laagst": 6.9,
+    "hoogst": 18.3
    },
    "wind": {
-    "mediaan": 34.5,
-    "laagst": 13.0,
+    "mediaan": 32.8,
+    "laagst": 12.6,
     "hoogst": 43.9
    }
   }
